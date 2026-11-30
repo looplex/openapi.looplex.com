@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.1",
   "info": {
-    "version": "3.0.0",
+    "version": "4.0.0",
     "title": "Looplex Case Management",
     "termsOfService": "https://docs.looplex.com.br/legal/termos-de-uso",
     "contact": {
@@ -5104,7 +5104,7 @@
           "Product"
         ],
         "summary": "/products",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**<br />\nValid filter properties: `Id`, `Name`, `ClientId`\n",
         "operationId": "products-get",
         "parameters": [
           {
@@ -5172,6 +5172,58 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "/products",
+        "description": "**Create a product**<br />\nItem created's guid is returned in **Location header**<br />\n`productName` and at least one client are required.\n",
+        "operationId": "products-post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductEntityWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/products/{id}": {
@@ -5206,6 +5258,110 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "/products/:id",
+        "description": "**Patch Product**<br />\nProperties that can be patched: `ProductName` (required, cannot be null), `Clients` (array of clients, at least one, without repetition; each item is a guid or an object with `id`) and `CustomFields` (object).<br />\nOnly the `replace` operation is supported and each property can be sent once per request.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"ProductName\", \"value\": \"<product_name>\" },\n  { \"op\": \"replace\", \"path\": \"Clients\", \"value\": [{ \"id\": \"<client_unique_identifier>\" }] }\n]\n```\n",
+        "operationId": "products-id-patch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PatchEntity"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "/products/:id",
+        "description": "**Delete a product by unique identifier**<br />\nThe deletion is physical and also removes the links with clients. A product used by one or more cases cannot be deleted (returns error)\n",
+        "operationId": "products-id-delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
           },
           "400": {
             "description": "Bad Request"
@@ -5366,7 +5522,7 @@
           "Timesheet"
         ],
         "summary": "/timesheets",
-        "description": "**Fetch timesheets paginated**<br />\nFiltros SCIM aceitos: `Id`, `WorkDate`, `TaskCode`, `ActivityCode`, `CreatedAt`, `UpdatedAt`, `IsInvoiced`, `Owner.Id`, `ClientId`, `Area.Id`, `ClassificationId`<br />\n`Area.Id` é a área do lançamento, não a do caso\n",
+        "description": "**Fetch timesheets paginated**<br />\nFiltros SCIM aceitos: `Id`, `WorkDate`, `TaskCode`, `ActivityCode`, `CreatedAt`, `UpdatedAt`, `IsInvoiced`, `Owner.Id`, `ClientId`, `Area.Id`, `Type.Id`<br />\n`Area.Id` é a área do lançamento, não a do caso\n",
         "operationId": "timesheets-get",
         "parameters": [
           {
@@ -5547,7 +5703,7 @@
           "Timesheet"
         ],
         "summary": "/timesheets/:id",
-        "description": "**Patch timesheet properties**<br />\nPropriedades que podem ser alteradas: `Description`, `Date`, `Hours` (`hh:mm:ss`, mínimo 1 minuto), `TaskType`, `TaskCode`, `ActivityCode`, `Owner`, `Applicant`, `Area` e `ClassificationId`.<br />\n`Area` precisa ser uma das áreas ativas do responsável e `ClassificationId` uma classificação ativa que valha para a área.<br />\n`Description`, `Date`, `Hours`, `TaskType`, `Owner`, `Area` e `ClassificationId` são obrigatórios e não podem ser removidos nem receber valor vazio.<br />\nUm lançamento que já está em faturamento não pode ser alterado (retorna erro)\n",
+        "description": "**Patch timesheet properties**<br />\nPropriedades que podem ser alteradas: `Description`, `WorkDate`, `TimeSpent` (minutos inteiros, mínimo 1), `TaskCode`, `ActivityCode`, `Owner`, `Applicant`, `Area` e `Type`.<br />\n`Area` precisa ser uma das áreas ativas do responsável e `Type` (classificação) uma classificação ativa que valha para a área.<br />\n`Description`, `WorkDate`, `TimeSpent`, `Owner`, `Area` e `Type` são obrigatórios e não podem ser removidos nem receber valor vazio.<br />\nUm lançamento que já está em faturamento não pode ser alterado (retorna erro)\n",
         "operationId": "timesheets-id-patch",
         "parameters": [
           {
@@ -5653,7 +5809,7 @@
           "Court Order"
         ],
         "summary": "/courtorders",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**<br />\nValid filter properties: `Id`, `Court`, `JurisdictionTitle`, `AdjudicatingCourt`, `Provider`, `SearchTerms`, `DateOfAvailability`, `PublicationDate`, `CaptureDate`, `Content`, `Region`, `CourtHouse`, `CourtLevel`, `CourtOrderCommunicationChannel`, `CourtSystem`, `CourtOrderServiceType`, `CourtOrderType`, `ExternalCnjId`, `CaseInfo.Id`, `CaseInfo.Title`, `Group.Id`, `Group.Name`, `Owner.Id`, `Owner.Name`, `EventType`, `Status`\n",
         "operationId": "api-v1-CourtOrders-get",
         "parameters": [
           {
@@ -5834,7 +5990,7 @@
           "Court Order"
         ],
         "summary": "/courtorders/:id",
-        "description": "**Patch Court Order**<br />\nThe court orders come from an external service, so only the properties below can be patched. Any other property is rejected with the error `Property 'X' cannot be updated by patch`.\n\n| Property | Description |\n|---|---|\n| `EventType` | Event type (filled by AI after the capture of the court order) |\n| `CaseInfo` | Case linked to the court order. Send `{ \"id\": \"<case id>\" }` to link, or `null` to unlink |\n\nOnly the `replace` operation is supported.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"EventType\", \"value\": \"<event_type>\" },\n  { \"op\": \"replace\", \"path\": \"CaseInfo\", \"value\": { \"id\": \"<case_unique_identifier>\" } }\n]\n```\n",
+        "description": "**Patch Court Order**<br />\nThe court orders come from an external service, so only the properties below can be patched. Any other property is rejected with the error `Property 'X' cannot be updated by patch`.\n\n| Property | Description |\n|---|---|\n| `EventType` | Event type (filled by AI after the capture of the court order) |\n| `CaseInfo` | Case linked to the court order. Send `{ \"id\": \"<case id>\" }` to link, or `null` to unlink |\n| `Status` | Court order status: `NOVA`, `VISUALIZADA` or `FINALIZADA` (enum name, case-insensitive; cannot be null) |\n\nOnly the `replace` operation is supported.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"EventType\", \"value\": \"<event_type>\" },\n  { \"op\": \"replace\", \"path\": \"CaseInfo\", \"value\": { \"id\": \"<case_unique_identifier>\" } },\n  { \"op\": \"replace\", \"path\": \"Status\", \"value\": \"FINALIZADA\" }\n]\n```\n",
         "operationId": "api-v1-CourtOrders-id-patch",
         "parameters": [
           {
@@ -5941,6 +6097,217 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Docket Entry"
+        ],
+        "summary": "/docketEntries",
+        "description": "**Create a docket entry**<br />\nItem created's guid is returned in **Location header**<br />\nOnly `provider` is required. The docket entry is always created with the type ANDAMENTO.\n",
+        "operationId": "api-v1-DocketEntries-post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocketEntryEntityWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/docketEntries/{id}": {
+      "get": {
+        "tags": [
+          "Docket Entry"
+        ],
+        "summary": "/docketEntries/:id",
+        "description": "**Retrieve a docket entry by id**",
+        "operationId": "api-v1-DocketEntries-id-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocketEntryEntityGet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Docket Entry"
+        ],
+        "summary": "/docketEntries/:id",
+        "description": "**Patch Docket Entry**<br />\nThe docket entries come from an external service, so only the properties below can be patched. Any other property is rejected with the error `Property 'X' cannot be patched`.\n\n| Property | Description |\n|---|---|\n| `EventType` | Event type (filled by AI after the capture). Cannot be null or blank |\n| `CaseInfo` | Case linked to the docket entry. Send `{ \"id\": \"<case id>\" }` to link, or `null` to unlink |\n\nOnly the `replace` operation is supported.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"EventType\", \"value\": \"<event_type>\" },\n  { \"op\": \"replace\", \"path\": \"CaseInfo\", \"value\": { \"id\": \"<case_unique_identifier>\" } }\n]\n```\n",
+        "operationId": "api-v1-DocketEntries-id-patch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PatchEntity"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Docket Entry"
+        ],
+        "summary": "/docketEntries/:id",
+        "description": "**Delete a docket entry by unique identifier**<br />\nThe deletion is physical. It is refused when the docket entry is linked to a task, a timesheet or an action (the CNJ classifications are deleted together)\n",
+        "operationId": "api-v1-DocketEntries-id-delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
           },
           "400": {
             "description": "Bad Request"
@@ -6268,6 +6635,82 @@
         }
       }
     },
+    "/applicants": {
+      "get": {
+        "tags": [
+          "Applicant"
+        ],
+        "summary": "/applicants",
+        "description": "**Fetch applicants paginated**<br />\nLists the active contacts flagged as applicant. Valid filter properties: `Id`, `Name`, `ClientId`<br />\nUse `ClientId eq \"<client_uuid>\"` to list the applicants of a client; without it, returns the applicants of all clients without repetition\n",
+        "operationId": "applicants-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ApplicantEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/trialTypes": {
       "get": {
         "tags": [
@@ -6558,11 +7001,17 @@
           }
         }
       },
-      "TipoDeTarefaTimesheet": {
-        "title": "TipoDeTarefaTimesheet",
-        "type": "string",
-        "example": "<tipo_de_tarefa_de_timesheet>",
-        "description": "**Tipo da Tarefa**<br/>\n**_Valores permitidos:_**<br/>\nAPRIMORAMENTO_PROFISSIONAL<br />\nHORAS_DEBITAVEIS<br />\nHORAS_DE_RELACIONAMENTO<br />\nHORAS_NAO_DEBITAVEIS\n"
+      "SimpleObjectIdWrite": {
+        "title": "Identificador",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "**The item unique identifier**",
+            "example": "<global_unique_identifier>"
+          }
+        }
       },
       "TimesheetEntityWrite": {
         "title": "Timesheet (Lançamento de hora)",
@@ -6574,11 +7023,9 @@
             "description": "**Client unique identifier**",
             "example": "<global_unique_identifier>"
           },
-          "classificationId": {
-            "type": "string",
-            "format": "uuid",
-            "description": "**Identificador da classificação**<br />\nA lista de classificações vem de `/timesheetClassifications`. A classificação precisa ser ativa e valer para a área do lançamento\n",
-            "example": "<global_unique_identifier>"
+          "type": {
+            "$ref": "#/components/schemas/SimpleObjectIdWrite",
+            "description": "**Classificação do lançamento**<br />\nA lista de classificações vem de `/timesheetClassifications`. A classificação precisa ser ativa e valer para a área do lançamento\n"
           },
           "area": {
             "$ref": "#/components/schemas/SimpleEntityWrite",
@@ -6588,16 +7035,17 @@
             "$ref": "#/components/schemas/SimpleEntityWrite",
             "description": "**Responsável**"
           },
-          "date": {
+          "workDate": {
             "type": "string",
             "format": "date-time",
-            "description": "**Data**",
+            "description": "**Data do lançamento**",
             "example": "<data>"
           },
-          "hours": {
-            "type": "string",
-            "example": "<hora>",
-            "description": "**Horas (quantidade de horas do lançamento)**<br />\n`Format: hh:mm:ss`\n"
+          "timeSpent": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 90,
+            "description": "**Tempo gasto, sempre em minutos inteiros** (mínimo 1)<br />\nEx.: `90` = 1h30\n"
           },
           "taskCode": {
             "type": [
@@ -6627,12 +7075,13 @@
             "description": "**Descrição**",
             "example": "<descricao>"
           },
-          "taskType": {
-            "$ref": "#/components/schemas/TipoDeTarefaTimesheet"
+          "task": {
+            "$ref": "#/components/schemas/SimpleObjectIdWrite",
+            "description": "**Tarefa a vincular ao lançamento**<br />\nSó o `id` é usado e a tarefa deve existir. Não pode ser alterada por PATCH\n"
           },
           "links": {
             "type": "array",
-            "description": "**Push (publicação) vinculado ao lançamento**<br />\nSomente o `id` do primeiro item é considerado\n",
+            "description": "**Push (publicação) vinculado ao lançamento**<br />\nSomente o `id` do primeiro item é considerado. Só vale se o caso já estiver vinculado à publicação\n",
             "items": {
               "type": "object",
               "properties": {
@@ -8749,10 +9198,53 @@
           }
         ]
       },
+      "TimesheetStatus": {
+        "title": "TimesheetStatus",
+        "type": "string",
+        "example": "OPEN",
+        "description": "OPEN<br/>\nTO_APPROVE<br/>\nAPPROVED<br/>\nNOT_APPROVED<br/>\n"
+      },
+      "CaseFlattenGet": {
+        "title": "Dados simplificados do caso (CaseFlatten)",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "**The case unique identifier**",
+            "example": "<global_unique_identifier>"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "**Nome jurídico do caso**",
+            "example": "<titulo_do_processo>"
+          },
+          "group": {
+            "description": "**Área do caso**",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SimpleEntityGet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "identities": {
+            "type": "array",
+            "description": "**Identificação do caso, como número CNJ, ids de sistemas externos, etc**",
+            "items": {
+              "$ref": "#/components/schemas/CaseIdentityEntityGet"
+            }
+          }
+        }
+      },
       "TipoDePush": {
         "title": "TipoDePush",
         "type": "string",
-        "example": "ANDAMENTO",
         "description": "PUBLICACAO<br/>\nANDAMENTO<br/>\n"
       },
       "PushFlattenGet": {
@@ -8798,22 +9290,16 @@
                 "description": "**Client unique identifier**",
                 "example": "<global_unique_identifier>"
               },
-              "classification": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "**Classificação**",
-                "example": "<classificacao>"
-              },
-              "classificationId": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "format": "uuid",
-                "description": "**Identificador da classificação**<br />\nA lista de classificações vem de `/timesheetClassifications`\n",
-                "example": "<global_unique_identifier>"
+              "type": {
+                "description": "**Classificação do lançamento**<br />\nA lista de classificações vem de `/timesheetClassifications`\n",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "area": {
                 "$ref": "#/components/schemas/SimpleEntityGet",
@@ -8823,16 +9309,16 @@
                 "$ref": "#/components/schemas/SimpleEntityGet",
                 "description": "**Responsável**"
               },
-              "date": {
+              "workDate": {
                 "type": "string",
                 "format": "date-time",
-                "description": "**Data**",
+                "description": "**Data do lançamento**",
                 "example": "<data>"
               },
-              "hours": {
-                "type": "string",
-                "example": "<hora>",
-                "description": "**Horas (quantidade de horas do lançamento)**<br />\n`Format: hh:mm:ss`\n"
+              "timeSpent": {
+                "type": "integer",
+                "example": 90,
+                "description": "**Tempo gasto, sempre em minutos inteiros**<br />\nEx.: `90` = 1h30\n"
               },
               "taskCode": {
                 "type": [
@@ -8870,6 +9356,24 @@
                 "example": false,
                 "description": "**Faturado**"
               },
+              "status": {
+                "description": "**Situação da planilha de horas**",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TimesheetStatus"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "employeeGroups": {
+                "type": "array",
+                "description": "**Áreas do responsável pelo lançamento**",
+                "items": {
+                  "type": "string"
+                }
+              },
               "createdAt": {
                 "type": [
                   "string",
@@ -8897,18 +9401,53 @@
                 "description": "**Atualizado por**"
               },
               "case": {
-                "type": "object",
-                "description": "**The case unique identifier**",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "format": "uuid",
-                    "example": "<global_unique_identifier>"
+                "description": "**Caso do lançamento**",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CaseFlattenGet"
+                  },
+                  {
+                    "type": "null"
                   }
-                }
+                ]
               },
-              "taskType": {
-                "$ref": "#/components/schemas/TipoDeTarefaTimesheet"
+              "task": {
+                "description": "**Tarefa vinculada ao lançamento**",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "<global_unique_identifier>"
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "**Título da tarefa**"
+                      },
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "MEETING",
+                          "DEADLINE",
+                          "FIELD_TASK",
+                          "COURT_HEARING"
+                        ],
+                        "description": "**Tipo da tarefa**"
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "links": {
                 "type": "array",
@@ -9118,7 +9657,7 @@
                 "example": "<data_transito_julgado_do_processo>",
                 "description": "**Data de trânsito em julgado**<br />\nData em que uma decisão se torna final e irrecorrível, tornando a sentença conclusiva e obrigatória. <br />\nA partir dessa data, o caso não pode ser reaberto ou contestado. Utilizado apenas para casos judiciais\n"
               },
-              "forecastedEndDate": {
+              "forecastEndDate": {
                 "type": [
                   "string",
                   "null"
@@ -9603,7 +10142,7 @@
                 "description": "**Data de trânsito em julgado**<br />\nData em que uma decisão se torna final e irrecorrível, tornando a sentença conclusiva e obrigatória. <br />\nA partir dessa data, o caso não pode ser reaberto ou contestado. Utilizado apenas para casos judiciais\n",
                 "example": "<data_transito_julgado_do_processo>"
               },
-              "forecastedEndDate": {
+              "forecastEndDate": {
                 "type": [
                   "string",
                   "null"
@@ -9710,18 +10249,6 @@
             "type": "string",
             "description": "**The identity value**",
             "example": "<value>"
-          }
-        }
-      },
-      "SimpleObjectIdWrite": {
-        "title": "Identificador",
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "description": "**The item unique identifier**",
-            "example": "<global_unique_identifier>"
           }
         }
       },
@@ -11328,7 +11855,7 @@
             "description": "**Data de trânsito em julgado**<br />\nData em que uma decisão se torna final e irrecorrível, tornando a sentença conclusiva e obrigatória. <br />\nA partir dessa data, o caso não pode ser reaberto ou contestado. Utilizado apenas para casos judiciais\n",
             "example": "<data_transito_julgado_do_processo>"
           },
-          "forecastedEndDate": {
+          "forecastEndDate": {
             "type": [
               "string",
               "null"
@@ -12285,7 +12812,7 @@
             "example": "<data_inicial>",
             "description": "Legal service agreement's start date"
           },
-          "forecastedEndDate": {
+          "forecastEndDate": {
             "type": "string",
             "format": "date-time",
             "example": "<data_prevista_encerramento>",
@@ -12360,7 +12887,7 @@
             "example": "<data_inicial>",
             "description": "Legal service agreement's start date"
           },
-          "forecastedEndDate": {
+          "forecastEndDate": {
             "type": "string",
             "format": "date-time",
             "example": "<data_prevista_encerramento>",
@@ -12817,11 +13344,12 @@
           },
           {
             "properties": {
-              "clientId": {
-                "type": "string",
-                "format": "uuid",
-                "example": "<uuid>",
-                "description": "Client unique identifier"
+              "clients": {
+                "type": "array",
+                "description": "**Clients linked to the product** (a product can serve more than one client)",
+                "items": {
+                  "$ref": "#/components/schemas/SimpleEntityGet"
+                }
               },
               "productName": {
                 "type": "string",
@@ -12836,6 +13364,36 @@
             }
           }
         ]
+      },
+      "ProductEntityWrite": {
+        "title": "ProductEntity",
+        "description": "Product",
+        "type": "object",
+        "required": [
+          "productName",
+          "clients"
+        ],
+        "properties": {
+          "productName": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "<product_name>",
+            "description": "**Product name** (required, up to 100 characters)"
+          },
+          "clients": {
+            "type": "array",
+            "minItems": 1,
+            "description": "**Clients linked to the product**<br />At least one client; only the `id` is used and repeated clients are rejected",
+            "items": {
+              "$ref": "#/components/schemas/SimpleObjectIdWrite"
+            }
+          },
+          "customFields": {
+            "type": "object",
+            "example": {},
+            "description": "**Custom fields for this product** (up to 2000 characters when serialized)"
+          }
+        }
       },
       "SubjectMatterEntityGet": {
         "title": "Subject matter",
@@ -12993,38 +13551,36 @@
           }
         }
       },
-      "TipoDePush-2": {
-        "title": "TipoDePush",
-        "type": "string",
-        "example": "PUBLICACAO",
-        "description": "PUBLICACAO<br/>\nANDAMENTO<br/>\n"
-      },
-      "CaseFlattenGet": {
-        "title": "Dados simplificados do caso (CaseFlatten)",
+      "CourtOrderCaseFlattenGet": {
+        "title": "Dados simplificados do caso da publicação (CourtOrderCaseFlatten)",
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "description": "**The case unique identifier**",
-            "example": "<global_unique_identifier>"
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CaseFlattenGet"
           },
-          "title": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "**Nome jurídico do caso**",
-            "example": "<titulo_do_processo>"
-          },
-          "identities": {
-            "type": "array",
-            "description": "**Identificação do caso, como número CNJ, ids de sistemas externos, etc**",
-            "items": {
-              "$ref": "#/components/schemas/CaseIdentityEntityGet"
+          {
+            "type": "object",
+            "properties": {
+              "caseProcedure": {
+                "description": "**Rito ou procedimento do caso**<br />\nPreenchido só nos tipos de caso que têm rito (judicial, administrativo e arbitragem)\n",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
             }
           }
-        }
+        ]
+      },
+      "CourtOrderStatus": {
+        "title": "CourtOrderStatus",
+        "type": "string",
+        "example": "NOVA",
+        "description": "NOVA<br/>\nVISUALIZADA<br/>\nFINALIZADA<br/>\n"
       },
       "CourtOrderEntityGet": {
         "title": "Dados de publicação (CourtOrder)",
@@ -13205,7 +13761,7 @@
               "type": {
                 "oneOf": [
                   {
-                    "$ref": "#/components/schemas/TipoDePush-2"
+                    "$ref": "#/components/schemas/TipoDePush"
                   },
                   {
                     "type": "null"
@@ -13233,7 +13789,40 @@
               "caseInfo": {
                 "oneOf": [
                   {
-                    "$ref": "#/components/schemas/CaseFlattenGet"
+                    "$ref": "#/components/schemas/CourtOrderCaseFlattenGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status": {
+                "description": "**Situação da publicação**<br />\nSem valor gravado, conta como `NOVA`\n",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CourtOrderStatus"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "group": {
+                "description": "**Área do caso vinculado à publicação**<br />\nNulo quando a publicação não está vinculada a um caso. Somente leitura e filtro\n",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "owner": {
+                "description": "**Responsável pelo caso vinculado à publicação**<br />\nNulo quando a publicação não está vinculada a um caso. Somente leitura e filtro\n",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
                   },
                   {
                     "type": "null"
@@ -13934,10 +14523,190 @@
                     "type": "null"
                   }
                 ]
+              },
+              "createdBy": {
+                "description": "**Funcionário que criou o andamento (null quando o e-mail gravado não corresponde a um funcionário)**",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "updatedBy": {
+                "description": "**Funcionário que atualizou o andamento por último (null quando nunca foi atualizado ou o e-mail gravado não corresponde a um funcionário)**",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             }
           }
         ]
+      },
+      "DocketEntryEntityWrite": {
+        "title": "Andamento (DocketEntry)",
+        "description": "**Dados para criar um andamento**<br/>\nSó `provider` é obrigatório. `type` não é enviado (todo andamento é criado com o tipo ANDAMENTO) e `customFields` é gravado vazio.\n",
+        "type": "object",
+        "required": [
+          "provider"
+        ],
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/PushProvider"
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "string de exemplo",
+            "description": "**Conteúdo do andamento**"
+          },
+          "docketEntryDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": "2025-01-01T12:00:00.000Z",
+            "description": "**Data do andamento**"
+          },
+          "captureDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": "2025-01-01T12:00:00.000Z",
+            "description": "**Quando não enviada, usa a data e hora atual**"
+          },
+          "dateOfAvailability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "example": "2025-01-01T12:00:00.000Z",
+            "description": ""
+          },
+          "court": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 400,
+            "example": "string de exemplo",
+            "description": ""
+          },
+          "courtSystem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255,
+            "example": "string de exemplo",
+            "description": ""
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 400,
+            "example": "string de exemplo",
+            "description": ""
+          },
+          "jurisdictionTitle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 400,
+            "example": "string de exemplo",
+            "description": ""
+          },
+          "courtHouse": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255,
+            "example": "string de exemplo",
+            "description": ""
+          },
+          "adjudicatingCourt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 400,
+            "example": "string de exemplo",
+            "description": ""
+          },
+          "externalCnjId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "example": "string de exemplo",
+            "description": ""
+          },
+          "eventType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255,
+            "example": "string de exemplo",
+            "description": ""
+          },
+          "courtLevel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Instance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "externalCnjClassification": {
+            "type": "array",
+            "description": "**Movimentos CNJ do andamento. Cada código deve existir no cadastro de movimentos CNJ**",
+            "items": {
+              "type": "object",
+              "required": [
+                "classificationCode"
+              ],
+              "properties": {
+                "classificationCode": {
+                  "type": "string",
+                  "example": "<codigo_do_movimento_cnj>",
+                  "description": "**Código do movimento CNJ (número inteiro)**"
+                }
+              }
+            }
+          },
+          "caseInfo": {
+            "description": "**Processo vinculado ao andamento**<br/>\n`Apenas o Id é utilizado e o processo deve existir`\n",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SimpleObjectIdWrite"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
       },
       "DecisionTypeEntityGet": {
         "title": "Decision Type",
@@ -14115,6 +14884,36 @@
                 ],
                 "example": "<remedy_name>",
                 "description": "**Remedy name**<br />Filterable by `Name.pt-BR`"
+              }
+            }
+          }
+        ]
+      },
+      "ApplicantEntityGet": {
+        "title": "Applicant",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<nome>",
+                "description": "**Applicant's name**<br />The `id` is the one accepted as `applicant` in a timesheet"
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<email>",
+                "description": "**Applicant's e-mail**"
               }
             }
           }

@@ -1,0 +1,27 @@
+tags:
+  - Product
+summary: "/products/:id"
+description: |
+  **Delete a product by unique identifier**<br />
+  The deletion is physical and also removes the links with clients. A product used by one or more cases cannot be deleted (returns error)
+operationId: products-id-delete
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

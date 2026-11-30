@@ -6,13 +6,11 @@ properties:
     format: uuid
     description: "**Client unique identifier**"
     example: <global_unique_identifier>
-  classificationId:
-    type: string
-    format: uuid
+  type:
+    $ref: ../../schemas/common/SimpleObjectIdWrite.yaml
     description: |
-      **Identificador da classificação**<br />
+      **Classificação do lançamento**<br />
       A lista de classificações vem de `/timesheetClassifications`. A classificação precisa ser ativa e valer para a área do lançamento
-    example: <global_unique_identifier>
   area:
     $ref: ../../schemas/common/SimpleEntityWrite.yaml
     description: |
@@ -21,17 +19,18 @@ properties:
   owner:
     $ref: ../../schemas/common/SimpleEntityWrite.yaml
     description: "**Responsável**"
-  date:
+  workDate:
     type: string
     format: date-time
-    description: "**Data**"
+    description: "**Data do lançamento**"
     example: <data>
-  hours:
-    type: string
-    example: <hora>
+  timeSpent:
+    type: integer
+    minimum: 1
+    example: 90
     description: |
-      **Horas (quantidade de horas do lançamento)**<br />
-      `Format: hh:mm:ss`
+      **Tempo gasto, sempre em minutos inteiros** (mínimo 1)<br />
+      Ex.: `90` = 1h30
   taskCode:
     type: [string, "null"]
     description: "**Código da Tarefa**"
@@ -47,13 +46,16 @@ properties:
     type: [string, "null"]
     description: "**Descrição**"
     example: <descricao>
-  taskType:
-    $ref: ../../enums/v2_case-management/TipoDeTarefaTimesheet.yaml
+  task:
+    $ref: ../../schemas/common/SimpleObjectIdWrite.yaml
+    description: |
+      **Tarefa a vincular ao lançamento**<br />
+      Só o `id` é usado e a tarefa deve existir. Não pode ser alterada por PATCH
   links:
     type: array
     description: |
       **Push (publicação) vinculado ao lançamento**<br />
-      Somente o `id` do primeiro item é considerado
+      Somente o `id` do primeiro item é considerado. Só vale se o caso já estiver vinculado à publicação
     items:
       type: object
       properties:

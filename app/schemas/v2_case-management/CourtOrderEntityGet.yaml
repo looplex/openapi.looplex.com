@@ -87,7 +87,7 @@ allOf:
           $ref: ./ClassificationTypeCNJGet.yaml
       type:
         oneOf:
-          - $ref: ../../enums/v2_court_order/TipoDePush.yaml
+          - $ref: ../../enums/common/TipoDePush.yaml
           - type: "null"
       eventType:
         type: [string, "null"]
@@ -101,7 +101,28 @@ allOf:
           - type: "null"
       caseInfo:
         oneOf:
-          - $ref: ./CaseFlattenGet.yaml
+          - $ref: ./CourtOrderCaseFlattenGet.yaml
+          - type: "null"
+      status:
+        description: |
+          **Situação da publicação**<br />
+          Sem valor gravado, conta como `NOVA`
+        oneOf:
+          - $ref: ../../enums/v2_case-management/CourtOrderStatus.yaml
+          - type: "null"
+      group:
+        description: |
+          **Área do caso vinculado à publicação**<br />
+          Nulo quando a publicação não está vinculada a um caso. Somente leitura e filtro
+        oneOf:
+          - $ref: ../common/SimpleEntityGet.yaml
+          - type: "null"
+      owner:
+        description: |
+          **Responsável pelo caso vinculado à publicação**<br />
+          Nulo quando a publicação não está vinculada a um caso. Somente leitura e filtro
+        oneOf:
+          - $ref: ../common/SimpleEntityGet.yaml
           - type: "null"
       createdBy:
         description: "**Funcionário que criou a publicação (null quando o e-mail gravado não corresponde a um funcionário)**"

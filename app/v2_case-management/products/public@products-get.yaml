@@ -1,7 +1,9 @@
 tags:
   - Product
 summary: "/products"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**<br />
+  Valid filter properties: `Id`, `Name`, `ClientId`
 operationId: products-get
 
 # query / path parameters

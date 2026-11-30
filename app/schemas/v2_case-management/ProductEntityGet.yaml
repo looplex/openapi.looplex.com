@@ -4,11 +4,11 @@ type: object
 allOf:
   - $ref: ../../scim/ResourceGet.yaml
   - properties:
-      clientId:
-        type: string
-        format: uuid
-        example: "<uuid>"
-        description: "Client unique identifier"
+      clients:
+        type: array
+        description: "**Clients linked to the product** (a product can serve more than one client)"
+        items:
+          $ref: ../common/SimpleEntityGet.yaml
       productName:
         type: string
         example: "<product_name>"

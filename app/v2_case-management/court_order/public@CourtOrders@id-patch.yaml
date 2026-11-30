@@ -9,13 +9,15 @@ description: |
   |---|---|
   | `EventType` | Event type (filled by AI after the capture of the court order) |
   | `CaseInfo` | Case linked to the court order. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
+  | `Status` | Court order status: `NOVA`, `VISUALIZADA` or `FINALIZADA` (enum name, case-insensitive; cannot be null) |
 
   Only the `replace` operation is supported.
 
   ```json
   [
     { "op": "replace", "path": "EventType", "value": "<event_type>" },
-    { "op": "replace", "path": "CaseInfo", "value": { "id": "<case_unique_identifier>" } }
+    { "op": "replace", "path": "CaseInfo", "value": { "id": "<case_unique_identifier>" } },
+    { "op": "replace", "path": "Status", "value": "FINALIZADA" }
   ]
   ```
 operationId: api-v1-CourtOrders-id-patch

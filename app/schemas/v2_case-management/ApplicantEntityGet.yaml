@@ -1,0 +1,14 @@
+title: Applicant
+type: object
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      name:
+        type: [string, "null"]
+        example: <nome>
+        description: "**Applicant's name**<br />The `id` is the one accepted as `applicant` in a timesheet"
+      email:
+        type: [string, "null"]
+        example: <email>
+        description: "**Applicant's e-mail**"

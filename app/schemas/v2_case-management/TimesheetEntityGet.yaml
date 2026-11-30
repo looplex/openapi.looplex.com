@@ -9,34 +9,30 @@ allOf:
         format: uuid
         description: "**Client unique identifier**"
         example: <global_unique_identifier>
-      classification:
-        type: [string, "null"]
-        description: "**Classificação**"
-        example: <classificacao>
-      classificationId:
-        type: [string, "null"]
-        format: uuid
+      type:
         description: |
-          **Identificador da classificação**<br />
+          **Classificação do lançamento**<br />
           A lista de classificações vem de `/timesheetClassifications`
-        example: <global_unique_identifier>
+        oneOf:
+          - $ref: ../common/SimpleEntityGet.yaml
+          - type: "null"
       area:
         $ref: ../common/SimpleEntityGet.yaml
         description: "**Área do lançamento**"
       owner:
         $ref: ../common/SimpleEntityGet.yaml
         description: "**Responsável**"
-      date:
+      workDate:
         type: string
         format: date-time
-        description: "**Data**"
+        description: "**Data do lançamento**"
         example: <data>
-      hours:
-        type: string
-        example: <hora>
+      timeSpent:
+        type: integer
+        example: 90
         description: |
-          **Horas (quantidade de horas do lançamento)**<br />
-          `Format: hh:mm:ss`
+          **Tempo gasto, sempre em minutos inteiros**<br />
+          Ex.: `90` = 1h30
       taskCode:
         type: [string, "null"]
         description: "**Código da Tarefa**"
@@ -56,6 +52,16 @@ allOf:
         type: [boolean, "null"]
         example: false
         description: "**Faturado**"
+      status:
+        description: "**Situação da planilha de horas**"
+        oneOf:
+          - $ref: ../../enums/v2_case-management/TimesheetStatus.yaml
+          - type: "null"
+      employeeGroups:
+        type: array
+        description: "**Áreas do responsável pelo lançamento**"
+        items:
+          type: string
       createdAt:
         type: [string, "null"]
         format: date-time
@@ -73,15 +79,27 @@ allOf:
         $ref: ../common/SimpleEntityGet.yaml
         description: "**Atualizado por**"
       case:
-        type: object
-        description: "**The case unique identifier**"
-        properties:
-          id:
-            type: string
-            format: uuid
-            example: <global_unique_identifier>
-      taskType:
-        $ref: ../../enums/v2_case-management/TipoDeTarefaTimesheet.yaml
+        description: "**Caso do lançamento**"
+        oneOf:
+          - $ref: ./CaseFlattenGet.yaml
+          - type: "null"
+      task:
+        description: "**Tarefa vinculada ao lançamento**"
+        oneOf:
+          - type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+                example: <global_unique_identifier>
+              name:
+                type: [string, "null"]
+                description: "**Título da tarefa**"
+              type:
+                type: [string, "null"]
+                enum: [MEETING, DEADLINE, FIELD_TASK, COURT_HEARING]
+                description: "**Tipo da tarefa**"
+          - type: "null"
       links:
         type: array
         items:

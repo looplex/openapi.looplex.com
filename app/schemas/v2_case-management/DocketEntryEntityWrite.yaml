@@ -1,0 +1,92 @@
+title: Andamento (DocketEntry)
+description: |
+  **Dados para criar um andamento**<br/>
+  Só `provider` é obrigatório. `type` não é enviado (todo andamento é criado com o tipo ANDAMENTO) e `customFields` é gravado vazio.
+type: object
+required:
+  - provider
+properties:
+  provider:
+    $ref: ../../enums/v2_case-management/PushProvider.yaml
+  content:
+    type: [string, "null"]
+    example: "string de exemplo"
+    description: "**Conteúdo do andamento**"
+  docketEntryDate:
+    type: [string, "null"]
+    format: date-time
+    example: "2025-01-01T12:00:00.000Z"
+    description: "**Data do andamento**"
+  captureDate:
+    type: [string, "null"]
+    format: date-time
+    example: "2025-01-01T12:00:00.000Z"
+    description: "**Quando não enviada, usa a data e hora atual**"
+  dateOfAvailability:
+    type: [string, "null"]
+    format: date-time
+    example: "2025-01-01T12:00:00.000Z"
+    description: ""
+  court:
+    type: [string, "null"]
+    maxLength: 400
+    example: "string de exemplo"
+    description: ""
+  courtSystem:
+    type: [string, "null"]
+    maxLength: 255
+    example: "string de exemplo"
+    description: ""
+  region:
+    type: [string, "null"]
+    maxLength: 400
+    example: "string de exemplo"
+    description: ""
+  jurisdictionTitle:
+    type: [string, "null"]
+    maxLength: 400
+    example: "string de exemplo"
+    description: ""
+  courtHouse:
+    type: [string, "null"]
+    maxLength: 255
+    example: "string de exemplo"
+    description: ""
+  adjudicatingCourt:
+    type: [string, "null"]
+    maxLength: 400
+    example: "string de exemplo"
+    description: ""
+  externalCnjId:
+    type: [string, "null"]
+    maxLength: 40
+    example: "string de exemplo"
+    description: ""
+  eventType:
+    type: [string, "null"]
+    maxLength: 255
+    example: "string de exemplo"
+    description: ""
+  courtLevel:
+    oneOf:
+      - $ref: ../../enums/v2_case-management/Instance.yaml
+      - type: "null"
+  externalCnjClassification:
+    type: array
+    description: "**Movimentos CNJ do andamento. Cada código deve existir no cadastro de movimentos CNJ**"
+    items:
+      type: object
+      required:
+        - classificationCode
+      properties:
+        classificationCode:
+          type: string
+          example: <codigo_do_movimento_cnj>
+          description: "**Código do movimento CNJ (número inteiro)**"
+  caseInfo:
+    description: |
+      **Processo vinculado ao andamento**<br/>
+      `Apenas o Id é utilizado e o processo deve existir`
+    oneOf:
+      - $ref: ../../schemas/common/SimpleObjectIdWrite.yaml
+      - type: "null"

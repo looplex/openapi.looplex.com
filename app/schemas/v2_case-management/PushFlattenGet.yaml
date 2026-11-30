@@ -7,7 +7,7 @@ properties:
     description: "**Identificador do push (publicação ou andamento)**"
     example: <global_unique_identifier>
   type:
-    $ref: ../../enums/v2_case-management/TipoDePush.yaml
+    $ref: ../../enums/common/TipoDePush.yaml
   date:
     type: [string, "null"]
     format: date-time
