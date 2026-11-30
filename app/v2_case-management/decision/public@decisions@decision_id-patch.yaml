@@ -21,8 +21,6 @@ description: |
   | <code style="white-space: nowrap">DecisionType</code> | Id (uuid) of the decision type, sent as a string |
   | <code style="white-space: nowrap">TrialType</code> | Id (uuid) of the trial type, sent as a string |
   | <code style="white-space: nowrap">JudgementContent</code> | Id (uuid) of the judgement content, sent as a string |
-  | <code style="white-space: nowrap">ProceduralMatter</code> | Id (uuid) of the procedural matter, sent as a string |
-
   The values in the example below are only examples of allowed values.
 
   ```json
@@ -40,8 +38,7 @@ description: |
     { "op": "replace", "path": "RemedyType", "value": "<remedy_uuid>" },
     { "op": "replace", "path": "DecisionType", "value": "<decision_type_uuid>" },
     { "op": "replace", "path": "TrialType", "value": "<trial_type_uuid>" },
-    { "op": "replace", "path": "JudgementContent", "value": "<judgement_content_uuid>" },
-    { "op": "replace", "path": "ProceduralMatter", "value": "<procedural_matter_uuid>" }
+    { "op": "replace", "path": "JudgementContent", "value": "<judgement_content_uuid>" }
   ]
   ```
 

@@ -9,22 +9,16 @@ description: |
   |---|---|
   | <code style="white-space: nowrap">Name</code> | Nome da parte |
   | <code style="white-space: nowrap">NickName</code> | Apelido da parte |
-  | <code style="white-space: nowrap">IsMainParty</code> | Indica se é a parte principal. Valores permitidos: `true` ou `false` |
-  | <code style="white-space: nowrap">Represents</code> | Array de strings, gravadas como informadas (sem busca por documento ou nome) |
   | <code style="white-space: nowrap">LawyerOffice</code> | Escritório de advocacia |
-  | <code style="white-space: nowrap">BusinessStructure</code> | Estrutura societária |
-  | <code style="white-space: nowrap">Nationality</code> | Nacionalidade |
-  | <code style="white-space: nowrap">Occupation</code> | Ocupação |
+  | <code style="white-space: nowrap">Nationality</code> | Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país |
   | <code style="white-space: nowrap">Dob</code> | Data de nascimento, no formato date-time |
   | <code style="white-space: nowrap">Gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum) |
-  | <code style="white-space: nowrap">Position</code> | Valores permitidos: `ACTIVE`, `PASSIVE`, `THIRD_PARTY`, `NONE` ou `OTHER` (nome do enum) |
   | <code style="white-space: nowrap">MaritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum) |
-  | <code style="white-space: nowrap">Addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |
+  | <code style="white-space: nowrap">Addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |
   | <code style="white-space: nowrap">Addresses/{id}</code> | Remove o endereço com o `id` (UUID) informado. Operação: `remove` |
-  | <code style="white-space: nowrap">PhoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |
+  | <code style="white-space: nowrap">PhoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |
   | <code style="white-space: nowrap">PhoneNumbers/{id}</code> | Remove o telefone com o `id` (UUID) informado. Operação: `remove` |
-  | <code style="white-space: nowrap">Emails</code> | Array de e-mails. Somente `replace` |
-  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operações: `replace` e `add`; `remove` não é suportado. |
+  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |
   | <code style="white-space: nowrap">CustomFields</code> | Patch em campos customizados |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
@@ -33,21 +27,15 @@ description: |
   [
     { "op": "replace", "path": "Name", "value": "<nome>" },
     { "op": "replace", "path": "NickName", "value": "<apelido>" },
-    { "op": "replace", "path": "IsMainParty", "value": true },
-    { "op": "replace", "path": "Represents", "value": [ "<valor>" ] },
     { "op": "replace", "path": "LawyerOffice", "value": "<escritorio>" },
-    { "op": "replace", "path": "BusinessStructure", "value": "<estrutura>" },
     { "op": "replace", "path": "Nationality", "value": "<nacionalidade>" },
-    { "op": "replace", "path": "Occupation", "value": "<ocupacao>" },
     { "op": "replace", "path": "Dob", "value": "1990-01-01T00:00:00.000Z" },
     { "op": "replace", "path": "Gender", "value": "MALE" },
-    { "op": "replace", "path": "Position", "value": "ACTIVE" },
     { "op": "replace", "path": "MaritalStatus", "value": "SOLTEIRO" },
     { "op": "replace", "path": "Addresses", "value": [ { "StreetAddress": "<logradouro>", "Type": "HOME" } ] },
     { "op": "remove", "path": "Addresses/<uuid>" },
     { "op": "add", "path": "PhoneNumbers", "value": [ { "Type": "mobile", "Value": "<telefone>" } ] },
     { "op": "remove", "path": "PhoneNumbers/<uuid>" },
-    { "op": "replace", "path": "Emails", "value": [ { "Value": "<email>" } ] },
     { "op": "replace", "path": "Identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
     { "op": "replace", "path": "/CustomFields/<campo>", "value": "<valor>" }
   ]

@@ -12,10 +12,10 @@ description: |
   | <code style="white-space: nowrap">TimeSpent</code> | Tempo gasto, em minutos (número inteiro) |
   | <code style="white-space: nowrap">TaskCode</code> | Código da tarefa |
   | <code style="white-space: nowrap">ActivityCode</code> | Código da atividade |
-  | <code style="white-space: nowrap">Owner</code> | Responsável. Envie `{ "id": "<uuid>" }` |
-  | <code style="white-space: nowrap">Applicant</code> | Solicitante. Envie `{ "id": "<uuid>" }` |
-  | <code style="white-space: nowrap">Area</code> | Área. Envie `{ "id": "<uuid>" }` |
-  | <code style="white-space: nowrap">Type</code> | Classificação. Envie `{ "id": "<uuid>" }` |
+  | <code style="white-space: nowrap">Owner</code> | Responsável. Envie `{ "Id": "<uuid>" }` |
+  | <code style="white-space: nowrap">Applicant</code> | Solicitante. Envie `{ "Id": "<uuid>" }` |
+  | <code style="white-space: nowrap">Area</code> | Área. Envie `{ "Id": "<uuid>" }` |
+  | <code style="white-space: nowrap">Type</code> | Classificação. Envie `{ "Id": "<uuid>" }` |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
@@ -26,10 +26,10 @@ description: |
     { "op": "replace", "path": "TimeSpent", "value": 60 },
     { "op": "replace", "path": "TaskCode", "value": "<task_code>" },
     { "op": "replace", "path": "ActivityCode", "value": "<activity_code>" },
-    { "op": "replace", "path": "Owner", "value": { "id": "<owner_unique_identifier>" } },
-    { "op": "replace", "path": "Applicant", "value": { "id": "<applicant_unique_identifier>" } },
-    { "op": "replace", "path": "Area", "value": { "id": "<area_unique_identifier>" } },
-    { "op": "replace", "path": "Type", "value": { "id": "<type_unique_identifier>" } }
+    { "op": "replace", "path": "Owner", "value": { "Id": "<owner_unique_identifier>" } },
+    { "op": "replace", "path": "Applicant", "value": { "Id": "<applicant_unique_identifier>" } },
+    { "op": "replace", "path": "Area", "value": { "Id": "<area_unique_identifier>" } },
+    { "op": "replace", "path": "Type", "value": { "Id": "<type_unique_identifier>" } }
   ]
   ```
 operationId: timesheets-id-patch

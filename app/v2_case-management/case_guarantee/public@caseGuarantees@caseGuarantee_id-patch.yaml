@@ -8,14 +8,14 @@ description: |
   | Property | Description |
   |---|---|
   | <code style="white-space: nowrap">Type</code> | Valores permitidos: `DINHEIRO`, `BENS`, `SEGURO_OU_FIANCA` ou `BLOQUEIO` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
-  | <code style="white-space: nowrap">Classification</code> | Classificação da garantia, em texto. No cadastro são aceitos `Fiança`, `Penhor`, `Hipoteca`, `Alienação Fiduciária`, `Seguro Garantia`, `Carta de Fiança` e `Outros` |
+  | <code style="white-space: nowrap">Classification</code> | Classificação da garantia, em texto |
   | <code style="white-space: nowrap">Date</code> | Data da garantia, no formato date-time (UTC) |
   | <code style="white-space: nowrap">Description</code> | Descrição (observação) da garantia |
   | <code style="white-space: nowrap">Title</code> | Identificação da garantia |
   | <code style="white-space: nowrap">Currency</code> | Valores permitidos: `BRL`, `USD` ou `EUR` (nome do enum) |
   | <code style="white-space: nowrap">Value</code> | Valor da garantia, número decimal |
   | <code style="white-space: nowrap">UpdatedValue</code> | Valor atualizado da garantia, número decimal |
-  | <code style="white-space: nowrap">Claims</code> | Vínculo com pedidos. Com `add` vincula e com `remove` desvincula. O `value` é o guid do pedido ou um objeto `{ "id": "<uuid>" }` |
+  | <code style="white-space: nowrap">Claims</code> | Vínculo com pedidos. Com `add` vincula e com `remove` desvincula, um pedido por requisição. O `value` é o guid do pedido (texto) ou um objeto `{ "id": "<uuid>" }` |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 

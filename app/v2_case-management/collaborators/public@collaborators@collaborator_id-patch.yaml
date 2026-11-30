@@ -9,7 +9,7 @@ description: |
   |---|---|
   | <code style="white-space: nowrap">Name</code> | Nome do colaborador |
   | <code style="white-space: nowrap">NickName</code> | Apelido do colaborador |
-  | <code style="white-space: nowrap">Nationality</code> | Nacionalidade |
+  | <code style="white-space: nowrap">Nationality</code> | Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país |
   | <code style="white-space: nowrap">Occupation</code> | Ocupação |
   | <code style="white-space: nowrap">CategoryId</code> | Categoria do colaborador, enviada como UUID |
   | <code style="white-space: nowrap">ExternalServiceProviderId</code> | UUID do fornecedor ao qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo |
@@ -21,12 +21,10 @@ description: |
   | <code style="white-space: nowrap">MaritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum) |
   | <code style="white-space: nowrap">Role</code> | Vínculo empregatício (`VinculoEmpregaticio`). Valores permitidos: `ESTAGIARIO`, `CLT`, `AUTONOMO`, `TERCEIRIZADO`, `OUTRO`, `SOCIO`, `CORRESPONDENTE`, `ADVOGADO` ou `APRENDIZ` (nome do enum) |
   | <code style="white-space: nowrap">Status</code> | Valores permitidos (`BooleanStatus`): `INACTIVE` ou `ACTIVE` (nome do enum) |
-  | <code style="white-space: nowrap">Addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |
-  | <code style="white-space: nowrap">Addresses/{id}</code> | Remove o endereço com o `id` (UUID) informado. Operação: `remove` |
-  | <code style="white-space: nowrap">PhoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |
-  | <code style="white-space: nowrap">PhoneNumbers/{id}</code> | Remove o telefone com o `id` (UUID) informado. Operação: `remove` |
+  | <code style="white-space: nowrap">Addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |
+  | <code style="white-space: nowrap">PhoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |
   | <code style="white-space: nowrap">Emails</code> | Array de e-mails. Somente `replace` |
-  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operações: `replace` e `add`; `remove` não é suportado. |
+  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |
   | <code style="white-space: nowrap">CustomFields</code> | Patch em campos customizados |
 
   Ao informar `ExternalServiceProviderId` ou `CompanyId` com valor, o outro vínculo é desfeito; `null` (ou `remove`) desfaz o vínculo. `Affiliation` é somente leitura.
@@ -50,9 +48,7 @@ description: |
     { "op": "replace", "path": "Role", "value": "CLT" },
     { "op": "replace", "path": "Status", "value": "ACTIVE" },
     { "op": "replace", "path": "Addresses", "value": [ { "StreetAddress": "<logradouro>", "Type": "HOME" } ] },
-    { "op": "remove", "path": "Addresses/<uuid>" },
     { "op": "add", "path": "PhoneNumbers", "value": [ { "Type": "mobile", "Value": "<telefone>" } ] },
-    { "op": "remove", "path": "PhoneNumbers/<uuid>" },
     { "op": "replace", "path": "Emails", "value": [ { "Value": "<email>" } ] },
     { "op": "replace", "path": "Identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
     { "op": "replace", "path": "/CustomFields/<campo>", "value": "<valor>" }

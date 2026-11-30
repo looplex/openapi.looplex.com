@@ -3,7 +3,7 @@ tags:
 summary: "/clients/:id"
 description: |
   **Patch Client**<br />
-  Aplica operações de patch (RFC 6902) em um cliente. Somente as propriedades abaixo podem ser alteradas, com a operação `replace` (exceto onde indicado).
+  Aplica operações de patch (RFC 6902) em um cliente. Somente as propriedades abaixo podem ser alteradas, com a operação `replace`.
 
   | Property | Description |
   |---|---|
@@ -15,7 +15,7 @@ description: |
   | <code style="white-space: nowrap">Dob</code> | Data de nascimento, no formato date-time |
   | <code style="white-space: nowrap">Gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum). |
   | <code style="white-space: nowrap">MaritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum). |
-  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operações: `replace` e `add`; `remove` não é suportado. |
+  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |
   | <code style="white-space: nowrap">CustomFields</code> | Patch em campos customizados |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
