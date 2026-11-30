@@ -1,7 +1,29 @@
 tags:
   - Entry
 summary: "/entries/:id"
-description: "**Patch Entry**"
+description: |
+  **Patch Entry**<br />
+  Only the properties below can be patched, and only with the `replace` operation.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">Date</code> | Entry date, in date-time format |
+  | <code style="white-space: nowrap">Classification</code> | Entry classification |
+  | <code style="white-space: nowrap">Description</code> | Entry text |
+  | <code style="white-space: nowrap">IsInternal</code> | Whether the entry is for internal use only. Allowed values: `true` or `false` |
+  | <code style="white-space: nowrap">ClassificationType</code> | Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name). A value that is not one of these leaves the current type unchanged |
+
+  The values in the example below are only examples of allowed values.
+
+  ```json
+  [
+    { "op": "replace", "path": "Date", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "Classification", "value": "<classification>" },
+    { "op": "replace", "path": "Description", "value": "<description>" },
+    { "op": "replace", "path": "IsInternal", "value": true },
+    { "op": "replace", "path": "ClassificationType", "value": "MANUAL" }
+  ]
+  ```
 operationId: entries-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

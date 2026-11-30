@@ -2459,7 +2459,7 @@
           "Entry"
         ],
         "summary": "/entries/:id",
-        "description": "**Patch Entry**",
+        "description": "**Patch Entry**<br />\nOnly the properties below can be patched, and only with the `replace` operation.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">Date</code> | Entry date, in date-time format |\n| <code style=\"white-space: nowrap\">Classification</code> | Entry classification |\n| <code style=\"white-space: nowrap\">Description</code> | Entry text |\n| <code style=\"white-space: nowrap\">IsInternal</code> | Whether the entry is for internal use only. Allowed values: `true` or `false` |\n| <code style=\"white-space: nowrap\">ClassificationType</code> | Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name). A value that is not one of these leaves the current type unchanged |\n\nThe values in the example below are only examples of allowed values.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"Date\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"Classification\", \"value\": \"<classification>\" },\n  { \"op\": \"replace\", \"path\": \"Description\", \"value\": \"<description>\" },\n  { \"op\": \"replace\", \"path\": \"IsInternal\", \"value\": true },\n  { \"op\": \"replace\", \"path\": \"ClassificationType\", \"value\": \"MANUAL\" }\n]\n```\n",
         "operationId": "entries-id-patch",
         "parameters": [
           {
