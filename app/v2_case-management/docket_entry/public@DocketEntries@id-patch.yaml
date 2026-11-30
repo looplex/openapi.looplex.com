@@ -3,14 +3,14 @@ tags:
 summary: "/docketEntries/:id"
 description: |
   **Patch Docket Entry**<br />
-  The docket entries come from an external service, so only the properties below can be patched. Any other property is rejected with the error `Property 'X' cannot be patched`.
+  The docket entries come from an external service, so only the properties below can be patched, and only with the `replace` operation.
 
   | Property | Description |
   |---|---|
-  | `EventType` | Event type (filled by AI after the capture). Cannot be null or blank |
-  | `CaseInfo` | Case linked to the docket entry. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
+  | <code style="white-space: nowrap">EventType</code> | Event type (string), filled by AI after the capture |
+  | <code style="white-space: nowrap">CaseInfo</code> | Case linked to the docket entry. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
 
-  Only the `replace` operation is supported.
+  The values in the example below are only examples of allowed values.
 
   ```json
   [

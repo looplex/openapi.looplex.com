@@ -2,11 +2,36 @@ tags:
   - Timesheet
 summary: "/timesheets/:id"
 description: |
-  **Patch timesheet properties**<br />
-  Propriedades que podem ser alteradas: `Description`, `WorkDate`, `TimeSpent` (minutos inteiros, mínimo 1), `TaskCode`, `ActivityCode`, `Owner`, `Applicant`, `Area` e `Type`.<br />
-  `Area` precisa ser uma das áreas ativas do responsável e `Type` (classificação) uma classificação ativa que valha para a área.<br />
-  `Description`, `WorkDate`, `TimeSpent`, `Owner`, `Area` e `Type` são obrigatórios e não podem ser removidos nem receber valor vazio.<br />
-  Um lançamento que já está em faturamento não pode ser alterado (retorna erro)
+  **Patch Timesheet**<br />
+  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">Description</code> | Descrição do lançamento (texto) |
+  | <code style="white-space: nowrap">WorkDate</code> | Data do trabalho, em formato date-time em UTC |
+  | <code style="white-space: nowrap">TimeSpent</code> | Tempo gasto, em minutos (número inteiro) |
+  | <code style="white-space: nowrap">TaskCode</code> | Código da tarefa |
+  | <code style="white-space: nowrap">ActivityCode</code> | Código da atividade |
+  | <code style="white-space: nowrap">Owner</code> | Responsável. Envie `{ "id": "<uuid>" }` |
+  | <code style="white-space: nowrap">Applicant</code> | Solicitante. Envie `{ "id": "<uuid>" }` |
+  | <code style="white-space: nowrap">Area</code> | Área. Envie `{ "id": "<uuid>" }` |
+  | <code style="white-space: nowrap">Type</code> | Classificação. Envie `{ "id": "<uuid>" }` |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "Description", "value": "<description>" },
+    { "op": "replace", "path": "WorkDate", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "TimeSpent", "value": 60 },
+    { "op": "replace", "path": "TaskCode", "value": "<task_code>" },
+    { "op": "replace", "path": "ActivityCode", "value": "<activity_code>" },
+    { "op": "replace", "path": "Owner", "value": { "id": "<owner_unique_identifier>" } },
+    { "op": "replace", "path": "Applicant", "value": { "id": "<applicant_unique_identifier>" } },
+    { "op": "replace", "path": "Area", "value": { "id": "<area_unique_identifier>" } },
+    { "op": "replace", "path": "Type", "value": { "id": "<type_unique_identifier>" } }
+  ]
+  ```
 operationId: timesheets-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

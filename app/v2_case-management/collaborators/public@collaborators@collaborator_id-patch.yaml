@@ -2,24 +2,62 @@ tags:
   - Collaborator
 summary: "/collaborators/:id"
 description: |
-  **Patch collaborator properties**
+  **Patch Collaborator**<br />
+  Aplica operações de patch (RFC 6902) em um colaborador. As propriedades abaixo podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações.
 
-  Aplica operações de patch (RFC 6902) em um colaborador. Campos suportados em `path` (não diferencia maiúsculas/minúsculas):
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">Name</code> | Nome do colaborador |
+  | <code style="white-space: nowrap">NickName</code> | Apelido do colaborador |
+  | <code style="white-space: nowrap">Nationality</code> | Nacionalidade |
+  | <code style="white-space: nowrap">Occupation</code> | Ocupação |
+  | <code style="white-space: nowrap">CategoryId</code> | Categoria do colaborador, enviada como UUID |
+  | <code style="white-space: nowrap">ExternalServiceProviderId</code> | UUID do fornecedor ao qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo |
+  | <code style="white-space: nowrap">CompanyId</code> | UUID da empresa à qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo |
+  | <code style="white-space: nowrap">Dob</code> | Data de nascimento, no formato date-time |
+  | <code style="white-space: nowrap">AdmissionDate</code> | Data de admissão, no formato date-time |
+  | <code style="white-space: nowrap">DemissionDate</code> | Data de demissão, no formato date-time |
+  | <code style="white-space: nowrap">Gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum) |
+  | <code style="white-space: nowrap">MaritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum) |
+  | <code style="white-space: nowrap">Role</code> | Vínculo empregatício (`VinculoEmpregaticio`). Valores permitidos: `ESTAGIARIO`, `CLT`, `AUTONOMO`, `TERCEIRIZADO`, `OUTRO`, `SOCIO`, `CORRESPONDENTE`, `ADVOGADO` ou `APRENDIZ` (nome do enum) |
+  | <code style="white-space: nowrap">Status</code> | Valores permitidos (`BooleanStatus`): `INACTIVE` ou `ACTIVE` (nome do enum) |
+  | <code style="white-space: nowrap">Addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |
+  | <code style="white-space: nowrap">Addresses/{id}</code> | Remove o endereço com o `id` (UUID) informado. Operação: `remove` |
+  | <code style="white-space: nowrap">PhoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |
+  | <code style="white-space: nowrap">PhoneNumbers/{id}</code> | Remove o telefone com o `id` (UUID) informado. Operação: `remove` |
+  | <code style="white-space: nowrap">Emails</code> | Array de e-mails. Somente `replace` |
+  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operações: `replace` e `add`; `remove` não é suportado. |
+  | <code style="white-space: nowrap">CustomFields</code> | Patch em campos customizados |
 
-  - `Name`, `NickName`, `Nationality`, `Occupation`: substituem o valor.
-  - `CategoryId`: UUID.
-  - `ExternalServiceProviderId` e `CompanyId`: UUID do fornecedor ou da empresa a que o colaborador está vinculado. O vínculo é exclusivo: informar um com valor desfaz o outro, e `null` (ou `remove`) desfaz o vínculo. Os dois com valor no mesmo patch são recusados (`ExternalServiceProviderId and CompanyId cannot be both informed`). `Affiliation` é só leitura.
-  - `Dob`, `AdmissionDate`, `DemissionDate`: datas.
-  - `Gender`, `MaritalStatus`: devem ser valores válidos do respectivo enum.
-  - `Role`: vínculo empregatício, deve ser um valor válido de `VinculoEmpregaticio`.
-  - `Status`: deve ser um valor válido de `BooleanStatus` (`INACTIVE` ou `ACTIVE`).
-  - `Addresses` e `PhoneNumbers`: `add` (acrescenta os itens do array informado em `value`), `replace` (substitui toda a lista) e `remove` (`path` no formato `Addresses/{id}` ou `PhoneNumbers/{id}`, com `id` UUID).
-  - `Emails`: somente `replace`.
-  - `Identities`: `replace` e `add`; `remove` não é suportado. Cada item deve ter `IdentityProviderType` e `Value`; é obrigatório existir uma identidade `CPF`.
-  - `CustomFields`: patch em campos customizados.
+  Ao informar `ExternalServiceProviderId` ou `CompanyId` com valor, o outro vínculo é desfeito; `null` (ou `remove`) desfaz o vínculo. `Affiliation` é somente leitura.
 
-  Os campos `Name`, `NickName`, `Role`, `Occupation`, `MaritalStatus`, `Status`, `Gender` e `AdmissionDate` são obrigatórios após aplicar o patch: vale o valor do patch, quando existir, senão o valor atual do colaborador. Um patch que esvazie um deles falha com `<Campo> is required`.
-  Só é permitido um e-mail e um endereço por colaborador.
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "Name", "value": "<nome>" },
+    { "op": "replace", "path": "NickName", "value": "<apelido>" },
+    { "op": "replace", "path": "Nationality", "value": "<nacionalidade>" },
+    { "op": "replace", "path": "Occupation", "value": "<ocupacao>" },
+    { "op": "replace", "path": "CategoryId", "value": "<uuid>" },
+    { "op": "replace", "path": "ExternalServiceProviderId", "value": "<uuid>" },
+    { "op": "replace", "path": "CompanyId", "value": null },
+    { "op": "replace", "path": "Dob", "value": "1990-01-01T00:00:00.000Z" },
+    { "op": "replace", "path": "AdmissionDate", "value": "2025-01-01T00:00:00.000Z" },
+    { "op": "replace", "path": "DemissionDate", "value": "2026-01-01T00:00:00.000Z" },
+    { "op": "replace", "path": "Gender", "value": "MALE" },
+    { "op": "replace", "path": "MaritalStatus", "value": "SOLTEIRO" },
+    { "op": "replace", "path": "Role", "value": "CLT" },
+    { "op": "replace", "path": "Status", "value": "ACTIVE" },
+    { "op": "replace", "path": "Addresses", "value": [ { "StreetAddress": "<logradouro>", "Type": "HOME" } ] },
+    { "op": "remove", "path": "Addresses/<uuid>" },
+    { "op": "add", "path": "PhoneNumbers", "value": [ { "Type": "mobile", "Value": "<telefone>" } ] },
+    { "op": "remove", "path": "PhoneNumbers/<uuid>" },
+    { "op": "replace", "path": "Emails", "value": [ { "Value": "<email>" } ] },
+    { "op": "replace", "path": "Identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
+    { "op": "replace", "path": "/CustomFields/<campo>", "value": "<valor>" }
+  ]
+  ```
 operationId: collaborators-collaborator_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

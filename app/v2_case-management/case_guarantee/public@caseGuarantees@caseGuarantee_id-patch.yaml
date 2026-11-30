@@ -2,9 +2,37 @@ tags:
   - Case Guarantee
 summary: "/caseGuarantees/:id"
 description: |
-  **Patch case guarantee property**<br />
-  **Paths suportados:** type, classification, date (UTC), description, currency, value, updatedValue<br />
-  **Vínculo com pedidos:** path `claims` com op `add` (vincula) ou `remove` (desvincula); o value é o guid do pedido ou um objeto com `id`
+  **Patch case guarantee**<br />
+  Somente as propriedades abaixo podem ser alteradas, com a operação `replace`, exceto o vínculo com pedidos (`Claims`), que usa `add` ou `remove`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">Type</code> | Valores permitidos: `DINHEIRO`, `BENS`, `SEGURO_OU_FIANCA` ou `BLOQUEIO` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
+  | <code style="white-space: nowrap">Classification</code> | Classificação da garantia, em texto. No cadastro são aceitos `Fiança`, `Penhor`, `Hipoteca`, `Alienação Fiduciária`, `Seguro Garantia`, `Carta de Fiança` e `Outros` |
+  | <code style="white-space: nowrap">Date</code> | Data da garantia, no formato date-time (UTC) |
+  | <code style="white-space: nowrap">Description</code> | Descrição (observação) da garantia |
+  | <code style="white-space: nowrap">Title</code> | Identificação da garantia |
+  | <code style="white-space: nowrap">Currency</code> | Valores permitidos: `BRL`, `USD` ou `EUR` (nome do enum) |
+  | <code style="white-space: nowrap">Value</code> | Valor da garantia, número decimal |
+  | <code style="white-space: nowrap">UpdatedValue</code> | Valor atualizado da garantia, número decimal |
+  | <code style="white-space: nowrap">Claims</code> | Vínculo com pedidos. Com `add` vincula e com `remove` desvincula. O `value` é o guid do pedido ou um objeto `{ "id": "<uuid>" }` |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "Type", "value": "DINHEIRO" },
+    { "op": "replace", "path": "Classification", "value": "Fiança" },
+    { "op": "replace", "path": "Date", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "Description", "value": "<descricao>" },
+    { "op": "replace", "path": "Title", "value": "<titulo>" },
+    { "op": "replace", "path": "Currency", "value": "BRL" },
+    { "op": "replace", "path": "Value", "value": 1000.50 },
+    { "op": "replace", "path": "UpdatedValue", "value": 1100.75 },
+    { "op": "add", "path": "Claims", "value": "<claim_uuid>" },
+    { "op": "remove", "path": "Claims", "value": { "id": "<claim_uuid>" } }
+  ]
+  ```
 operationId: caseGuarantees-caseGuarantee_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

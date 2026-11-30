@@ -2,9 +2,30 @@ tags:
   - Performance
 summary: "/performances/:id"
 description: |
-  **Patch performance property**<br />
-  **Paths suportados:** paidValue, discountedValue, discountedPercentage, paymentDate (UTC), description, status (ACTIVE ou INACTIVE)<br />
-  Os vínculos caseClaimId e caseGuaranteeId não podem ser alterados via patch
+  **Patch performance**<br />
+  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">PaidValue</code> | Valor pago, número decimal |
+  | <code style="white-space: nowrap">DiscountedValue</code> | Valor abatido, número decimal |
+  | <code style="white-space: nowrap">DiscountedPercentage</code> | Percentual abatido, número decimal |
+  | <code style="white-space: nowrap">PaymentDate</code> | Data do pagamento, no formato date-time (UTC) |
+  | <code style="white-space: nowrap">Description</code> | Descrição do cumprimento |
+  | <code style="white-space: nowrap">Status</code> | Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum, em maiúsculas) |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "PaidValue", "value": 1000.50 },
+    { "op": "replace", "path": "DiscountedValue", "value": 100 },
+    { "op": "replace", "path": "DiscountedPercentage", "value": 10 },
+    { "op": "replace", "path": "PaymentDate", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "Description", "value": "<descricao>" },
+    { "op": "replace", "path": "Status", "value": "ACTIVE" }
+  ]
+  ```
 operationId: performances-performance_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

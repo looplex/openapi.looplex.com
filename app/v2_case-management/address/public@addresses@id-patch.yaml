@@ -2,8 +2,36 @@ tags:
   - Address
 summary: "/addresses/:id"
 description: |
-  **Patch properties**<br />
-  Propriedades que podem ser alteradas: `StreetAddress`, `StreetAddressNumber`, `ExtendedAddress`, `Type`, `Country`, `Region`, `Locality`, `PostalCode` e `CustomFields`
+  **Patch Address**<br />
+  Somente as propriedades abaixo podem ser alteradas, com a operação `replace`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">StreetAddress</code> | Logradouro |
+  | <code style="white-space: nowrap">StreetAddressNumber</code> | Número do endereço |
+  | <code style="white-space: nowrap">ExtendedAddress</code> | Complemento |
+  | <code style="white-space: nowrap">Type</code> | Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum) |
+  | <code style="white-space: nowrap">Country</code> | Nome do país |
+  | <code style="white-space: nowrap">Region</code> | Nome da região (estado) |
+  | <code style="white-space: nowrap">Locality</code> | Nome da localidade (cidade) |
+  | <code style="white-space: nowrap">PostalCode</code> | CEP; somente os dígitos numéricos são gravados |
+  | <code style="white-space: nowrap">CustomFields</code> | Patch em campos customizados |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "StreetAddress", "value": "<logradouro>" },
+    { "op": "replace", "path": "StreetAddressNumber", "value": "<numero>" },
+    { "op": "replace", "path": "ExtendedAddress", "value": "<complemento>" },
+    { "op": "replace", "path": "Type", "value": "HOME" },
+    { "op": "replace", "path": "Country", "value": "<pais>" },
+    { "op": "replace", "path": "Region", "value": "<regiao>" },
+    { "op": "replace", "path": "Locality", "value": "<localidade>" },
+    { "op": "replace", "path": "PostalCode", "value": "<cep>" },
+    { "op": "replace", "path": "/CustomFields/<campo>", "value": "<valor>" }
+  ]
+  ```
 operationId: addresses-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

@@ -2,8 +2,40 @@ tags:
   - Additional information
 summary: "/additionalInformations/:id"
 description: |
-  **Patch properties**<br />
-  Propriedades que podem ser alteradas: `Name` (até 60 caracteres), `FieldSize`, `IsMandatory`, `Status`, `Schema`, `CustomFields`, `LinkType`, `Client`, `ClientGroups`, `Groups` e `Values`. `Groups`, `ClientGroups` e `Values` são substituídos pela lista enviada. `FieldType` e `CaseTypes` só podem ser definidos na criação; `Cases`, `Employees`, `Id`, `CreatedBy` e `UpdatedBy` não podem ser alterados por PATCH
+  **Patch Additional Information**<br />
+  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">Name</code> | Nome do dado complementar (texto) |
+  | <code style="white-space: nowrap">FieldSize</code> | Tamanho do campo (número inteiro) |
+  | <code style="white-space: nowrap">IsMandatory</code> | Valores permitidos: `true` ou `false` |
+  | <code style="white-space: nowrap">Status</code> | Valores permitidos: `true` ou `false` |
+  | <code style="white-space: nowrap">Schema</code> | Schema JSON (texto) |
+  | <code style="white-space: nowrap">CustomFields</code> | Objeto com campos customizados |
+  | <code style="white-space: nowrap">LinkType</code> | Valores permitidos: `CASE` ou `EMPLOYEE` (nome do enum) |
+  | <code style="white-space: nowrap">Client</code> | Envie `{ "id": "<uuid>" }` |
+  | <code style="white-space: nowrap">ClientGroups</code> | Lista de `{ "id": "<uuid>" }`. A lista enviada substitui a lista atual |
+  | <code style="white-space: nowrap">Groups</code> | Lista de `{ "id": "<uuid>" }`. A lista enviada substitui a lista atual |
+  | <code style="white-space: nowrap">Values</code> | Lista de textos. A lista enviada substitui a lista atual |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "Name", "value": "<name>" },
+    { "op": "replace", "path": "FieldSize", "value": 100 },
+    { "op": "replace", "path": "IsMandatory", "value": true },
+    { "op": "replace", "path": "Status", "value": true },
+    { "op": "replace", "path": "Schema", "value": "[]" },
+    { "op": "replace", "path": "CustomFields", "value": { "<key>": "<value>" } },
+    { "op": "replace", "path": "LinkType", "value": "CASE" },
+    { "op": "replace", "path": "Client", "value": { "id": "<client_unique_identifier>" } },
+    { "op": "replace", "path": "ClientGroups", "value": [{ "id": "<client_group_unique_identifier>" }] },
+    { "op": "replace", "path": "Groups", "value": [{ "id": "<group_unique_identifier>" }] },
+    { "op": "replace", "path": "Values", "value": ["<value1>", "<value2>"] }
+  ]
+  ```
 operationId: additionalInformations-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

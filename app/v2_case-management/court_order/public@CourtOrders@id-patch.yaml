@@ -3,15 +3,15 @@ tags:
 summary: "/courtorders/:id"
 description: |
   **Patch Court Order**<br />
-  The court orders come from an external service, so only the properties below can be patched. Any other property is rejected with the error `Property 'X' cannot be updated by patch`.
+  The court orders come from an external service, so only the properties below can be patched, and only with the `replace` operation.
 
   | Property | Description |
   |---|---|
-  | `EventType` | Event type (filled by AI after the capture of the court order) |
-  | `CaseInfo` | Case linked to the court order. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
-  | `Status` | Court order status: `NOVA`, `VISUALIZADA` or `FINALIZADA` (enum name, case-insensitive; cannot be null) |
+  | <code style="white-space: nowrap">EventType</code> | Event type (string), filled by AI after the capture of the court order |
+  | <code style="white-space: nowrap">CaseInfo</code> | Case linked to the court order. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
+  | <code style="white-space: nowrap">Status</code> | Court order status. Allowed values: `NOVA`, `VISUALIZADA` or `FINALIZADA` (enum name) |
 
-  Only the `replace` operation is supported.
+  The values in the example below are only examples of allowed values.
 
   ```json
   [

@@ -2,26 +2,38 @@ tags:
   - Client
 summary: "/clients/:id"
 description: |
-  **Patch Client**
+  **Patch Client**<br />
+  Aplica operações de patch (RFC 6902) em um cliente. Somente as propriedades abaixo podem ser alteradas, com a operação `replace` (exceto onde indicado).
 
-  Aplica operações de patch (RFC 6902) em um cliente.
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">Name</code> | Nome do cliente |
+  | <code style="white-space: nowrap">NickName</code> | Apelido do cliente |
+  | <code style="white-space: nowrap">Email</code> | E-mail do cliente |
+  | <code style="white-space: nowrap">Website</code> | Site do cliente |
+  | <code style="white-space: nowrap">Comments</code> | Comentários |
+  | <code style="white-space: nowrap">Dob</code> | Data de nascimento, no formato date-time |
+  | <code style="white-space: nowrap">Gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum). |
+  | <code style="white-space: nowrap">MaritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum). |
+  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operações: `replace` e `add`; `remove` não é suportado. |
+  | <code style="white-space: nowrap">CustomFields</code> | Patch em campos customizados |
 
-  Validação de enums no `PATCH` (**não diferencia maiúsculas de minúsculas**; o valor é gravado pelo nome canônico do enum, e.g. `"male"` vira `"MALE"`; não aceita espaços nas pontas nem valores numéricos):
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
-  - `Gender`: `FEMALE`, `MALE`. Valor inválido retorna `Gender '<valor>' is invalid`.
-  - `MaritalStatus`: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO`. Valor inválido retorna `MaritalStatus '<valor>' is invalid`.
-  - `Status`: `ACTIVE`, `INACTIVE`. Valor inválido retorna `Status '<valor>' is invalid`.
-  - `Addresses.Type` (`HOME`, `WORK`, `OTHER`, `BILLING`, `DELIVERY`) e `PhoneNumbers.Type` (`work`, `home`, `mobile`, `fax`, `pager`, `other`) também são validados sem diferenciar maiúsculas de minúsculas.
-
-  Validação de tamanho de telefone (`PhoneNumbers`, `Value`): verificada sobre o número **normalizado** (a máscara, e.g. `(11) 99999-5555`, e o zero à esquerda do DDD não contam como dígitos), exatamente como na criação:
-
-  | Tipo | Regra |
-  |------|-------|
-  | `home`, `work`, `fax` | mínimo de 8 dígitos (sem DDD) e máximo de 10 dígitos (com DDD) |
-  | `mobile`, `pager` | mínimo de 9 dígitos (sem DDD) e máximo de 11 dígitos (com DDD) |
-  | `other` | sem validação de tamanho |
-
-  Números fora da faixa retornam **400 Bad Request**. Endereços e telefones atualizados junto ao cliente usam o contexto `CLIENT`.
+  ```json
+  [
+    { "op": "replace", "path": "Name", "value": "<nome>" },
+    { "op": "replace", "path": "NickName", "value": "<apelido>" },
+    { "op": "replace", "path": "Email", "value": "<email>" },
+    { "op": "replace", "path": "Website", "value": "<site>" },
+    { "op": "replace", "path": "Comments", "value": "<comentarios>" },
+    { "op": "replace", "path": "Dob", "value": "1990-01-01T00:00:00.000Z" },
+    { "op": "replace", "path": "Gender", "value": "MALE" },
+    { "op": "replace", "path": "MaritalStatus", "value": "SOLTEIRO" },
+    { "op": "replace", "path": "Identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
+    { "op": "replace", "path": "/CustomFields/<campo>", "value": "<valor>" }
+  ]
+  ```
 operationId: clients-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

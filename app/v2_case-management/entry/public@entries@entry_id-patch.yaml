@@ -11,7 +11,7 @@ description: |
   | <code style="white-space: nowrap">Classification</code> | Entry classification |
   | <code style="white-space: nowrap">Description</code> | Entry text |
   | <code style="white-space: nowrap">IsInternal</code> | Whether the entry is for internal use only. Allowed values: `true` or `false` |
-  | <code style="white-space: nowrap">ClassificationType</code> | Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name). A value that is not one of these leaves the current type unchanged |
+  | <code style="white-space: nowrap">ClassificationType</code> | Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name) |
 
   The values in the example below are only examples of allowed values.
 

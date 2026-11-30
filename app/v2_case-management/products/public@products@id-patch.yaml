@@ -3,13 +3,21 @@ tags:
 summary: "/products/:id"
 description: |
   **Patch Product**<br />
-  Properties that can be patched: `ProductName` (required, cannot be null), `Clients` (array of clients, at least one, without repetition; each item is a guid or an object with `id`) and `CustomFields` (object).<br />
-  Only the `replace` operation is supported and each property can be sent once per request.
+  Only the properties below can be patched, and only with the `replace` operation.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">ProductName</code> | Product name (string) |
+  | <code style="white-space: nowrap">Clients</code> | Array of clients. Each item is a client guid or an object `{ "id": "<uuid>" }`. The array sent replaces the current clients |
+  | <code style="white-space: nowrap">CustomFields</code> | Object with custom fields |
+
+  The values in the example below are only examples of allowed values.
 
   ```json
   [
     { "op": "replace", "path": "ProductName", "value": "<product_name>" },
-    { "op": "replace", "path": "Clients", "value": [{ "id": "<client_unique_identifier>" }] }
+    { "op": "replace", "path": "Clients", "value": [{ "id": "<client_unique_identifier>" }] },
+    { "op": "replace", "path": "CustomFields", "value": { "<key>": "<value>" } }
   ]
   ```
 operationId: products-id-patch
