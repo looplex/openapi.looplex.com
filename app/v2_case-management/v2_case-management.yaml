@@ -1,7 +1,7 @@
 # https://redocly.com/docs/openapi-visual-reference/info/
 openapi: 3.1.1
 info:
-  version: 3.0.0
+  version: 4.0.0
   title: "Looplex Case Management"
   termsOfService: "https://docs.looplex.com.br/legal/termos-de-uso"
   contact:
@@ -282,9 +282,15 @@ paths:
   /products:
     get:
       $ref: products\public@products-get.yaml
+    post:
+      $ref: products\public@products-post.yaml
   /products/{id}:
     get:
       $ref: products\public@products@id-get.yaml
+    patch:
+      $ref: products\public@products@id-patch.yaml
+    delete:
+      $ref: products\public@products@id-delete.yaml
 
   /subjectMatters:
     get:
@@ -323,6 +329,15 @@ paths:
   /docketEntries:
     get:
       $ref: docket_entry\public@DocketEntries-get.yaml
+    post:
+      $ref: docket_entry\public@DocketEntries-post.yaml
+  /docketEntries/{id}:
+    get:
+      $ref: docket_entry\public@DocketEntries@id-get.yaml
+    patch:
+      $ref: docket_entry\public@DocketEntries@id-patch.yaml
+    delete:
+      $ref: docket_entry\public@DocketEntries@id-delete.yaml
 
 
   # Decision Types
@@ -344,6 +359,11 @@ paths:
   /remedies:
     get:
       $ref: remedies\public@remedies-get.yaml
+
+  # Applicants
+  /applicants:
+    get:
+      $ref: applicants\public@applicants-get.yaml
 
   # Trial Types
   /trialTypes:

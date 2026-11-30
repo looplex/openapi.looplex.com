@@ -2,8 +2,22 @@ tags:
   - Additional information value
 summary: "/additionalInformationValues/:id"
 description: |
-  **Patch properties**<br />
-  Somente `Value` e `CustomFields` podem ser alterados. Para mudar o vínculo, apague o valor e crie outro
+  **Patch Additional Information Value**<br />
+  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">value</code> | Valor (texto) |
+  | <code style="white-space: nowrap">customFields</code> | Valor de uma chave dos campos customizados, com o caminho `/customFields/<key>`. Valores permitidos: texto, número ou `true`/`false` |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "value", "value": "<value>" },
+    { "op": "replace", "path": "/customFields/<key>", "value": "<value>" }
+  ]
+  ```
 operationId: additionalInformationValues-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

@@ -1,0 +1,22 @@
+title: ProductEntity
+description: Product
+type: object
+required:
+  - productName
+  - clients
+properties:
+  productName:
+    type: string
+    maxLength: 100
+    example: "<product_name>"
+    description: "**Product name** (required, up to 100 characters)"
+  clients:
+    type: array
+    minItems: 1
+    description: "**Clients linked to the product**<br />At least one client; only the `id` is used and repeated clients are rejected"
+    items:
+      $ref: ../../schemas/common/SimpleObjectIdWrite.yaml
+  customFields:
+    type: object
+    example: {}
+    description: "**Custom fields for this product** (up to 2000 characters when serialized)"

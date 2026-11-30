@@ -8,18 +8,18 @@ description: |
   - /Claims
   - /TaskTemplates
 
-  **Note que 'path' deve começar com _/CustomFields_ para indicar a propriedade do patch**<br/>
+  **Note que 'path' deve começar com _/customFields_ para indicar a propriedade do patch**<br/>
       
   **Exemplo de valor primário: 'string, number, boolean...'**
   ```json
   // payload deve ser enviado no seguinte formato: 
   {
-    "path": "/CustomFields/carro/ano",
+    "path": "/customFields/carro/ano",
     "op": "replace",
     "value": 2025
   }
 
-  // vai atualizar o valor do CustomFields em um objeto 
+  // vai atualizar o valor do customFields em um objeto 
   // no seguinte formato:
   "carro": {
     "ano": 2025
@@ -34,7 +34,7 @@ description: |
   ```json
   // deve ser enviado no seguinte formato: 
   {
-    "path": "/CustomFields/carro/dono",
+    "path": "/customFields/carro/dono",
     "op": "replace",
     "value": {
       "nome": "nome do dono",
@@ -43,7 +43,7 @@ description: |
     }
   }
   
-  // vai atualizar o valor do CustomFields em um objeto 
+  // vai atualizar o valor do customFields em um objeto 
   // no seguinte formato:
   "carro": {
     "dono": {
@@ -61,7 +61,7 @@ description: |
   // se o objeto não existir, é criado
 
   // para atualizar somente o nome do dono do caso:
-  // 'path': /CustomFields/carro/dono/nome
+  // 'path': /customFields/carro/dono/nome
   // 'op': "replace",
   // 'value': "nome do dono atualizado"
   ```
@@ -71,7 +71,7 @@ description: |
     // Quando é um array, não pode ser um índice negativo
     // deve ser enviado no seguinte formato: 
     {
-      "path": "/CustomFields/carro/dono/enderecos[0]"
+      "path": "/customFields/carro/dono/enderecos[0]"
       "op": "replace",
       "value": [
         {
@@ -83,7 +83,7 @@ description: |
       ]
     }
 
-    // vai atualizar o valor do CustomFields em um objeto 
+    // vai atualizar o valor do customFields em um objeto 
     // no seguinte formato:
     "carro": {
       ... other properties ommited
@@ -110,7 +110,7 @@ description: |
 
     // para atualizar somente o nome da rua do endereco 0 dono do carro:
     {
-      "path": "/CustomFields/carro/dono/enderecos[0]/logradouro",
+      "path": "/customFields/carro/dono/enderecos[0]/logradouro",
       "op": "replace",
       "value": "Nome da rua atualizado"
     }

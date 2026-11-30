@@ -1,0 +1,50 @@
+tags:
+  - Product
+summary: "/products/:id"
+description: |
+  **Patch Product**<br />
+  Only the properties below can be patched, and only with the `replace` operation.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">productName</code> | Product name (string) |
+  | <code style="white-space: nowrap">clients</code> | Array of clients. Each item is a client guid or an object `{ "id": "<uuid>" }`. The array sent replaces the current clients |
+  | <code style="white-space: nowrap">customFields</code> | Object with custom fields |
+
+  The values in the example below are only examples of allowed values.
+
+  ```json
+  [
+    { "op": "replace", "path": "productName", "value": "<product_name>" },
+    { "op": "replace", "path": "clients", "value": [{ "id": "<client_unique_identifier>" }] },
+    { "op": "replace", "path": "customFields", "value": { "<key>": "<value>" } }
+  ]
+  ```
+operationId: products-id-patch
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+requestBody:
+  content:
+    application/json:
+      schema:
+        type: array
+        items:
+          $ref: ../../schemas/common/PatchEntity.yaml
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

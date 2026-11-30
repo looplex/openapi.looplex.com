@@ -3,19 +3,21 @@ tags:
 summary: "/courtorders/:id"
 description: |
   **Patch Court Order**<br />
-  The court orders come from an external service, so only the properties below can be patched. Any other property is rejected with the error `Property 'X' cannot be updated by patch`.
+  The court orders come from an external service, so only the properties below can be patched, and only with the `replace` operation.
 
   | Property | Description |
   |---|---|
-  | `EventType` | Event type (filled by AI after the capture of the court order) |
-  | `CaseInfo` | Case linked to the court order. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
+  | <code style="white-space: nowrap">eventType</code> | Event type (string), filled by AI after the capture of the court order |
+  | <code style="white-space: nowrap">caseInfo</code> | Case linked to the court order. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
+  | <code style="white-space: nowrap">status</code> | Court order status. Allowed values: `NOVA`, `VISUALIZADA` or `FINALIZADA` (enum name) |
 
-  Only the `replace` operation is supported.
+  The values in the example below are only examples of allowed values.
 
   ```json
   [
-    { "op": "replace", "path": "EventType", "value": "<event_type>" },
-    { "op": "replace", "path": "CaseInfo", "value": { "id": "<case_unique_identifier>" } }
+    { "op": "replace", "path": "eventType", "value": "<event_type>" },
+    { "op": "replace", "path": "caseInfo", "value": { "id": "<case_unique_identifier>" } },
+    { "op": "replace", "path": "status", "value": "FINALIZADA" }
   ]
   ```
 operationId: api-v1-CourtOrders-id-patch

@@ -1,0 +1,13 @@
+title: Dados simplificados do caso da publicação (CourtOrderCaseFlatten)
+type: object
+allOf:
+  - $ref: ./CaseFlattenGet.yaml
+  - type: object
+    properties:
+      caseProcedure:
+        description: |
+          **Rito ou procedimento do caso**<br />
+          Preenchido só nos tipos de caso que têm rito (judicial, administrativo e arbitragem)
+        oneOf:
+          - $ref: ../common/SimpleEntityGet.yaml
+          - type: "null"

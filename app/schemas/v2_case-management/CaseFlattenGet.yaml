@@ -10,6 +10,11 @@ properties:
     type: [string, "null"]
     description: "**Nome jurídico do caso**"
     example: <titulo_do_processo>
+  group:
+    description: "**Área do caso**"
+    oneOf:
+      - $ref: ../common/SimpleEntityGet.yaml
+      - type: "null"
   identities:
     type: array
     description: "**Identificação do caso, como número CNJ, ids de sistemas externos, etc**"

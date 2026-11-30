@@ -2,8 +2,22 @@ tags:
   - Legal category
 summary: "/legalCategories/:id"
 description: |
-  **Patch legal category properties**<br />
-  Propriedades que podem ser alteradas: `LegalCategory` (nome, não pode ser vazio) e `Group` (valor válido de `GrupoNaturezaDaCausa`)
+  **Patch Legal Category**<br />
+  Somente as propriedades abaixo podem ser alteradas, com a operação `replace`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">legalCategory</code> | Nome da natureza da causa |
+  | <code style="white-space: nowrap">group</code> | Valor de `GrupoNaturezaDaCausa`. Valores permitidos: `PROCESSOS_ADMINISTRATIVOS`, `PROCESSOS_JUDICIAIS_ESTADUAL`, `PROCESSOS_JUDICIAIS_FEDERAL`, `PROCESSOS_JUDICIAIS_TRABALHISTA`, `PROCESSOS_CONSULTIVO`, `PROCESSOS_ELEITORAL`, `PROCESSOS_MILITAR_ESTADUAL` ou `PROCESSOS_MILITAR_UNIAO` (nome do enum) |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "legalCategory", "value": "<nome>" },
+    { "op": "replace", "path": "group", "value": "PROCESSOS_JUDICIAIS_ESTADUAL" }
+  ]
+  ```
 operationId: legalCategories-legalCategory_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

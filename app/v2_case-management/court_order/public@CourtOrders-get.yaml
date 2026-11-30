@@ -4,7 +4,9 @@ tags:
 summary: "/courtorders"
 # summary: "Court_Order"
 
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**<br />
+  Valid filter properties: `Id`, `Court`, `JurisdictionTitle`, `AdjudicatingCourt`, `Provider`, `SearchTerms`, `DateOfAvailability`, `PublicationDate`, `CaptureDate`, `Content`, `Region`, `CourtHouse`, `CourtLevel`, `CourtOrderCommunicationChannel`, `CourtSystem`, `CourtOrderServiceType`, `CourtOrderType`, `ExternalCnjId`, `CaseInfo.Id`, `CaseInfo.Title`, `Group.Id`, `Group.Name`, `Owner.Id`, `Owner.Name`, `EventType`, `Status`
 # description: "**Court_Order**"
 
 operationId: api-v1-CourtOrders-get

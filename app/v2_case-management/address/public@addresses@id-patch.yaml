@@ -2,8 +2,36 @@ tags:
   - Address
 summary: "/addresses/:id"
 description: |
-  **Patch properties**<br />
-  Propriedades que podem ser alteradas: `StreetAddress`, `StreetAddressNumber`, `ExtendedAddress`, `Type`, `Country`, `Region`, `Locality`, `PostalCode` e `CustomFields`
+  **Patch Address**<br />
+  Somente as propriedades abaixo podem ser alteradas, com a operação `replace`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">streetAddress</code> | Logradouro |
+  | <code style="white-space: nowrap">streetAddressNumber</code> | Número do endereço |
+  | <code style="white-space: nowrap">extendedAddress</code> | Complemento |
+  | <code style="white-space: nowrap">type</code> | Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum) |
+  | <code style="white-space: nowrap">country</code> | País, enviado como texto (nome, código Alpha2/Alpha3 ou código numérico) |
+  | <code style="white-space: nowrap">region</code> | Estado, enviado como texto (nome ou sigla) |
+  | <code style="white-space: nowrap">locality</code> | Cidade, enviada como texto (nome ou código IBGE) |
+  | <code style="white-space: nowrap">postalCode</code> | CEP; somente os dígitos numéricos são gravados |
+  | <code style="white-space: nowrap">customFields</code> | Patch em campos customizados |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "streetAddress", "value": "<logradouro>" },
+    { "op": "replace", "path": "streetAddressNumber", "value": "<numero>" },
+    { "op": "replace", "path": "extendedAddress", "value": "<complemento>" },
+    { "op": "replace", "path": "type", "value": "HOME" },
+    { "op": "replace", "path": "country", "value": "BR" },
+    { "op": "replace", "path": "region", "value": "SP" },
+    { "op": "replace", "path": "locality", "value": "<localidade>" },
+    { "op": "replace", "path": "postalCode", "value": "<cep>" },
+    { "op": "replace", "path": "/customFields/<campo>", "value": "<valor>" }
+  ]
+  ```
 operationId: addresses-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

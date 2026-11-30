@@ -1,0 +1,48 @@
+tags:
+  - Docket Entry
+summary: "/docketEntries/:id"
+description: |
+  **Patch Docket Entry**<br />
+  The docket entries come from an external service, so only the properties below can be patched, and only with the `replace` operation.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">eventType</code> | Event type (string), filled by AI after the capture |
+  | <code style="white-space: nowrap">caseInfo</code> | Case linked to the docket entry. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
+
+  The values in the example below are only examples of allowed values.
+
+  ```json
+  [
+    { "op": "replace", "path": "eventType", "value": "<event_type>" },
+    { "op": "replace", "path": "caseInfo", "value": { "id": "<case_unique_identifier>" } }
+  ]
+  ```
+operationId: api-v1-DocketEntries-id-patch
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+requestBody:
+  content:
+    application/json:
+      schema:
+        type: array
+        items:
+          $ref: ../../schemas/common/PatchEntity.yaml
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

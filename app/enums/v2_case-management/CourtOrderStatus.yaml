@@ -1,0 +1,7 @@
+title: CourtOrderStatus
+type: string
+example: "NOVA"
+description: |
+  NOVA<br/>
+  VISUALIZADA<br/>
+  FINALIZADA<br/>

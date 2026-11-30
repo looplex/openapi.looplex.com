@@ -15,9 +15,9 @@ properties:
   path:
     type: string
     description: |
-      **The CustomFields property**<br/>
-      _/CustomFields_
-    example: /CustomFields
+      **The customFields property**<br/>
+      _/customFields_
+    example: /customFields
 required:
   - path
   - op

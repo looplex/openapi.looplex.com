@@ -2,9 +2,32 @@ tags:
   - Case Guarantee Movement
 summary: "/caseGuaranteeMovements/:id"
 description: |
-  **Patch case guarantee movement property**<br />
-  **Paths suportados:** type, date (UTC), transferredTo, justification, value, remainingBalance, alvaraStatus<br />
-  O vínculo guaranteeId não pode ser alterado via patch
+  **Patch case guarantee movement**<br />
+  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+
+  | Property | Description |
+  |---|---|
+  | <code style="white-space: nowrap">type</code> | Valores permitidos: `Transferencia` ou `Recuperacao` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
+  | <code style="white-space: nowrap">date</code> | Data da movimentação, no formato date-time (UTC) |
+  | <code style="white-space: nowrap">transferredTo</code> | Para quem ou onde o valor foi transferido |
+  | <code style="white-space: nowrap">justification</code> | Justificativa da movimentação |
+  | <code style="white-space: nowrap">value</code> | Valor movimentado, número decimal |
+  | <code style="white-space: nowrap">remainingBalance</code> | Saldo remanescente após a movimentação, número decimal |
+  | <code style="white-space: nowrap">alvaraStatus</code> | Situação do alvará. Valores permitidos: `AguardandoExpedicaoAlvara`, `AlvaraRetirado` ou `AlvaraRecuperado` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
+
+  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
+
+  ```json
+  [
+    { "op": "replace", "path": "type", "value": "Transferencia" },
+    { "op": "replace", "path": "date", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "transferredTo", "value": "<destino>" },
+    { "op": "replace", "path": "justification", "value": "<justificativa>" },
+    { "op": "replace", "path": "value", "value": 1000.50 },
+    { "op": "replace", "path": "remainingBalance", "value": 500 },
+    { "op": "replace", "path": "alvaraStatus", "value": "AlvaraRetirado" }
+  ]
+  ```
 operationId: caseGuaranteeMovements-caseGuaranteeMovement_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

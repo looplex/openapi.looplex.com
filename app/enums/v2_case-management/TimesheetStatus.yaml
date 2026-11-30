@@ -1,0 +1,8 @@
+title: TimesheetStatus
+type: string
+example: "OPEN"
+description: |
+  OPEN<br/>
+  TO_APPROVE<br/>
+  APPROVED<br/>
+  NOT_APPROVED<br/>

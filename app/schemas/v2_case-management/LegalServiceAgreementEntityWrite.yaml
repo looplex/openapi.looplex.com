@@ -19,7 +19,7 @@ properties:
     format: date-time
     example: <data_inicial>
     description: "Legal service agreement's start date"
-  forecastedEndDate:
+  forecastEndDate:
     type: string
     format: date-time
     example: <data_prevista_encerramento>
