@@ -7,31 +7,31 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">Name</code> | Nome do cliente |
-  | <code style="white-space: nowrap">NickName</code> | Apelido do cliente |
-  | <code style="white-space: nowrap">Email</code> | E-mail do cliente |
-  | <code style="white-space: nowrap">Website</code> | Site do cliente |
-  | <code style="white-space: nowrap">Comments</code> | Comentários |
-  | <code style="white-space: nowrap">Dob</code> | Data de nascimento, no formato date-time |
-  | <code style="white-space: nowrap">Gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum). |
-  | <code style="white-space: nowrap">MaritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum). |
-  | <code style="white-space: nowrap">Identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |
-  | <code style="white-space: nowrap">CustomFields</code> | Patch em campos customizados |
+  | <code style="white-space: nowrap">name</code> | Nome do cliente |
+  | <code style="white-space: nowrap">nickName</code> | Apelido do cliente |
+  | <code style="white-space: nowrap">email</code> | E-mail do cliente |
+  | <code style="white-space: nowrap">website</code> | Site do cliente |
+  | <code style="white-space: nowrap">comments</code> | Comentários |
+  | <code style="white-space: nowrap">dob</code> | Data de nascimento, no formato date-time |
+  | <code style="white-space: nowrap">gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum). |
+  | <code style="white-space: nowrap">maritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum). |
+  | <code style="white-space: nowrap">identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |
+  | <code style="white-space: nowrap">customFields</code> | Patch em campos customizados |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
   ```json
   [
-    { "op": "replace", "path": "Name", "value": "<nome>" },
-    { "op": "replace", "path": "NickName", "value": "<apelido>" },
-    { "op": "replace", "path": "Email", "value": "<email>" },
-    { "op": "replace", "path": "Website", "value": "<site>" },
-    { "op": "replace", "path": "Comments", "value": "<comentarios>" },
-    { "op": "replace", "path": "Dob", "value": "1990-01-01T00:00:00.000Z" },
-    { "op": "replace", "path": "Gender", "value": "MALE" },
-    { "op": "replace", "path": "MaritalStatus", "value": "SOLTEIRO" },
-    { "op": "replace", "path": "Identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
-    { "op": "replace", "path": "/CustomFields/<campo>", "value": "<valor>" }
+    { "op": "replace", "path": "name", "value": "<nome>" },
+    { "op": "replace", "path": "nickName", "value": "<apelido>" },
+    { "op": "replace", "path": "email", "value": "<email>" },
+    { "op": "replace", "path": "website", "value": "<site>" },
+    { "op": "replace", "path": "comments", "value": "<comentarios>" },
+    { "op": "replace", "path": "dob", "value": "1990-01-01T00:00:00.000Z" },
+    { "op": "replace", "path": "gender", "value": "MALE" },
+    { "op": "replace", "path": "maritalStatus", "value": "SOLTEIRO" },
+    { "op": "replace", "path": "identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
+    { "op": "replace", "path": "/customFields/<campo>", "value": "<valor>" }
   ]
   ```
 operationId: clients-patch

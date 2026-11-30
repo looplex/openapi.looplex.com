@@ -7,15 +7,15 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">Value</code> | Valor (texto) |
-  | <code style="white-space: nowrap">CustomFields</code> | Valor de uma chave dos campos customizados, com o caminho `/CustomFields/<key>`. Valores permitidos: texto, número ou `true`/`false` |
+  | <code style="white-space: nowrap">value</code> | Valor (texto) |
+  | <code style="white-space: nowrap">customFields</code> | Valor de uma chave dos campos customizados, com o caminho `/customFields/<key>`. Valores permitidos: texto, número ou `true`/`false` |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
   ```json
   [
-    { "op": "replace", "path": "Value", "value": "<value>" },
-    { "op": "replace", "path": "/CustomFields/<key>", "value": "<value>" }
+    { "op": "replace", "path": "value", "value": "<value>" },
+    { "op": "replace", "path": "/customFields/<key>", "value": "<value>" }
   ]
   ```
 operationId: additionalInformationValues-id-patch

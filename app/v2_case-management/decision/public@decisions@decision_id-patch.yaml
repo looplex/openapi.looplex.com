@@ -7,38 +7,38 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">Date</code> | Decision date, in date-time format |
-  | <code style="white-space: nowrap">ResolutionContent</code> | Decision content, as text |
-  | <code style="white-space: nowrap">SummaryOfFindings</code> | Summary of the decision, as text |
-  | <code style="white-space: nowrap">Excerpt</code> | Literal excerpt of the decision text |
-  | <code style="white-space: nowrap">IssuePreservation</code> | Whether the decision contains issue preservation (prequestionamento). Allowed values: `true` or `false` |
-  | <code style="white-space: nowrap">GrantedValue</code> | Granted value, as a decimal number |
-  | <code style="white-space: nowrap">IsClosing</code> | Whether the decision is a closing decision. Allowed values: `true` or `false` |
-  | <code style="white-space: nowrap">Result</code> | Allowed values: `PROVAVEL`, `POSSIVEL` or `REMOTO` (enum name) |
-  | <code style="white-space: nowrap">MotivationForInvoluntaryDismissal</code> | Allowed values: `INCOMPETENCIA_DE_JUIZO`, `AUSENCIA_DE_LEGITIMIDADE_OU_DE_INTERESSE_PROCESSUAL`, `INCAPACIDADE_DA_PARTE_DEFEITO_DE_REPRESENTACAO_OU_FALTA_DE_AUTORIZACAO`, `FALTA_DE_CAUCAO_OU_DE_OUTRA_PRESTACAO`, `LITISCONSORCIO_NECESSARIO`, `INEPCIA_DE_PETICAO_INICIAL` or `ABANDONO_OU_PARALISACAO_DA_CAUSA` (enum name) |
-  | <code style="white-space: nowrap">LastDecisionId</code> | Id (uuid) of the previous decision |
-  | <code style="white-space: nowrap">RemedyType</code> | Id (uuid) of the decision remedy, sent as a string |
-  | <code style="white-space: nowrap">DecisionType</code> | Id (uuid) of the decision type, sent as a string |
-  | <code style="white-space: nowrap">TrialType</code> | Id (uuid) of the trial type, sent as a string |
-  | <code style="white-space: nowrap">JudgementContent</code> | Id (uuid) of the judgement content, sent as a string |
+  | <code style="white-space: nowrap">date</code> | Decision date, in date-time format |
+  | <code style="white-space: nowrap">resolutionContent</code> | Decision content, as text |
+  | <code style="white-space: nowrap">summaryOfFindings</code> | Summary of the decision, as text |
+  | <code style="white-space: nowrap">excerpt</code> | Literal excerpt of the decision text |
+  | <code style="white-space: nowrap">issuePreservation</code> | Whether the decision contains issue preservation (prequestionamento). Allowed values: `true` or `false` |
+  | <code style="white-space: nowrap">grantedValue</code> | Granted value, as a decimal number |
+  | <code style="white-space: nowrap">isClosing</code> | Whether the decision is a closing decision. Allowed values: `true` or `false` |
+  | <code style="white-space: nowrap">result</code> | Allowed values: `PROVAVEL`, `POSSIVEL` or `REMOTO` (enum name) |
+  | <code style="white-space: nowrap">motivationForInvoluntaryDismissal</code> | Allowed values: `INCOMPETENCIA_DE_JUIZO`, `AUSENCIA_DE_LEGITIMIDADE_OU_DE_INTERESSE_PROCESSUAL`, `INCAPACIDADE_DA_PARTE_DEFEITO_DE_REPRESENTACAO_OU_FALTA_DE_AUTORIZACAO`, `FALTA_DE_CAUCAO_OU_DE_OUTRA_PRESTACAO`, `LITISCONSORCIO_NECESSARIO`, `INEPCIA_DE_PETICAO_INICIAL` or `ABANDONO_OU_PARALISACAO_DA_CAUSA` (enum name) |
+  | <code style="white-space: nowrap">lastDecisionId</code> | Id (uuid) of the previous decision |
+  | <code style="white-space: nowrap">remedyType</code> | Id (uuid) of the decision remedy, sent as a string |
+  | <code style="white-space: nowrap">decisionType</code> | Id (uuid) of the decision type, sent as a string |
+  | <code style="white-space: nowrap">trialType</code> | Id (uuid) of the trial type, sent as a string |
+  | <code style="white-space: nowrap">judgementContent</code> | Id (uuid) of the judgement content, sent as a string |
   The values in the example below are only examples of allowed values.
 
   ```json
   [
-    { "op": "replace", "path": "Date", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "ResolutionContent", "value": "<resolution_content>" },
-    { "op": "replace", "path": "SummaryOfFindings", "value": "<summary_of_findings>" },
-    { "op": "replace", "path": "Excerpt", "value": "<excerpt>" },
-    { "op": "replace", "path": "IssuePreservation", "value": true },
-    { "op": "replace", "path": "GrantedValue", "value": 1000.50 },
-    { "op": "replace", "path": "IsClosing", "value": false },
-    { "op": "replace", "path": "Result", "value": "PROVAVEL" },
-    { "op": "replace", "path": "MotivationForInvoluntaryDismissal", "value": "INCOMPETENCIA_DE_JUIZO" },
-    { "op": "replace", "path": "LastDecisionId", "value": "<decision_uuid>" },
-    { "op": "replace", "path": "RemedyType", "value": "<remedy_uuid>" },
-    { "op": "replace", "path": "DecisionType", "value": "<decision_type_uuid>" },
-    { "op": "replace", "path": "TrialType", "value": "<trial_type_uuid>" },
-    { "op": "replace", "path": "JudgementContent", "value": "<judgement_content_uuid>" }
+    { "op": "replace", "path": "date", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "resolutionContent", "value": "<resolution_content>" },
+    { "op": "replace", "path": "summaryOfFindings", "value": "<summary_of_findings>" },
+    { "op": "replace", "path": "excerpt", "value": "<excerpt>" },
+    { "op": "replace", "path": "issuePreservation", "value": true },
+    { "op": "replace", "path": "grantedValue", "value": 1000.50 },
+    { "op": "replace", "path": "isClosing", "value": false },
+    { "op": "replace", "path": "result", "value": "PROVAVEL" },
+    { "op": "replace", "path": "motivationForInvoluntaryDismissal", "value": "INCOMPETENCIA_DE_JUIZO" },
+    { "op": "replace", "path": "lastDecisionId", "value": "<decision_uuid>" },
+    { "op": "replace", "path": "remedyType", "value": "<remedy_uuid>" },
+    { "op": "replace", "path": "decisionType", "value": "<decision_type_uuid>" },
+    { "op": "replace", "path": "trialType", "value": "<trial_type_uuid>" },
+    { "op": "replace", "path": "judgementContent", "value": "<judgement_content_uuid>" }
   ]
   ```
 

@@ -7,15 +7,15 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">EventType</code> | Event type (string), filled by AI after the capture |
-  | <code style="white-space: nowrap">CaseInfo</code> | Case linked to the docket entry. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
+  | <code style="white-space: nowrap">eventType</code> | Event type (string), filled by AI after the capture |
+  | <code style="white-space: nowrap">caseInfo</code> | Case linked to the docket entry. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
 
   The values in the example below are only examples of allowed values.
 
   ```json
   [
-    { "op": "replace", "path": "EventType", "value": "<event_type>" },
-    { "op": "replace", "path": "CaseInfo", "value": { "id": "<case_unique_identifier>" } }
+    { "op": "replace", "path": "eventType", "value": "<event_type>" },
+    { "op": "replace", "path": "caseInfo", "value": { "id": "<case_unique_identifier>" } }
   ]
   ```
 operationId: api-v1-DocketEntries-id-patch

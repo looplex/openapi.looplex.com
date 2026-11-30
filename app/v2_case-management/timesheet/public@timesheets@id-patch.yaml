@@ -7,29 +7,29 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">Description</code> | Descrição do lançamento (texto) |
-  | <code style="white-space: nowrap">WorkDate</code> | Data do trabalho, em formato date-time em UTC |
-  | <code style="white-space: nowrap">TimeSpent</code> | Tempo gasto, em minutos (número inteiro) |
-  | <code style="white-space: nowrap">TaskCode</code> | Código da tarefa |
-  | <code style="white-space: nowrap">ActivityCode</code> | Código da atividade |
-  | <code style="white-space: nowrap">Owner</code> | Responsável. Envie `{ "Id": "<uuid>" }` |
-  | <code style="white-space: nowrap">Applicant</code> | Solicitante. Envie `{ "Id": "<uuid>" }` |
-  | <code style="white-space: nowrap">Area</code> | Área. Envie `{ "Id": "<uuid>" }` |
-  | <code style="white-space: nowrap">Type</code> | Classificação. Envie `{ "Id": "<uuid>" }` |
+  | <code style="white-space: nowrap">description</code> | Descrição do lançamento (texto) |
+  | <code style="white-space: nowrap">workDate</code> | Data do trabalho, em formato date-time em UTC |
+  | <code style="white-space: nowrap">timeSpent</code> | Tempo gasto, em minutos (número inteiro) |
+  | <code style="white-space: nowrap">taskCode</code> | Código da tarefa |
+  | <code style="white-space: nowrap">activityCode</code> | Código da atividade |
+  | <code style="white-space: nowrap">owner</code> | Responsável. Envie `{ "Id": "<uuid>" }` |
+  | <code style="white-space: nowrap">applicant</code> | Solicitante. Envie `{ "Id": "<uuid>" }` |
+  | <code style="white-space: nowrap">area</code> | Área. Envie `{ "Id": "<uuid>" }` |
+  | <code style="white-space: nowrap">type</code> | Classificação. Envie `{ "Id": "<uuid>" }` |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
   ```json
   [
-    { "op": "replace", "path": "Description", "value": "<description>" },
-    { "op": "replace", "path": "WorkDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "TimeSpent", "value": 60 },
-    { "op": "replace", "path": "TaskCode", "value": "<task_code>" },
-    { "op": "replace", "path": "ActivityCode", "value": "<activity_code>" },
-    { "op": "replace", "path": "Owner", "value": { "Id": "<owner_unique_identifier>" } },
-    { "op": "replace", "path": "Applicant", "value": { "Id": "<applicant_unique_identifier>" } },
-    { "op": "replace", "path": "Area", "value": { "Id": "<area_unique_identifier>" } },
-    { "op": "replace", "path": "Type", "value": { "Id": "<type_unique_identifier>" } }
+    { "op": "replace", "path": "description", "value": "<description>" },
+    { "op": "replace", "path": "workDate", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "timeSpent", "value": 60 },
+    { "op": "replace", "path": "taskCode", "value": "<task_code>" },
+    { "op": "replace", "path": "activityCode", "value": "<activity_code>" },
+    { "op": "replace", "path": "owner", "value": { "Id": "<owner_unique_identifier>" } },
+    { "op": "replace", "path": "applicant", "value": { "Id": "<applicant_unique_identifier>" } },
+    { "op": "replace", "path": "area", "value": { "Id": "<area_unique_identifier>" } },
+    { "op": "replace", "path": "type", "value": { "Id": "<type_unique_identifier>" } }
   ]
   ```
 operationId: timesheets-id-patch

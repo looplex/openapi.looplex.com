@@ -7,23 +7,23 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">PaidValue</code> | Valor pago, número decimal |
-  | <code style="white-space: nowrap">DiscountedValue</code> | Valor abatido, número decimal |
-  | <code style="white-space: nowrap">DiscountedPercentage</code> | Percentual abatido, número decimal |
-  | <code style="white-space: nowrap">PaymentDate</code> | Data do pagamento, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">Description</code> | Descrição do cumprimento |
-  | <code style="white-space: nowrap">Status</code> | Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum, em maiúsculas) |
+  | <code style="white-space: nowrap">paidValue</code> | Valor pago, número decimal |
+  | <code style="white-space: nowrap">discountedValue</code> | Valor abatido, número decimal |
+  | <code style="white-space: nowrap">discountedPercentage</code> | Percentual abatido, número decimal |
+  | <code style="white-space: nowrap">paymentDate</code> | Data do pagamento, no formato date-time (UTC) |
+  | <code style="white-space: nowrap">description</code> | Descrição do cumprimento |
+  | <code style="white-space: nowrap">status</code> | Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum, em maiúsculas) |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
   ```json
   [
-    { "op": "replace", "path": "PaidValue", "value": 1000.50 },
-    { "op": "replace", "path": "DiscountedValue", "value": 100 },
-    { "op": "replace", "path": "DiscountedPercentage", "value": 10 },
-    { "op": "replace", "path": "PaymentDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "Description", "value": "<descricao>" },
-    { "op": "replace", "path": "Status", "value": "ACTIVE" }
+    { "op": "replace", "path": "paidValue", "value": 1000.50 },
+    { "op": "replace", "path": "discountedValue", "value": 100 },
+    { "op": "replace", "path": "discountedPercentage", "value": 10 },
+    { "op": "replace", "path": "paymentDate", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "description", "value": "<descricao>" },
+    { "op": "replace", "path": "status", "value": "ACTIVE" }
   ]
   ```
 operationId: performances-performance_id-patch

@@ -7,25 +7,25 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">Type</code> | Valores permitidos: `Transferencia` ou `Recuperacao` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
-  | <code style="white-space: nowrap">Date</code> | Data da movimentação, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">TransferredTo</code> | Para quem ou onde o valor foi transferido |
-  | <code style="white-space: nowrap">Justification</code> | Justificativa da movimentação |
-  | <code style="white-space: nowrap">Value</code> | Valor movimentado, número decimal |
-  | <code style="white-space: nowrap">RemainingBalance</code> | Saldo remanescente após a movimentação, número decimal |
-  | <code style="white-space: nowrap">AlvaraStatus</code> | Situação do alvará. Valores permitidos: `AguardandoExpedicaoAlvara`, `AlvaraRetirado` ou `AlvaraRecuperado` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
+  | <code style="white-space: nowrap">type</code> | Valores permitidos: `Transferencia` ou `Recuperacao` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
+  | <code style="white-space: nowrap">date</code> | Data da movimentação, no formato date-time (UTC) |
+  | <code style="white-space: nowrap">transferredTo</code> | Para quem ou onde o valor foi transferido |
+  | <code style="white-space: nowrap">justification</code> | Justificativa da movimentação |
+  | <code style="white-space: nowrap">value</code> | Valor movimentado, número decimal |
+  | <code style="white-space: nowrap">remainingBalance</code> | Saldo remanescente após a movimentação, número decimal |
+  | <code style="white-space: nowrap">alvaraStatus</code> | Situação do alvará. Valores permitidos: `AguardandoExpedicaoAlvara`, `AlvaraRetirado` ou `AlvaraRecuperado` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
   ```json
   [
-    { "op": "replace", "path": "Type", "value": "Transferencia" },
-    { "op": "replace", "path": "Date", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "TransferredTo", "value": "<destino>" },
-    { "op": "replace", "path": "Justification", "value": "<justificativa>" },
-    { "op": "replace", "path": "Value", "value": 1000.50 },
-    { "op": "replace", "path": "RemainingBalance", "value": 500 },
-    { "op": "replace", "path": "AlvaraStatus", "value": "AlvaraRetirado" }
+    { "op": "replace", "path": "type", "value": "Transferencia" },
+    { "op": "replace", "path": "date", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "transferredTo", "value": "<destino>" },
+    { "op": "replace", "path": "justification", "value": "<justificativa>" },
+    { "op": "replace", "path": "value", "value": 1000.50 },
+    { "op": "replace", "path": "remainingBalance", "value": 500 },
+    { "op": "replace", "path": "alvaraStatus", "value": "AlvaraRetirado" }
   ]
   ```
 operationId: caseGuaranteeMovements-caseGuaranteeMovement_id-patch

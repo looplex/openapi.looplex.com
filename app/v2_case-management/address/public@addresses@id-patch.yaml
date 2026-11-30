@@ -7,29 +7,29 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">StreetAddress</code> | Logradouro |
-  | <code style="white-space: nowrap">StreetAddressNumber</code> | Número do endereço |
-  | <code style="white-space: nowrap">ExtendedAddress</code> | Complemento |
-  | <code style="white-space: nowrap">Type</code> | Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum) |
-  | <code style="white-space: nowrap">Country</code> | País, enviado como texto (nome, código Alpha2/Alpha3 ou código numérico) |
-  | <code style="white-space: nowrap">Region</code> | Estado, enviado como texto (nome ou sigla) |
-  | <code style="white-space: nowrap">Locality</code> | Cidade, enviada como texto (nome ou código IBGE) |
-  | <code style="white-space: nowrap">PostalCode</code> | CEP; somente os dígitos numéricos são gravados |
-  | <code style="white-space: nowrap">CustomFields</code> | Patch em campos customizados |
+  | <code style="white-space: nowrap">streetAddress</code> | Logradouro |
+  | <code style="white-space: nowrap">streetAddressNumber</code> | Número do endereço |
+  | <code style="white-space: nowrap">extendedAddress</code> | Complemento |
+  | <code style="white-space: nowrap">type</code> | Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum) |
+  | <code style="white-space: nowrap">country</code> | País, enviado como texto (nome, código Alpha2/Alpha3 ou código numérico) |
+  | <code style="white-space: nowrap">region</code> | Estado, enviado como texto (nome ou sigla) |
+  | <code style="white-space: nowrap">locality</code> | Cidade, enviada como texto (nome ou código IBGE) |
+  | <code style="white-space: nowrap">postalCode</code> | CEP; somente os dígitos numéricos são gravados |
+  | <code style="white-space: nowrap">customFields</code> | Patch em campos customizados |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
   ```json
   [
-    { "op": "replace", "path": "StreetAddress", "value": "<logradouro>" },
-    { "op": "replace", "path": "StreetAddressNumber", "value": "<numero>" },
-    { "op": "replace", "path": "ExtendedAddress", "value": "<complemento>" },
-    { "op": "replace", "path": "Type", "value": "HOME" },
-    { "op": "replace", "path": "Country", "value": "BR" },
-    { "op": "replace", "path": "Region", "value": "SP" },
-    { "op": "replace", "path": "Locality", "value": "<localidade>" },
-    { "op": "replace", "path": "PostalCode", "value": "<cep>" },
-    { "op": "replace", "path": "/CustomFields/<campo>", "value": "<valor>" }
+    { "op": "replace", "path": "streetAddress", "value": "<logradouro>" },
+    { "op": "replace", "path": "streetAddressNumber", "value": "<numero>" },
+    { "op": "replace", "path": "extendedAddress", "value": "<complemento>" },
+    { "op": "replace", "path": "type", "value": "HOME" },
+    { "op": "replace", "path": "country", "value": "BR" },
+    { "op": "replace", "path": "region", "value": "SP" },
+    { "op": "replace", "path": "locality", "value": "<localidade>" },
+    { "op": "replace", "path": "postalCode", "value": "<cep>" },
+    { "op": "replace", "path": "/customFields/<campo>", "value": "<valor>" }
   ]
   ```
 operationId: addresses-id-patch

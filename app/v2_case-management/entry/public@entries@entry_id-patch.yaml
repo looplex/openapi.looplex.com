@@ -7,23 +7,23 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">Date</code> | Entry date, in date-time format |
-  | <code style="white-space: nowrap">Classification</code> | Entry classification |
-  | <code style="white-space: nowrap">Description</code> | Entry text |
-  | <code style="white-space: nowrap">IsInternal</code> | Whether the entry is for internal use only. Allowed values: `true` or `false` |
-  | <code style="white-space: nowrap">ClassificationType</code> | Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name) |
-  | <code style="white-space: nowrap">CustomFields</code> | Custom fields. The `path` is `/CustomFields/<field>` and the `value` is a single value (string, number or boolean) |
+  | <code style="white-space: nowrap">date</code> | Entry date, in date-time format |
+  | <code style="white-space: nowrap">classification</code> | Entry classification |
+  | <code style="white-space: nowrap">description</code> | Entry text |
+  | <code style="white-space: nowrap">isInternal</code> | Whether the entry is for internal use only. Allowed values: `true` or `false` |
+  | <code style="white-space: nowrap">classificationType</code> | Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name) |
+  | <code style="white-space: nowrap">customFields</code> | Custom fields. The `path` is `/customFields/<field>` and the `value` is a single value (string, number or boolean) |
 
   The values in the example below are only examples of allowed values.
 
   ```json
   [
-    { "op": "replace", "path": "Date", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "Classification", "value": "<classification>" },
-    { "op": "replace", "path": "Description", "value": "<description>" },
-    { "op": "replace", "path": "IsInternal", "value": true },
-    { "op": "replace", "path": "ClassificationType", "value": "MANUAL" },
-    { "op": "replace", "path": "/CustomFields/<field>", "value": "<value>" }
+    { "op": "replace", "path": "date", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "classification", "value": "<classification>" },
+    { "op": "replace", "path": "description", "value": "<description>" },
+    { "op": "replace", "path": "isInternal", "value": true },
+    { "op": "replace", "path": "classificationType", "value": "MANUAL" },
+    { "op": "replace", "path": "/customFields/<field>", "value": "<value>" }
   ]
   ```
 operationId: entries-id-patch

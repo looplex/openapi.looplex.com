@@ -3,34 +3,34 @@ tags:
 summary: "/caseGuarantees/:id"
 description: |
   **Patch case guarantee**<br />
-  Somente as propriedades abaixo podem ser alteradas, com a operação `replace`, exceto o vínculo com pedidos (`Claims`), que usa `add` ou `remove`.
+  Somente as propriedades abaixo podem ser alteradas, com a operação `replace`, exceto o vínculo com pedidos (`claims`), que usa `add` ou `remove`.
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">Type</code> | Valores permitidos: `DINHEIRO`, `BENS`, `SEGURO_OU_FIANCA` ou `BLOQUEIO` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
-  | <code style="white-space: nowrap">Classification</code> | Classificação da garantia, em texto |
-  | <code style="white-space: nowrap">Date</code> | Data da garantia, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">Description</code> | Descrição (observação) da garantia |
-  | <code style="white-space: nowrap">Title</code> | Identificação da garantia |
-  | <code style="white-space: nowrap">Currency</code> | Valores permitidos: `BRL`, `USD` ou `EUR` (nome do enum) |
-  | <code style="white-space: nowrap">Value</code> | Valor da garantia, número decimal |
-  | <code style="white-space: nowrap">UpdatedValue</code> | Valor atualizado da garantia, número decimal |
-  | <code style="white-space: nowrap">Claims</code> | Vínculo com pedidos. Com `add` vincula e com `remove` desvincula, um pedido por requisição. O `value` é o guid do pedido (texto) ou um objeto `{ "id": "<uuid>" }` |
+  | <code style="white-space: nowrap">type</code> | Valores permitidos: `DINHEIRO`, `BENS`, `SEGURO_OU_FIANCA` ou `BLOQUEIO` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
+  | <code style="white-space: nowrap">classification</code> | Classificação da garantia, em texto |
+  | <code style="white-space: nowrap">date</code> | Data da garantia, no formato date-time (UTC) |
+  | <code style="white-space: nowrap">description</code> | Descrição (observação) da garantia |
+  | <code style="white-space: nowrap">title</code> | Identificação da garantia |
+  | <code style="white-space: nowrap">currency</code> | Valores permitidos: `BRL`, `USD` ou `EUR` (nome do enum) |
+  | <code style="white-space: nowrap">value</code> | Valor da garantia, número decimal |
+  | <code style="white-space: nowrap">updatedValue</code> | Valor atualizado da garantia, número decimal |
+  | <code style="white-space: nowrap">claims</code> | Vínculo com pedidos. Com `add` vincula e com `remove` desvincula, um pedido por requisição. O `value` é o guid do pedido (texto) ou um objeto `{ "Id": "<uuid>" }` |
 
   Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
 
   ```json
   [
-    { "op": "replace", "path": "Type", "value": "DINHEIRO" },
-    { "op": "replace", "path": "Classification", "value": "Fiança" },
-    { "op": "replace", "path": "Date", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "Description", "value": "<descricao>" },
-    { "op": "replace", "path": "Title", "value": "<titulo>" },
-    { "op": "replace", "path": "Currency", "value": "BRL" },
-    { "op": "replace", "path": "Value", "value": 1000.50 },
-    { "op": "replace", "path": "UpdatedValue", "value": 1100.75 },
-    { "op": "add", "path": "Claims", "value": "<claim_uuid>" },
-    { "op": "remove", "path": "Claims", "value": { "id": "<claim_uuid>" } }
+    { "op": "replace", "path": "type", "value": "DINHEIRO" },
+    { "op": "replace", "path": "classification", "value": "Fiança" },
+    { "op": "replace", "path": "date", "value": "2025-01-01T12:00:00.000Z" },
+    { "op": "replace", "path": "description", "value": "<descricao>" },
+    { "op": "replace", "path": "title", "value": "<titulo>" },
+    { "op": "replace", "path": "currency", "value": "BRL" },
+    { "op": "replace", "path": "value", "value": 1000.50 },
+    { "op": "replace", "path": "updatedValue", "value": 1100.75 },
+    { "op": "add", "path": "claims", "value": "<claim_uuid>" },
+    { "op": "remove", "path": "claims", "value": { "Id": "<claim_uuid>" } }
   ]
   ```
 operationId: caseGuarantees-caseGuarantee_id-patch

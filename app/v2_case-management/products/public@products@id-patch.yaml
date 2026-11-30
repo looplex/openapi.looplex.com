@@ -7,17 +7,17 @@ description: |
 
   | Property | Description |
   |---|---|
-  | <code style="white-space: nowrap">ProductName</code> | Product name (string) |
-  | <code style="white-space: nowrap">Clients</code> | Array of clients. Each item is a client guid or an object `{ "id": "<uuid>" }`. The array sent replaces the current clients |
-  | <code style="white-space: nowrap">CustomFields</code> | Object with custom fields |
+  | <code style="white-space: nowrap">productName</code> | Product name (string) |
+  | <code style="white-space: nowrap">clients</code> | Array of clients. Each item is a client guid or an object `{ "id": "<uuid>" }`. The array sent replaces the current clients |
+  | <code style="white-space: nowrap">customFields</code> | Object with custom fields |
 
   The values in the example below are only examples of allowed values.
 
   ```json
   [
-    { "op": "replace", "path": "ProductName", "value": "<product_name>" },
-    { "op": "replace", "path": "Clients", "value": [{ "id": "<client_unique_identifier>" }] },
-    { "op": "replace", "path": "CustomFields", "value": { "<key>": "<value>" } }
+    { "op": "replace", "path": "productName", "value": "<product_name>" },
+    { "op": "replace", "path": "clients", "value": [{ "id": "<client_unique_identifier>" }] },
+    { "op": "replace", "path": "customFields", "value": { "<key>": "<value>" } }
   ]
   ```
 operationId: products-id-patch
