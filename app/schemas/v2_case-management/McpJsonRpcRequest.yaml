@@ -1,0 +1,23 @@
+title: McpJsonRpcRequest
+description: Mensagem JSON-RPC 2.0 do protocolo MCP.
+type: object
+properties:
+  jsonrpc:
+    type: string
+    enum: ["2.0"]
+    description: "Versão do JSON-RPC. Sempre `2.0`."
+  id:
+    type: integer
+    description: "Identificador da requisição, devolvido na resposta."
+    example: 1
+  method:
+    type: string
+    description: "Método MCP, por exemplo `initialize`, `tools/list`, `tools/call`."
+    example: "tools/list"
+  params:
+    type: object
+    description: "Parâmetros do método. Em `tools/call`: `name` (nome da tool) e `arguments` (conforme o schema da tool)."
+    additionalProperties: true
+required:
+  - jsonrpc
+  - method
