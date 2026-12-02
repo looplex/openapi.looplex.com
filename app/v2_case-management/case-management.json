@@ -110,6 +110,291 @@
         }
       }
     },
+    "/mcp/v1": {
+      "servers": [
+        {
+          "url": "https://apim.looplex.com/case-management",
+          "description": "MCP Server"
+        }
+      ],
+      "post": {
+        "tags": [
+          "MCP"
+        ],
+        "summary": "/mcp/v1",
+        "description": "**Servidor MCP (Model Context Protocol) do Case Management**<br/>\nExpõe os recursos do Case Management como *tools* para clientes MCP (SDKs ou hosts de IA).\nNão é o endpoint `/chat`.\n\n**Transporte:** Streamable HTTP, *stateless*. Cada `POST` é independente e carrega o bearer e o tenant. Não há sessão (`Mcp-Session-Id`) a preservar.<br/>\n**Protocolo:** mensagens JSON-RPC 2.0 no corpo da requisição.<br/>\n**Atenção:** existe uma única URL. `tools/list` e `tools/call` **não são rotas**: são o campo `method` do corpo JSON.\nChamar `.../mcp/tools/list` retorna 404.\n\n**Passo a passo**\n1. Obtenha o token em [`/token`](#tag/Authentication/operation/token-post).\n2. Envie um `POST` para este endpoint, com os headers descritos em *Header Parameters*.\n   Se o cliente não envia headers customizados, use [`/mcp/v1/{tenant}`](#tag/MCP/operation/mcp-tenant-post), que leva o tenant na URL.\n3. **Descubra as tools.** Faça um novo `POST` na mesma URL, com os mesmos headers e o corpo do exemplo `tools-list`, ou use um dos comandos `curl` de `tools/list`. Ambos estão no painel à direita (Request samples).\n   A resposta traz em `result.tools` o `name`, a `description` e o `inputSchema` (os argumentos aceitos) de cada tool.\n4. **Execute uma tool.** Faça outro `POST` na mesma URL, com o corpo do exemplo `tools-call`, ou use um dos comandos `curl` de `tools/call`. Ambos estão no painel à direita (Request samples). Em `params.name` vai o `name` da tool escolhida no passo 3, e em `params.arguments` os campos do `inputSchema` dela.\n   O resultado vem em `result.content`. Se a tool falhar, `result.isError` é `true`.\n\n**curl no Windows:** não use `\\` para quebrar linha nem aspas simples. Use `curl.exe` (no PowerShell, `curl` é um alias de outro comando).\nNo `cmd`, o JSON de `-d` vai entre aspas duplas com as aspas internas escapadas (`\\\"`), como nos exemplos `curl (Windows cmd)` do painel à direita.\nNo PowerShell, use aspas simples por fora e `\\\"` por dentro. Alternativa nos dois: salvar o corpo em `body.json` e usar `-d \"@body.json\"`.\n\n**Formato da resposta:** vem como stream SSE (`text/event-stream`). O JSON-RPC completo está na linha que começa com `data: `:\n```\nevent: message\ndata: {\"result\":{\"tools\":[ ... ]},\"id\":1,\"jsonrpc\":\"2.0\"}\n```\nPara obter o JSON, use o conteúdo depois de `data: ` (no Postman, a visualização **Raw** mostra o stream inteiro). Os SDKs cliente já fazem isso.\n\n**Resolução do tenant** (nesta ordem): claim do token, rota `/mcp/v1/{tenant}`, header `x-looplex-tenant`.\n\n**Tools:** são geradas do catálogo de recursos: `create`, `retrieve`, `list` e `update` por recurso, mais as tools de atividade. Não há `delete`.\nA lista real e os schemas dos argumentos vêm sempre do `tools/list`.<br/>\nO usuário do token precisa ter permissão (RBAC do tenant) nos recursos usados.\n\n**Clientes MCP:** em vez de montar o JSON-RPC manualmente, use um SDK (C# `ModelContextProtocol`, TypeScript `@modelcontextprotocol/sdk`, Python `mcp`)\napontando para esta URL com o header `Authorization`.\n\n**Telas MCP Apps (`ui://`):** clientes que não declaram suporte à extensão recebem as tools sem o `_meta.ui`.\n",
+        "operationId": "mcp-post",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl (bash) - tools/list",
+            "source": "curl -X POST \"https://apim.looplex.com/case-management/mcp/v1\" \\\n  -H \"Ocp-Apim-Subscription-Key: <subscription-key>\" \\\n  -H \"Authorization: Bearer <token>\" \\\n  -H \"x-looplex-tenant: <tenant>\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{ \"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\" }'\n"
+          },
+          {
+            "lang": "Shell",
+            "label": "curl (bash) - tools/call",
+            "source": "curl -X POST \"https://apim.looplex.com/case-management/mcp/v1\" \\\n  -H \"Ocp-Apim-Subscription-Key: <subscription-key>\" \\\n  -H \"Authorization: Bearer <token>\" \\\n  -H \"x-looplex-tenant: <tenant>\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{ \"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": { \"name\": \"<name da tool>\", \"arguments\": { \"campo\": \"valor\" } } }'\n"
+          },
+          {
+            "lang": "Shell",
+            "label": "curl (Windows cmd) - tools/list",
+            "source": "curl.exe -X POST \"https://apim.looplex.com/case-management/mcp/v1\" -H \"Ocp-Apim-Subscription-Key: <subscription-key>\" -H \"Authorization: Bearer <token>\" -H \"x-looplex-tenant: <tenant>\" -H \"Accept: application/json, text/event-stream\" -H \"Content-Type: application/json\" -d \"{\\\"jsonrpc\\\": \\\"2.0\\\",\\\"id\\\": 1,\\\"method\\\": \\\"tools/list\\\"}\"\n"
+          },
+          {
+            "lang": "Shell",
+            "label": "curl (Windows cmd) - tools/call",
+            "source": "curl.exe -X POST \"https://apim.looplex.com/case-management/mcp/v1\" -H \"Ocp-Apim-Subscription-Key: <subscription-key>\" -H \"Authorization: Bearer <token>\" -H \"x-looplex-tenant: <tenant>\" -H \"Accept: application/json, text/event-stream\" -H \"Content-Type: application/json\" -d \"{\\\"jsonrpc\\\": \\\"2.0\\\",\\\"id\\\": 2,\\\"method\\\": \\\"tools/call\\\",\\\"params\\\": {\\\"name\\\": \\\"<name da tool>\\\",\\\"arguments\\\": {\\\"campo\\\": \\\"valor\\\"}}}\"\n"
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "name": "Accept",
+            "in": "header",
+            "required": true,
+            "description": "**Tipos aceitos**<br/>\nO transporte Streamable HTTP exige **os dois** valores: `application/json, text/event-stream`.\nEnviar apenas um deles retorna `406 Not Acceptable`.\n",
+            "schema": {
+              "type": "string",
+              "example": "application/json, text/event-stream"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpJsonRpcRequest"
+              },
+              "examples": {
+                "tools-list": {
+                  "summary": "tools/list (descobrir as tools)",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/list"
+                  }
+                },
+                "tools-call": {
+                  "summary": "tools/call (executar uma tool)",
+                  "description": "O nome da tool e os argumentos vêm do `tools/list`.",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "<nome-da-tool>",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "initialize": {
+                  "summary": "initialize (handshake do protocolo, usado pelos SDKs)",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                      "protocolVersion": "2025-03-26",
+                      "capabilities": {},
+                      "clientInfo": {
+                        "name": "meu-cliente",
+                        "version": "1.0.0"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK. Resposta JSON-RPC (`application/json`) ou stream SSE (`text/event-stream`), conforme a negociação do transporte.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpJsonRpcResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized. Token ausente, inválido ou expirado."
+          },
+          "403": {
+            "description": "Forbidden. O usuário do token não tem permissão no tenant ou recurso."
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp/v1/{tenant}": {
+      "servers": [
+        {
+          "url": "https://apim.looplex.com/case-management",
+          "description": "MCP Server"
+        }
+      ],
+      "post": {
+        "tags": [
+          "MCP"
+        ],
+        "summary": "/mcp/v1/{tenant}",
+        "description": "**Mesmo servidor MCP de [`/mcp/v1`](#tag/MCP/operation/mcp-post), com o tenant na URL.**<br/>\nUse quando o cliente (por exemplo, um host de IA com conector MCP remoto) só aceita uma URL e não envia headers customizados como `x-looplex-tenant`.\n\nO tenant na rota **não substitui a autenticação**: o bearer JWT continua obrigatório.<br/>\nCorpo, respostas e fluxo de uso são idênticos aos de `/mcp/v1`.\n",
+        "operationId": "mcp-tenant-post",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "curl (bash) - tools/list",
+            "source": "curl -X POST \"https://apim.looplex.com/case-management/mcp/v1/<tenant>\" \\\n  -H \"Ocp-Apim-Subscription-Key: <subscription-key>\" \\\n  -H \"Authorization: Bearer <token>\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{ \"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\" }'\n"
+          },
+          {
+            "lang": "Shell",
+            "label": "curl (bash) - tools/call",
+            "source": "curl -X POST \"https://apim.looplex.com/case-management/mcp/v1/<tenant>\" \\\n  -H \"Ocp-Apim-Subscription-Key: <subscription-key>\" \\\n  -H \"Authorization: Bearer <token>\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{ \"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": { \"name\": \"<name da tool>\", \"arguments\": { \"campo\": \"valor\" } } }'\n"
+          },
+          {
+            "lang": "Shell",
+            "label": "curl (Windows cmd) - tools/list",
+            "source": "curl.exe -X POST \"https://apim.looplex.com/case-management/mcp/v1/<tenant>\" -H \"Ocp-Apim-Subscription-Key: <subscription-key>\" -H \"Authorization: Bearer <token>\" -H \"Accept: application/json, text/event-stream\" -H \"Content-Type: application/json\" -d \"{\\\"jsonrpc\\\": \\\"2.0\\\",\\\"id\\\": 1,\\\"method\\\": \\\"tools/list\\\"}\"\n"
+          },
+          {
+            "lang": "Shell",
+            "label": "curl (Windows cmd) - tools/call",
+            "source": "curl.exe -X POST \"https://apim.looplex.com/case-management/mcp/v1/<tenant>\" -H \"Ocp-Apim-Subscription-Key: <subscription-key>\" -H \"Authorization: Bearer <token>\" -H \"Accept: application/json, text/event-stream\" -H \"Content-Type: application/json\" -d \"{\\\"jsonrpc\\\": \\\"2.0\\\",\\\"id\\\": 2,\\\"method\\\": \\\"tools/call\\\",\\\"params\\\": {\\\"name\\\": \\\"<name da tool>\\\",\\\"arguments\\\": {\\\"campo\\\": \\\"valor\\\"}}}\"\n"
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "description": "**Identificador do tenant (client domain)**",
+            "schema": {
+              "type": "string",
+              "example": "{{client_domain}}"
+            }
+          },
+          {
+            "name": "Accept",
+            "in": "header",
+            "required": true,
+            "description": "**Tipos aceitos**<br/>\nO transporte Streamable HTTP exige **os dois** valores: `application/json, text/event-stream`.\nEnviar apenas um deles retorna `406 Not Acceptable`.\n",
+            "schema": {
+              "type": "string",
+              "example": "application/json, text/event-stream"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/McpJsonRpcRequest"
+              },
+              "examples": {
+                "tools-list": {
+                  "summary": "tools/list (descobrir as tools)",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/list"
+                  }
+                },
+                "tools-call": {
+                  "summary": "tools/call (executar uma tool)",
+                  "description": "O nome da tool e os argumentos vêm do `tools/list`.",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "<nome-da-tool>",
+                      "arguments": {}
+                    }
+                  }
+                },
+                "initialize": {
+                  "summary": "initialize (handshake do protocolo, usado pelos SDKs)",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                      "protocolVersion": "2025-03-26",
+                      "capabilities": {},
+                      "clientInfo": {
+                        "name": "meu-cliente",
+                        "version": "1.0.0"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK. Resposta JSON-RPC (`application/json`) ou stream SSE (`text/event-stream`), conforme a negociação do transporte.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpJsonRpcResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized. Token ausente, inválido ou expirado."
+          },
+          "403": {
+            "description": "Forbidden. O usuário do token não tem permissão no tenant ou recurso."
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bulk": {
       "post": {
         "tags": [
@@ -6907,6 +7192,76 @@
             "type": "string",
             "description": "**The HTTP Status Code error name**",
             "example": "InternalServerError"
+          }
+        }
+      },
+      "McpJsonRpcRequest": {
+        "title": "McpJsonRpcRequest",
+        "description": "Mensagem JSON-RPC 2.0 do protocolo MCP.",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "type": "string",
+            "enum": [
+              "2.0"
+            ],
+            "description": "Versão do JSON-RPC. Sempre `2.0`."
+          },
+          "id": {
+            "type": "integer",
+            "description": "Identificador da requisição, devolvido na resposta.",
+            "example": 1
+          },
+          "method": {
+            "type": "string",
+            "description": "Método MCP, por exemplo `initialize`, `tools/list`, `tools/call`.",
+            "example": "tools/list"
+          },
+          "params": {
+            "type": "object",
+            "description": "Parâmetros do método. Em `tools/call`: `name` (nome da tool) e `arguments` (conforme o schema da tool).",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "method"
+        ]
+      },
+      "McpJsonRpcResponse": {
+        "title": "McpJsonRpcResponse",
+        "description": "Resposta JSON-RPC 2.0 do protocolo MCP.",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "type": "string",
+            "enum": [
+              "2.0"
+            ],
+            "description": "Versão do JSON-RPC. Sempre `2.0`."
+          },
+          "id": {
+            "type": "integer",
+            "description": "Mesmo `id` da requisição.",
+            "example": 1
+          },
+          "result": {
+            "type": "object",
+            "description": "Resultado do método. Em `tools/list`: `tools` (nome, descrição e `inputSchema` de cada tool). Em `tools/call`: `content` e `isError`.",
+            "additionalProperties": true
+          },
+          "error": {
+            "type": "object",
+            "description": "Presente quando o método falha no protocolo.",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "example": -32601
+              },
+              "message": {
+                "type": "string"
+              }
+            }
           }
         }
       },
