@@ -1,0 +1,25 @@
+title: McpJsonRpcResponse
+description: Resposta JSON-RPC 2.0 do protocolo MCP.
+type: object
+properties:
+  jsonrpc:
+    type: string
+    enum: ["2.0"]
+    description: "Versão do JSON-RPC. Sempre `2.0`."
+  id:
+    type: integer
+    description: "Mesmo `id` da requisição."
+    example: 1
+  result:
+    type: object
+    description: "Resultado do método. Em `tools/list`: `tools` (nome, descrição e `inputSchema` de cada tool). Em `tools/call`: `content` e `isError`."
+    additionalProperties: true
+  error:
+    type: object
+    description: "Presente quando o método falha no protocolo."
+    properties:
+      code:
+        type: integer
+        example: -32601
+      message:
+        type: string

@@ -26,6 +26,20 @@ paths:
     post:
       $ref: authentication\public@token-post.yaml
 
+  # MCP (Model Context Protocol)
+  /mcp/v1:
+    servers:
+      - url: "https://apim.looplex.com/case-management"
+        description: "MCP Server"
+    post:
+      $ref: mcp\public@mcp-post.yaml
+  /mcp/v1/{tenant}:
+    servers:
+      - url: "https://apim.looplex.com/case-management"
+        description: "MCP Server"
+    post:
+      $ref: mcp\public@mcp@tenant-post.yaml
+
   # Bulk operation
   /bulk:
     post:

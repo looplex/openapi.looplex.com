@@ -1,0 +1,112 @@
+tags:
+  - MCP
+summary: "/mcp/v1/{tenant}"
+description: |
+  **Mesmo servidor MCP de [`/mcp/v1`](#tag/MCP/operation/mcp-post), com o tenant na URL.**<br/>
+  Use quando o cliente (por exemplo, um host de IA com conector MCP remoto) só aceita uma URL e não envia headers customizados como `x-looplex-tenant`.
+
+  O tenant na rota **não substitui a autenticação**: o bearer JWT continua obrigatório.<br/>
+  Corpo, respostas e fluxo de uso são idênticos aos de `/mcp/v1`.
+operationId: mcp-tenant-post
+x-codeSamples:
+  - lang: Shell
+    label: curl (bash) - tools/list
+    source: |
+      curl -X POST "https://apim.looplex.com/case-management/mcp/v1/<tenant>" \
+        -H "Ocp-Apim-Subscription-Key: <subscription-key>" \
+        -H "Authorization: Bearer <token>" \
+        -H "Accept: application/json, text/event-stream" \
+        -H "Content-Type: application/json" \
+        -d '{ "jsonrpc": "2.0", "id": 1, "method": "tools/list" }'
+  - lang: Shell
+    label: curl (bash) - tools/call
+    source: |
+      curl -X POST "https://apim.looplex.com/case-management/mcp/v1/<tenant>" \
+        -H "Ocp-Apim-Subscription-Key: <subscription-key>" \
+        -H "Authorization: Bearer <token>" \
+        -H "Accept: application/json, text/event-stream" \
+        -H "Content-Type: application/json" \
+        -d '{ "jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": { "name": "<name da tool>", "arguments": { "campo": "valor" } } }'
+  - lang: Shell
+    label: curl (Windows cmd) - tools/list
+    source: |
+      curl.exe -X POST "https://apim.looplex.com/case-management/mcp/v1/<tenant>" -H "Ocp-Apim-Subscription-Key: <subscription-key>" -H "Authorization: Bearer <token>" -H "Accept: application/json, text/event-stream" -H "Content-Type: application/json" -d "{\"jsonrpc\": \"2.0\",\"id\": 1,\"method\": \"tools/list\"}"
+  - lang: Shell
+    label: curl (Windows cmd) - tools/call
+    source: |
+      curl.exe -X POST "https://apim.looplex.com/case-management/mcp/v1/<tenant>" -H "Ocp-Apim-Subscription-Key: <subscription-key>" -H "Authorization: Bearer <token>" -H "Accept: application/json, text/event-stream" -H "Content-Type: application/json" -d "{\"jsonrpc\": \"2.0\",\"id\": 2,\"method\": \"tools/call\",\"params\": {\"name\": \"<name da tool>\",\"arguments\": {\"campo\": \"valor\"}}}"
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - name: tenant
+    in: path
+    required: true
+    description: "**Identificador do tenant (client domain)**"
+    schema:
+      type: string
+      example: "{{client_domain}}"
+  - name: Accept
+    in: header
+    required: true
+    description: |
+      **Tipos aceitos**<br/>
+      O transporte Streamable HTTP exige **os dois** valores: `application/json, text/event-stream`.
+      Enviar apenas um deles retorna `406 Not Acceptable`.
+    schema:
+      type: string
+      example: "application/json, text/event-stream"
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        $ref: ../../schemas/v2_case-management/McpJsonRpcRequest.yaml
+      examples:
+        tools-list:
+          summary: "tools/list (descobrir as tools)"
+          value:
+            jsonrpc: "2.0"
+            id: 1
+            method: "tools/list"
+        tools-call:
+          summary: "tools/call (executar uma tool)"
+          description: "O nome da tool e os argumentos vêm do `tools/list`."
+          value:
+            jsonrpc: "2.0"
+            id: 2
+            method: "tools/call"
+            params:
+              name: "<nome-da-tool>"
+              arguments: {}
+        initialize:
+          summary: "initialize (handshake do protocolo, usado pelos SDKs)"
+          value:
+            jsonrpc: "2.0"
+            id: 1
+            method: "initialize"
+            params:
+              protocolVersion: "2025-03-26"
+              capabilities: {}
+              clientInfo:
+                name: "meu-cliente"
+                version: "1.0.0"
+responses:
+  "200":
+    description: |
+      OK. Resposta JSON-RPC (`application/json`) ou stream SSE (`text/event-stream`), conforme a negociação do transporte.
+    content:
+      application/json:
+        schema:
+          $ref: ../../schemas/v2_case-management/McpJsonRpcResponse.yaml
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized. Token ausente, inválido ou expirado."
+  "403":
+    description: "Forbidden. O usuário do token não tem permissão no tenant ou recurso."
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: '../../scim/SCIMError.yaml'
