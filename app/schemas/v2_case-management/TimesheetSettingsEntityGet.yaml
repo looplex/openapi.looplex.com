@@ -1,0 +1,24 @@
+title: TimesheetSettings
+type: object
+description: |
+  **Parâmetros do escritório para os lançamentos de horas**
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      timeEntryPolicy:
+        type: object
+        description: |
+          **Política de tempo dos lançamentos**<br />
+          Vale para o `timeSpent` de `/timesheets`, na criação e no PATCH: o tempo informado é recusado se for menor que o mínimo ou não for múltiplo do incremento. A API não ajusta o valor.
+        properties:
+          minimumDurationMinutes:
+            type: [integer, "null"]
+            minimum: 1
+            example: 15
+            description: "**Duração mínima, em minutos**"
+          roundingIncrementMinutes:
+            type: [integer, "null"]
+            minimum: 1
+            example: 5
+            description: "**O tempo deve ser múltiplo deste valor, em minutos** (`1` = sem arredondamento; escritório configurado com 0 também sai como `1`)"

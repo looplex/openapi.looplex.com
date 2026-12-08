@@ -319,6 +319,12 @@ paths:
       $ref: timesheet\public@timesheets-get.yaml
     post:
       $ref: timesheet\public@timesheets-post.yaml
+  /timesheetClassifications:
+    get:
+      $ref: timesheet\public@timesheetClassifications-get.yaml
+  /timesheetSettings:
+    get:
+      $ref: timesheet\public@timesheetSettings-get.yaml
   /timesheets/{id}:
     get:
       $ref: timesheet\public@timesheets@id-get.yaml

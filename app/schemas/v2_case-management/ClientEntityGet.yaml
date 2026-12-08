@@ -30,6 +30,14 @@ properties:
     type: [string, "null"]
     description: "**Comments about the client**"
     example: <observacoes_sobre_o_cliente>
+  hasLedes:
+    type: [boolean, "null"]
+    description: "**The client requires LEDES codes (Activity Code and Task Code) on timesheets (read-only)**"
+    example: false
+  requiresApplicantForTimesheet:
+    type: [boolean, "null"]
+    description: "**The client requires an applicant on timesheets (read-only)**"
+    example: false
   dob:
     type: [string, "null"]
     format: date-time

@@ -1,0 +1,17 @@
+title: TimesheetClassification
+type: object
+description: |
+  **Classificação do lançamento de horas**<br />
+  Só as classificações ativas e do tipo horas debitáveis, as que `/timesheets` aceita em `type`.
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      name:
+        type: [string, "null"]
+        description: "**Nome da classificação**"
+        example: <nome_da_classificacao>
+      allAreas:
+        type: [boolean, "null"]
+        description: "**Vale para todas as áreas**<br />Quando `false`, só vale para as áreas ligadas a ela"
+        example: true

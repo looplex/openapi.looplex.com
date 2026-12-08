@@ -22,7 +22,7 @@ properties:
   workDate:
     type: string
     format: date-time
-    description: "**Data do lançamento**"
+    description: "**Data do lançamento**<br />Até 30 dias à frente da data atual (horário de Brasília). Acima disso o lançamento é recusado, na criação e no PATCH."
     example: <data>
   timeSpent:
     type: integer
@@ -30,18 +30,19 @@ properties:
     example: 90
     description: |
       **Tempo gasto, sempre em minutos inteiros** (mínimo 1)<br />
+      Também precisa respeitar a política do escritório de `/timesheetSettings` (`timeEntryPolicy`): não pode ser menor que `minimumDurationMinutes` nem fora do múltiplo de `roundingIncrementMinutes`. No PATCH a regra só vale quando o tempo muda.<br />
       Ex.: `90` = 1h30
   taskCode:
     type: [string, "null"]
-    description: "**Código da Tarefa**"
+    description: "**Código da Tarefa**<br />Precisa existir no serviço Standards (`/TaskCodes`); código inexistente é recusado."
     example: <codigo_da_tarefa>
   activityCode:
     type: [string, "null"]
-    description: "**Código da Atividade**"
+    description: "**Código da Atividade**<br />Precisa existir no serviço Standards (`/ActivityCodes`); código inexistente é recusado."
     example: <codigo_da_atividade>
   applicant:
     $ref: ../../schemas/common/SimpleEntityWrite.yaml
-    description: "**Solicitante**"
+    description: "**Solicitante**<br />Obrigatório quando o cliente exige solicitante nos lançamentos de horas (`requiresApplicantForTimesheet` em `/clients`)."
   description:
     type: [string, "null"]
     description: "**Descrição**"

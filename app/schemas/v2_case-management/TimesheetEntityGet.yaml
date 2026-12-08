@@ -51,7 +51,7 @@ allOf:
       isInvoiced:
         type: [boolean, "null"]
         example: false
-        description: "**Faturado**"
+        description: "**Faturado** (somente leitura)<br />Verdadeiro quando o lançamento está marcado como faturado, em fechamento, em nota ou em fechamento online. Nesse caso o PATCH e o DELETE são recusados."
       status:
         description: "**Situação da planilha de horas**"
         oneOf:
