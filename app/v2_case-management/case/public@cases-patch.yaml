@@ -3,78 +3,7 @@ tags:
 summary: "/cases/:id"
 description: |
   **Patch case properties**<br />
-  As propriedades abaixo podem ser alteradas com a operação `replace`, exceto onde indicada outra operação.
-
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">title</code> | Nome jurídico do caso |
-  | <code style="white-space: nowrap">summary</code> | Observações (breve descrição do caso) |
-  | <code style="white-space: nowrap">subType</code> | Subtipo do caso (nome do enum). Valores permitidos: `CASO`, `SUBCASO`, `RECURSO` ou `INCIDENTE`; para casos _CONTRATO_: `CASO`, `CONTRATO_CONEXO`, `ADITIVO` ou `TERMO_OU_DOCUMENTO_ANCILAR`; para casos _SOCIETARIO_: `CASO`, `SUBSIDIARIAS_OU_AFILIADA`, `ORGAOS_DELIBERATIVOS` ou `COMITES` |
-  | <code style="white-space: nowrap">phase</code> | Fase do caso, nome ou guid |
-  | <code style="white-space: nowrap">group</code> | Área do caso, enviada como `{ "id": "<uuid>" }` ou `{ "name": "<nome>" }` |
-  | <code style="white-space: nowrap">legalCategories</code> | Assuntos do caso, array com nomes ou guids |
-  | <code style="white-space: nowrap">product</code> | Produtos do caso, array com nomes ou guids |
-  | <code style="white-space: nowrap">identities</code> | Identificações do caso (ex.: número CNJ), array de objetos `{ "IdentityProviderType": "<tipo>", "Value": "<valor>" }` |
-  | <code style="white-space: nowrap">locale</code> | Local da jurisdição. Array de objetos na ordem país, estado e cidade; cada objeto é enviado com `Id` ou `Name` (com inicial maiúscula), por exemplo `[{ "Id": "<country_uuid>" }, { "Id": "<state_uuid>" }, { "Name": "<city_name>" }]` |
-  | <code style="white-space: nowrap">courtVenue</code> | Foro de casos judiciais, administrativos e de arbitragem (guid ou nome), em texto |
-  | <code style="white-space: nowrap">caseProcedure</code> | Rito de casos judiciais, administrativos e de arbitragem (nome ou guid), em texto |
-  | <code style="white-space: nowrap">contractClassification</code> | Foro de casos _CONTRATO_ (guid ou nome), em texto |
-  | <code style="white-space: nowrap">contractType</code> | Rito de casos _CONTRATO_ (nome ou guid), em texto |
-  | <code style="white-space: nowrap">legalPersonClassification</code> | Foro de casos _SOCIETARIO_ (guid ou nome), em texto |
-  | <code style="white-space: nowrap">deliberativeBody</code> | Rito de casos _SOCIETARIO_ (nome ou guid), em texto |
-  | <code style="white-space: nowrap">retentionDate</code> | Data de retenção, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">startDate</code> | Data de entrada, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">formationDate</code> | Data de formação, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">resJudicataDate</code> | Data do trânsito em julgado, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">forecastEndDate</code> | Data prevista de encerramento, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">caseClient</code> | Cliente do caso, enviado como `{ "id": "<uuid>", "role": "<polo>" }`. `role` aceita `ACTIVE`, `PASSIVE`, `THIRD_PARTY`, `NONE` ou `OTHER` (enum Position) |
-  | <code style="white-space: nowrap">legalServiceAgreement</code> | Contrato do caso, enviado como `{ "id": "<uuid>" }` |
-  | <code style="white-space: nowrap">owner</code> | Responsável pelo caso, enviado como `{ "id": "<uuid>" }` |
-  | <code style="white-space: nowrap">coowners</code> | Corresponsáveis, array de `{ "id": "<uuid>" }` |
-  | <code style="white-space: nowrap">externalServiceProvider</code> | Escritório responsável / correspondente, enviado como `{ "id": "<uuid>" }` |
-  | <code style="white-space: nowrap">globalValues</code> | Valores globais por polo, array de objetos. `AgainstPosition` identifica o item a alterar: `ACTIVE`, `PASSIVE` ou `THIRD_PARTY`. `Perspective` aceita `GAIN` ou `LOSS`. `Currency` aceita `BRL`, `USD` ou `EUR`. `CaseDeclaredValue`, `CaseForeseenValue` e `CaseContingencyValue` são números. Apenas itens de polos já existentes no caso são alterados |
-  | <code style="white-space: nowrap">parentCase</code> | Caso pai, guid em texto |
-  | <code style="white-space: nowrap">externalId</code> | Identificador externo do caso, em texto |
-  | <code style="white-space: nowrap">participants</code> | Vincula partes ao caso com `add`. O `value` é um array de partes, cada uma com `id` |
-  | <code style="white-space: nowrap">participants/{participantId}</code> | Com `replace`, altera o vínculo parte ↔ caso: o `value` é `{ "Comments": "...", "Role": "..." }`, altera as observações e/ou o papel da parte no caso. Propriedades ausentes do `value` não são alteradas e `null` limpa o campo. `Role` é um texto, gravado como enviado. Com `remove`, desvincula a parte do caso (a parte continua cadastrada). `Position` e `IsMainParty` só são definidos no `add` (para mudá-los, `remove` + `add`) |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "title", "value": "<titulo>" },
-    { "op": "replace", "path": "summary", "value": "<observacoes>" },
-    { "op": "replace", "path": "subType", "value": "CASO" },
-    { "op": "replace", "path": "phase", "value": "<fase>" },
-    { "op": "replace", "path": "group", "value": { "id": "<uuid>" } },
-    { "op": "replace", "path": "legalCategories", "value": ["<assunto>"] },
-    { "op": "replace", "path": "product", "value": ["<produto>"] },
-    { "op": "replace", "path": "locale", "value": [{ "Id": "<country_uuid>" }, { "Id": "<state_uuid>" }, { "Id": "<city_uuid>" }] },
-    { "op": "replace", "path": "identities", "value": [{ "IdentityProviderType": "CNJ", "Value": "<numero>" }] },
-    { "op": "replace", "path": "courtVenue", "value": "<foro>" },
-    { "op": "replace", "path": "caseProcedure", "value": "<rito>" },
-    { "op": "replace", "path": "contractClassification", "value": "<foro>" },
-    { "op": "replace", "path": "contractType", "value": "<rito>" },
-    { "op": "replace", "path": "legalPersonClassification", "value": "<foro>" },
-    { "op": "replace", "path": "deliberativeBody", "value": "<rito>" },
-    { "op": "replace", "path": "retentionDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "startDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "formationDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "resJudicataDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "forecastEndDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "caseClient", "value": { "id": "<uuid>", "role": "ACTIVE" } },
-    { "op": "replace", "path": "legalServiceAgreement", "value": { "id": "<uuid>" } },
-    { "op": "replace", "path": "owner", "value": { "id": "<uuid>" } },
-    { "op": "replace", "path": "coowners", "value": [{ "id": "<uuid>" }] },
-    { "op": "replace", "path": "externalServiceProvider", "value": { "id": "<uuid>" } },
-    { "op": "replace", "path": "globalValues", "value": [{ "AgainstPosition": "ACTIVE", "Perspective": "GAIN", "Currency": "BRL", "CaseDeclaredValue": 1000 }] },
-    { "op": "replace", "path": "parentCase", "value": "<uuid>" },
-    { "op": "replace", "path": "externalId", "value": "<id_externo>" },
-    { "op": "add", "path": "participants", "value": [{ "id": "<uuid>" }] },
-    { "op": "replace", "path": "participants/<participantId>", "value": { "Comments": "<observacoes>", "Role": "<papel>" } },
-    { "op": "remove", "path": "participants/<participantId>" }
-  ]
-  ```
+  As propriedades listadas nos exemplos da requisição podem ser alteradas com a operação `replace`, exceto onde indicada outra operação. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
   **If you want to patch '_customFields_' property see** _<a href="/v2_case-management#tag/Custom-Fields">this link</a>_
 operationId: cases-patch-patch
@@ -90,6 +19,252 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        subType:
+          summary: "subType"
+          description: |
+            Subtipo do caso (nome do enum).
+
+            - Valores permitidos: `CASO`, `SUBCASO`, `RECURSO` ou `INCIDENTE`;
+            - Valores permitidos para casos _CONTRATO_: `CASO`, `CONTRATO_CONEXO`, `ADITIVO` ou `TERMO_OU_DOCUMENTO_ANCILAR`;
+            - Valores permitidos para casos _SOCIETARIO_: `CASO`, `SUBSIDIARIAS_OU_AFILIADA`, `ORGAOS_DELIBERATIVOS` ou `COMITES`
+          value:
+            - op: replace
+              path: "subType"
+              value: "CASO"
+        identities:
+          summary: "identities"
+          description: "Identificações do caso (ex.: número CNJ), array de objetos com `IdentityProviderType` e `Value`"
+          value:
+            - op: replace
+              path: "identities"
+              value: [{"IdentityProviderType":"CNJ","Value":"<numero>"}]
+        title:
+          summary: "title"
+          description: "Nome jurídico do caso"
+          value:
+            - op: replace
+              path: "title"
+              value: "<titulo>"
+        summary:
+          summary: "summary"
+          description: "Observações (breve descrição do caso)"
+          value:
+            - op: replace
+              path: "summary"
+              value: "<observacoes>"
+        locale:
+          summary: "locale"
+          description: "Local da jurisdição. Array de objetos na ordem país, estado e cidade; cada objeto é enviado com `Id` ou `Name` (com inicial maiúscula)"
+          value:
+            - op: replace
+              path: "locale"
+              value: [{"Id":"<country_uuid>"},{"Id":"<state_uuid>"},{"Name":"<city_name>"}]
+        courtVenue:
+          summary: "courtVenue"
+          description: "Foro de casos judiciais, administrativos e de arbitragem (guid ou nome), em texto"
+          value:
+            - op: replace
+              path: "courtVenue"
+              value: "<foro>"
+        caseProcedure:
+          summary: "caseProcedure"
+          description: "Rito de casos judiciais, administrativos e de arbitragem (nome ou guid), em texto"
+          value:
+            - op: replace
+              path: "caseProcedure"
+              value: "<rito>"
+        contractClassification:
+          summary: "contractClassification"
+          description: "Foro de casos _CONTRATO_ (guid ou nome), em texto"
+          value:
+            - op: replace
+              path: "contractClassification"
+              value: "<foro>"
+        contractType:
+          summary: "contractType"
+          description: "Rito de casos _CONTRATO_ (nome ou guid), em texto"
+          value:
+            - op: replace
+              path: "contractType"
+              value: "<rito>"
+        legalPersonClassification:
+          summary: "legalPersonClassification"
+          description: "Foro de casos _SOCIETARIO_ (guid ou nome), em texto"
+          value:
+            - op: replace
+              path: "legalPersonClassification"
+              value: "<foro>"
+        deliberativeBody:
+          summary: "deliberativeBody"
+          description: "Rito de casos _SOCIETARIO_ (nome ou guid), em texto"
+          value:
+            - op: replace
+              path: "deliberativeBody"
+              value: "<rito>"
+        phase:
+          summary: "phase"
+          description: "Fase do caso, nome ou guid"
+          value:
+            - op: replace
+              path: "phase"
+              value: "<fase>"
+        legalCategories:
+          summary: "legalCategories"
+          description: "Assuntos do caso, array com nomes ou guids"
+          value:
+            - op: replace
+              path: "legalCategories"
+              value: ["<assunto>"]
+        retentionDate:
+          summary: "retentionDate"
+          description: "Data de retenção, no formato date-time (UTC)"
+          value:
+            - op: replace
+              path: "retentionDate"
+              value: "2025-01-01T12:00:00.000Z"
+        startDate:
+          summary: "startDate"
+          description: "Data de entrada, no formato date-time (UTC)"
+          value:
+            - op: replace
+              path: "startDate"
+              value: "2025-01-01T12:00:00.000Z"
+        formationDate:
+          summary: "formationDate"
+          description: "Data de formação, no formato date-time (UTC)"
+          value:
+            - op: replace
+              path: "formationDate"
+              value: "2025-01-01T12:00:00.000Z"
+        resJudicataDate:
+          summary: "resJudicataDate"
+          description: "Data do trânsito em julgado, no formato date-time (UTC)"
+          value:
+            - op: replace
+              path: "resJudicataDate"
+              value: "2025-01-01T12:00:00.000Z"
+        forecastEndDate:
+          summary: "forecastEndDate"
+          description: "Data prevista de encerramento, no formato date-time (UTC)"
+          value:
+            - op: replace
+              path: "forecastEndDate"
+              value: "2025-01-01T12:00:00.000Z"
+        group-id:
+          summary: "group (id)"
+          description: "Área do caso, enviada como objeto com `id` ou com `name`"
+          value:
+            - op: replace
+              path: "group"
+              value: {"id":"<uuid>"}
+        group-name:
+          summary: "group (name)"
+          description: "Área do caso, enviada como objeto com `id` ou com `name`"
+          value:
+            - op: replace
+              path: "group"
+              value: {"name":"<nome>"}
+        product:
+          summary: "product"
+          description: "Produtos do caso, array com nomes ou guids"
+          value:
+            - op: replace
+              path: "product"
+              value: ["<produto>"]
+        caseClient:
+          summary: "caseClient"
+          description: |
+            Cliente do caso, enviado como objeto com `id` e `role`.
+
+            - Valores permitidos para `role` (enum Position): `ACTIVE`, `PASSIVE`, `THIRD_PARTY`, `NONE` ou `OTHER`
+          value:
+            - op: replace
+              path: "caseClient"
+              value: {"id":"<uuid>","role":"ACTIVE"}
+        legalServiceAgreement:
+          summary: "legalServiceAgreement"
+          description: "Contrato do caso, enviado como objeto com `id`"
+          value:
+            - op: replace
+              path: "legalServiceAgreement"
+              value: {"id":"<uuid>"}
+        owner:
+          summary: "owner"
+          description: "Responsável pelo caso, enviado como objeto com `id`"
+          value:
+            - op: replace
+              path: "owner"
+              value: {"id":"<uuid>"}
+        coowners:
+          summary: "coowners"
+          description: "Corresponsáveis, array de objetos com `id`"
+          value:
+            - op: replace
+              path: "coowners"
+              value: [{"id":"<uuid>"}]
+        externalServiceProvider:
+          summary: "externalServiceProvider"
+          description: "Escritório responsável / correspondente, enviado como objeto com `id`"
+          value:
+            - op: replace
+              path: "externalServiceProvider"
+              value: {"id":"<uuid>"}
+        participants:
+          summary: "participants"
+          description: "Vincula partes ao caso com `add`. O `value` é um array de partes, cada uma com `id`"
+          value:
+            - op: add
+              path: "participants"
+              value: [{"id":"<uuid>"}]
+        participants-participantId-replace:
+          summary: "participants/{participantId} (replace)"
+          description: |
+            Com `replace`, altera o vínculo parte ↔ caso. O `value` é um objeto com `Comments` e/ou `Role`.
+
+            - `Comments`: observações da parte no caso;
+            - `Role`: papel da parte no caso, texto gravado como enviado;
+            - Propriedades ausentes do `value` não são alteradas e `null` limpa o campo;
+            - `Position` e `IsMainParty` só são definidos no `add` (para mudá-los, `remove` + `add`)
+          value:
+            - op: replace
+              path: "participants/<participantId>"
+              value: {"Comments":"<observacoes>","Role":"<papel>"}
+        participants-participantId-remove:
+          summary: "participants/{participantId} (remove)"
+          description: |
+            Com `remove`, desvincula a parte do caso (a parte continua cadastrada).
+          value:
+            - op: remove
+              path: "participants/<participantId>"
+        globalValues:
+          summary: "globalValues"
+          description: |
+            Valores globais por polo, array de objetos.
+
+            - `AgainstPosition` identifica o item a alterar. Valores permitidos: `ACTIVE`, `PASSIVE` ou `THIRD_PARTY`;
+            - `Perspective`: valores permitidos: `GAIN` ou `LOSS`;
+            - `Currency`: valores permitidos: `BRL`, `USD` ou `EUR`;
+            - `CaseDeclaredValue`, `CaseForeseenValue` e `CaseContingencyValue`: números;
+            - Apenas itens de polos já existentes no caso são alterados
+          value:
+            - op: replace
+              path: "globalValues"
+              value: [{"AgainstPosition":"ACTIVE","Perspective":"GAIN","Currency":"BRL","CaseDeclaredValue":1000}]
+        parentCase:
+          summary: "parentCase"
+          description: "Caso pai, guid em texto"
+          value:
+            - op: replace
+              path: "parentCase"
+              value: "<uuid>"
+        externalId:
+          summary: "externalId"
+          description: "Identificador externo do caso, em texto"
+          value:
+            - op: replace
+              path: "externalId"
+              value: "<id_externo>"
 responses:
   "204":
     description: "No Content"

@@ -3,31 +3,8 @@ tags:
 summary: "/caseGuaranteeMovements/:id"
 description: |
   **Patch case guarantee movement**<br />
-  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">type</code> | Valores permitidos: `Transferencia` ou `Recuperacao` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
-  | <code style="white-space: nowrap">date</code> | Data da movimentação, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">transferredTo</code> | Para quem ou onde o valor foi transferido |
-  | <code style="white-space: nowrap">justification</code> | Justificativa da movimentação |
-  | <code style="white-space: nowrap">value</code> | Valor movimentado, número decimal |
-  | <code style="white-space: nowrap">remainingBalance</code> | Saldo remanescente após a movimentação, número decimal |
-  | <code style="white-space: nowrap">alvaraStatus</code> | Situação do alvará. Valores permitidos: `AguardandoExpedicaoAlvara`, `AlvaraRetirado` ou `AlvaraRecuperado` (nome do enum, sem diferenciar maiúsculas de minúsculas) |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "type", "value": "Transferencia" },
-    { "op": "replace", "path": "date", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "transferredTo", "value": "<destino>" },
-    { "op": "replace", "path": "justification", "value": "<justificativa>" },
-    { "op": "replace", "path": "value", "value": 1000.50 },
-    { "op": "replace", "path": "remainingBalance", "value": 500 },
-    { "op": "replace", "path": "alvaraStatus", "value": "AlvaraRetirado" }
-  ]
-  ```
 operationId: caseGuaranteeMovements-caseGuaranteeMovement_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -41,6 +18,56 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        type:
+          summary: "type"
+          description: "Valores permitidos: `Transferencia` ou `Recuperacao` (nome do enum, sem diferenciar maiúsculas de minúsculas)"
+          value:
+            - op: replace
+              path: "type"
+              value: "Transferencia"
+        date:
+          summary: "date"
+          description: "Data da movimentação, no formato date-time (UTC)"
+          value:
+            - op: replace
+              path: "date"
+              value: "2025-01-01T12:00:00.000Z"
+        transferredTo:
+          summary: "transferredTo"
+          description: "Para quem ou onde o valor foi transferido"
+          value:
+            - op: replace
+              path: "transferredTo"
+              value: "<destino>"
+        justification:
+          summary: "justification"
+          description: "Justificativa da movimentação"
+          value:
+            - op: replace
+              path: "justification"
+              value: "<justificativa>"
+        value:
+          summary: "value"
+          description: "Valor movimentado, número decimal"
+          value:
+            - op: replace
+              path: "value"
+              value: 1000.5
+        remainingBalance:
+          summary: "remainingBalance"
+          description: "Saldo remanescente após a movimentação, número decimal"
+          value:
+            - op: replace
+              path: "remainingBalance"
+              value: 500
+        alvaraStatus:
+          summary: "alvaraStatus"
+          description: "Situação do alvará. Valores permitidos: `AguardandoExpedicaoAlvara`, `AlvaraRetirado` ou `AlvaraRecuperado` (nome do enum, sem diferenciar maiúsculas de minúsculas)"
+          value:
+            - op: replace
+              path: "alvaraStatus"
+              value: "AlvaraRetirado"
 responses:
   "204":
     description: "No Content"

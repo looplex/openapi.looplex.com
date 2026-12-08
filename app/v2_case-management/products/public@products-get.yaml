@@ -4,6 +4,17 @@ summary: "/products"
 description: |
   **Fetch items paginated**<br />
   Valid filter properties: `Id`, `Name`, `ClientId`
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "term"</code></td></tr>
+  <tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtros combinados:</b><br /><code>ClientId eq "00000000-0000-0000-0000-000000000000" or Name co "term"</code></td></tr>
+  </table>
+
+  </details>
 operationId: products-get
 
 # query / path parameters

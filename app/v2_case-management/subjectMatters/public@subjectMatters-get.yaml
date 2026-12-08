@@ -1,7 +1,17 @@
 tags:
   - Subject Matter
 summary: "/subjectMatters"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "term"</code></td></tr>
+  <tr><td><b>Filtros por filhos:</b><br /><code>Children.CaseType eq "JUDICIAL_ESTADUAL"</code><br /><code>Children.Id eq "00000000-0000-0000-0000-000000000000"</code><br /><code>Children.SubjectMatter co "term"</code></td></tr>
+  </table>
+
+  </details>
 operationId: subjectMatters-get
 # query / path parameters
 parameters:

@@ -3,6 +3,14 @@ tags:
 summary: "/entries"
 description: |
   **Fetch entries paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por responsável:</b><br /><code>Owner.Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: entries-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

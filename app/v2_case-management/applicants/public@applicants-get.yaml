@@ -5,6 +5,16 @@ description: |
   **Fetch applicants paginated**<br />
   Lists the active contacts flagged as applicant. Valid filter properties: `Id`, `Name`, `ClientId`<br />
   Use `ClientId eq "<client_uuid>"` to list the applicants of a client; without it, returns the applicants of all clients without repetition
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "Maria"</code></td></tr>
+  <tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: applicants-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

@@ -7,6 +7,35 @@ summary: "/courtorders"
 description: |
   **Fetch items paginated**<br />
   Valid filter properties: `Id`, `Court`, `JurisdictionTitle`, `AdjudicatingCourt`, `Provider`, `SearchTerms`, `DateOfAvailability`, `PublicationDate`, `CaptureDate`, `Content`, `Region`, `CourtHouse`, `CourtLevel`, `CourtOrderCommunicationChannel`, `CourtSystem`, `CourtOrderServiceType`, `CourtOrderType`, `ExternalCnjId`, `CaseInfo.Id`, `CaseInfo.Title`, `Group.Id`, `Group.Name`, `Owner.Id`, `Owner.Name`, `EventType`, `Status`
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtros por tribunal:</b><br /><code>Court eq "Teste"</code><br /><code>Court co "Tes"</code><br /><code>Court eq "null"</code><br /><code>Court ne "null"</code></td></tr>
+  <tr><td><b>Filtros por título da jurisdição:</b><br /><code>JurisdictionTitle eq "Teste"</code><br /><code>JurisdictionTitle co "Tes"</code></td></tr>
+  <tr><td><b>Filtros por órgão julgador:</b><br /><code>AdjudicatingCourt eq "Teste"</code><br /><code>AdjudicatingCourt co "Tes"</code></td></tr>
+  <tr><td><b>Filtro por provedor:</b><br /><code>Provider eq "SOLUCIONARE"</code></td></tr>
+  <tr><td><b>Filtros por termos de busca:</b><br /><code>SearchTerms eq "Teste"</code><br /><code>SearchTerms co "Tes"</code></td></tr>
+  <tr><td><b>Filtros por data de disponibilização:</b><br /><code>DateOfAvailability eq "2026-01-01"</code><br /><code>DateOfAvailability gt "2026-01-01"</code><br /><code>DateOfAvailability ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtros por data de publicação:</b><br /><code>PublicationDate eq "2026-01-01"</code><br /><code>PublicationDate gt "2026-01-01"</code><br /><code>PublicationDate ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtros por data de captura:</b><br /><code>CaptureDate eq "2026-01-01"</code><br /><code>CaptureDate gt "2026-01-01"</code><br /><code>CaptureDate ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtros por conteúdo:</b><br /><code>Content eq "Teste"</code><br /><code>Content co "Tes"</code></td></tr>
+  <tr><td><b>Filtros por foro:</b><br /><code>CourtHouse eq "Teste"</code><br /><code>CourtHouse co "Tes"</code></td></tr>
+  <tr><td><b>Filtro por nível do tribunal:</b><br /><code>CourtLevel eq "PRIMEIRA_INSTANCIA"</code></td></tr>
+  <tr><td><b>Filtro por canal de comunicação:</b><br /><code>CourtOrderCommunicationChannel eq "DIARIO_OFICIAL_ESTADUAL"</code></td></tr>
+  <tr><td><b>Filtros por sistema do tribunal:</b><br /><code>CourtSystem eq "Teste"</code><br /><code>CourtSystem co "Tes"</code></td></tr>
+  <tr><td><b>Filtro por tipo de serviço:</b><br /><code>CourtOrderServiceType eq "OFICIAL_DE_JUSTICA"</code></td></tr>
+  <tr><td><b>Filtro por tipo de court order:</b><br /><code>CourtOrderType eq "DECISAO_MONOCRATICA"</code></td></tr>
+  <tr><td><b>Filtros por identificador CNJ externo:</b><br /><code>ExternalCnjId eq "0000000000"</code><br /><code>ExternalCnjId co "0000000000"</code></td></tr>
+  <tr><td><b>Filtros por caso vinculado:</b><br /><code>CaseInfo.Id eq "00000000-0000-0000-0000-000000000000"</code><br /><code>CaseInfo.Title eq "Teste"</code><br /><code>CaseInfo.Title co "Tes"</code><br /><code>CaseInfo.Id eq "null"</code><br /><code>CaseInfo.Id ne "null"</code><br /><code>CaseInfo.Id eq "null" AND Court ne "null"</code></td></tr>
+  <tr><td><b>Filtros por tipo de evento:</b><br /><code>EventType eq "EVENT_TYPE_BY_AI"</code><br /><code>EventType co "BY_AI"</code></td></tr>
+  <tr><td><b>Filtro por situação:</b><br /><code>Status eq "NOVA"</code></td></tr>
+  <tr><td><b>Filtros por área:</b><br /><code>Group.Id eq "00000000-0000-0000-0000-000000000000"</code><br /><code>Group.Name eq "Teste"</code><br /><code>Group.Name co "Tes"</code><br /><code>Group.Id eq "null"</code></td></tr>
+  <tr><td><b>Filtros por responsável:</b><br /><code>Owner.Id eq "00000000-0000-0000-0000-000000000000"</code><br /><code>Owner.Name eq "Teste"</code><br /><code>Owner.Name co "Tes"</code><br /><code>Owner.Id ne "null"</code></td></tr>
+  </table>
+
+  </details>
 # description: "**Court_Order**"
 
 operationId: api-v1-CourtOrders-get

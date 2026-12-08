@@ -1,7 +1,24 @@
 tags:
   - Legal service agreement
 summary: "/legalServiceAgreements"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "contract"</code></td></tr>
+  <tr><td><b>Filtro por data de criação:</b><br /><code>CreatedAt gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por data de início:</b><br /><code>StartDate gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por data prevista de encerramento:</b><br /><code>ForecastEndDate lt "2026-05-01"</code></td></tr>
+  <tr><td><b>Filtro por data de vencimento:</b><br /><code>DueDate le "2026-04-01"</code></td></tr>
+  <tr><td><b>Filtro por número:</b><br /><code>Number gt 0</code></td></tr>
+  <tr><td><b>Filtro por situação:</b><br /><code>Status eq "ATIVO"</code></td></tr>
+  <tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: legalServiceAgreement-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

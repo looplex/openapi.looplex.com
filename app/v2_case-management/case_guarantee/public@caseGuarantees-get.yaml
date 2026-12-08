@@ -5,6 +5,24 @@ description: |
   **Fetch items paginated**<br />
   **Atributos filtráveis:** Id, Type, Classification, Date, Description, Claims, Currency, Value, UpdatedValue, CaseId<br />
   **e.g:** CaseId eq "<case_id>"
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por tipo:</b><br /><code>Type eq "DINHEIRO"</code></td></tr>
+  <tr><td><b>Filtro por data da garantia:</b><br /><code>Date gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por descrição:</b><br /><code>Description co "term"</code></td></tr>
+  <tr><td><b>Filtro por título:</b><br /><code>Title co "term"</code></td></tr>
+  <tr><td><b>Filtro por classificação:</b><br /><code>Classification co "term"</code></td></tr>
+  <tr><td><b>Filtro por pedidos vinculados:</b><br /><code>Claims[Id eq "00000000-0000-0000-0000-000000000000"]</code></td></tr>
+  <tr><td><b>Filtro por moeda:</b><br /><code>Currency eq "BRL"</code></td></tr>
+  <tr><td><b>Filtro por valor:</b><br /><code>Value gt "1000"</code></td></tr>
+  <tr><td><b>Filtro por valor atualizado:</b><br /><code>UpdatedValue lt "5000"</code></td></tr>
+  <tr><td><b>Filtro por identificador do caso:</b><br /><code>CaseId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: caseGuarantees-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

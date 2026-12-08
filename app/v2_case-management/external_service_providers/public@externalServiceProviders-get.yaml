@@ -1,7 +1,19 @@
 tags:
   - External Service Provider
 summary: "/externalServiceProviders"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "term"</code></td></tr>
+  <tr><td><b>Filtro por tipo:</b><br /><code>Type co "F"</code></td></tr>
+  <tr><td><b>Filtro por situação:</b><br /><code>Status eq "ACTIVE"</code></td></tr>
+  </table>
+
+  </details>
 operationId: externalServiceProviders-get
 # query / path parameters
 parameters:

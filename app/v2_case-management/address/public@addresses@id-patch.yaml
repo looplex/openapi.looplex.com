@@ -3,35 +3,8 @@ tags:
 summary: "/addresses/:id"
 description: |
   **Patch Address**<br />
-  Somente as propriedades abaixo podem ser alteradas, com a operação `replace`.
+  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">streetAddress</code> | Logradouro |
-  | <code style="white-space: nowrap">streetAddressNumber</code> | Número do endereço |
-  | <code style="white-space: nowrap">extendedAddress</code> | Complemento |
-  | <code style="white-space: nowrap">type</code> | Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum) |
-  | <code style="white-space: nowrap">country</code> | País, enviado como texto (nome, código Alpha2/Alpha3 ou código numérico) |
-  | <code style="white-space: nowrap">region</code> | Estado, enviado como texto (nome ou sigla) |
-  | <code style="white-space: nowrap">locality</code> | Cidade, enviada como texto (nome ou código IBGE) |
-  | <code style="white-space: nowrap">postalCode</code> | CEP; somente os dígitos numéricos são gravados |
-  | <code style="white-space: nowrap">customFields</code> | Patch em campos customizados |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "streetAddress", "value": "<logradouro>" },
-    { "op": "replace", "path": "streetAddressNumber", "value": "<numero>" },
-    { "op": "replace", "path": "extendedAddress", "value": "<complemento>" },
-    { "op": "replace", "path": "type", "value": "HOME" },
-    { "op": "replace", "path": "country", "value": "BR" },
-    { "op": "replace", "path": "region", "value": "SP" },
-    { "op": "replace", "path": "locality", "value": "<localidade>" },
-    { "op": "replace", "path": "postalCode", "value": "<cep>" },
-    { "op": "replace", "path": "/customFields/<campo>", "value": "<valor>" }
-  ]
-  ```
 operationId: addresses-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -45,6 +18,70 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        country:
+          summary: "country"
+          description: "País, enviado como texto (nome, código Alpha2/Alpha3 ou código numérico)"
+          value:
+            - op: replace
+              path: "country"
+              value: "BR"
+        postalCode:
+          summary: "postalCode"
+          description: "CEP; somente os dígitos numéricos são gravados"
+          value:
+            - op: replace
+              path: "postalCode"
+              value: "<cep>"
+        streetAddress:
+          summary: "streetAddress"
+          description: "Logradouro"
+          value:
+            - op: replace
+              path: "streetAddress"
+              value: "<logradouro>"
+        streetAddressNumber:
+          summary: "streetAddressNumber"
+          description: "Número do endereço"
+          value:
+            - op: replace
+              path: "streetAddressNumber"
+              value: "<numero>"
+        locality:
+          summary: "locality"
+          description: "Cidade, enviada como texto (nome ou código IBGE)"
+          value:
+            - op: replace
+              path: "locality"
+              value: "<localidade>"
+        region:
+          summary: "region"
+          description: "Estado, enviado como texto (nome ou sigla)"
+          value:
+            - op: replace
+              path: "region"
+              value: "SP"
+        extendedAddress:
+          summary: "extendedAddress"
+          description: "Complemento"
+          value:
+            - op: replace
+              path: "extendedAddress"
+              value: "<complemento>"
+        type:
+          summary: "type"
+          description: "Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum)"
+          value:
+            - op: replace
+              path: "type"
+              value: "HOME"
+        customFields:
+          summary: "customFields"
+          description: "Patch em campos customizados"
+          value:
+            - op: replace
+              path: "/customFields/<campo>"
+              value: "<valor>"
 responses:
   "204":
     description: "No Content"

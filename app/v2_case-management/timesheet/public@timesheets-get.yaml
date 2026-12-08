@@ -5,6 +5,23 @@ description: |
   **Fetch timesheets paginated**<br />
   Filtros SCIM aceitos: `Id`, `WorkDate`, `TaskCode`, `ActivityCode`, `CreatedAt`, `UpdatedAt`, `IsInvoiced`, `Owner.Id`, `ClientId`, `Area.Id`, `Type.Id`, `Case.Id`<br />
   `Area.Id` é a área do lançamento, não a do caso
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por data de execução:</b><br /><code>WorkDate gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por código da tarefa:</b><br /><code>TaskCode eq "P000"</code></td></tr>
+  <tr><td><b>Filtro por código da atividade:</b><br /><code>ActivityCode eq "A100"</code></td></tr>
+  <tr><td><b>Filtro por data de criação:</b><br /><code>CreatedAt ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por data da última alteração:</b><br /><code>UpdatedAt le "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por faturamento:</b><br /><code>IsInvoiced eq "true"</code></td></tr>
+  <tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por área:</b><br /><code>Area.Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por tipo:</b><br /><code>Type.Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: timesheets-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

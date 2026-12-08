@@ -1,7 +1,16 @@
 tags:
   - Procedural Matter
 summary: "/proceduralMatters"
-description: "**Fetch procedural matters paginated**"
+description: |
+  **Fetch procedural matters paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: proceduralMatters-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

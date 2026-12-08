@@ -1,7 +1,16 @@
 tags:
   - Remedy
 summary: "/remedies"
-description: "**Fetch remedies paginated**"
+description: |
+  **Fetch remedies paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: remedies-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

@@ -1,7 +1,42 @@
 tags:
   - Case Management
 summary: "/cases"
-description: "**Fetch cases paginated**"
+description: |
+  **Fetch cases paginated**<br />
+  O parâmetro `filter` aceita a sintaxe SCIM. Os filtros abaixo podem ser combinados com `and`, `or` e parênteses.
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por título do caso:</b><br /><code>Title co "Teste"</code></td></tr>
+  <tr><td><b>Filtro por subtipo do caso:</b><br /><code>SubType eq "CASO"</code></td></tr>
+  <tr><td><b>Filtro por nível (instância) do caso:</b><br /><code>Level eq 1</code></td></tr>
+  <tr><td><b>Filtro por rito do caso:</b><br /><code>CaseProcedure co "Procedimento"</code></td></tr>
+  <tr><td><b>Filtros por observações do caso:</b><br /><code>Summary eq "Teste"</code><br /><code>Summary co "&lt;summary&gt;"</code></td></tr>
+  <tr><td><b>Filtros por data de entrada:</b><br /><code>StartDate eq "2026-01-01"</code><br /><code>StartDate gt "2025-12-01"</code></td></tr>
+  <tr><td><b>Filtros por data de formação:</b><br /><code>FormationDate eq "2026-01-01"</code><br /><code>FormationDate le "2025-12-01"</code></td></tr>
+  <tr><td><b>Filtros por data do trânsito em julgado:</b><br /><code>ResJudicataDate eq "2026-01-01"</code><br /><code>ResJudicataDate ge "2022-12-01"</code></td></tr>
+  <tr><td><b>Filtros por data prevista de encerramento:</b><br /><code>ForecastEndDate eq "2026-01-01"</code><br /><code>ForecastEndDate ge "2025-12-01"</code></td></tr>
+  <tr><td><b>Filtros por data de criação:</b><br /><code>CreatedAt gt "2026-01-01"</code><br /><code>CreatedAt ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtros por data da última alteração:</b><br /><code>UpdatedAt lt "2026-01-01"</code><br /><code>UpdatedAt ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por situação do caso:</b><br /><code>Status eq "ATIVO"</code></td></tr>
+  <tr><td><b>Filtros por área do caso:</b><br /><code>Group.Name co "Consultivo"</code><br /><code>Group.Name eq "01 - RC1"</code></td></tr>
+  <tr><td><b>Filtros por responsável do caso:</b><br /><code>Owner.Id eq "00000000-0000-0000-0000-000000000000"</code><br /><code>Owner.Name co "Teste"</code><br /><code>Owner.Name co "Fab"</code></td></tr>
+  <tr><td><b>Filtro por tipo do caso:</b><br /><code>Type eq "CONSULTIVO"</code></td></tr>
+  <tr><td><b>Filtro por identificador do caso:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtros por cliente do caso:</b><br /><code>CaseClient.Name co "Teste"</code><br /><code>CaseClient.Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtros por fase do caso:</b><br /><code>Phase eq "Fase de Conhecimento"</code><br /><code>Phase co "Conhecimento"</code></td></tr>
+  <tr><td><b>Filtro por número CNJ do caso:</b><br /><code>CNJ co "002030"</code></td></tr>
+  <tr><td><b>Filtros por corresponsáveis do caso:</b><br /><code>Coowners[Name co "Fabio"]</code><br /><code>Coowners[Id eq "00000000-0000-0000-0000-000000000000"]</code></td></tr>
+  <tr><td><b>Filtros por data de encerramento:</b><br /><code>ClosedAt ge "2026-01-01"</code><br /><code>ClosedAt gt "2022-01-01"</code><br /><code>ClosedAt ge "2022-01-01"</code></td></tr>
+  <tr><td><b>Filtro por identificador do caso no escritório (LawOfficeID):</b><br /><code>LawOfficeID eq 142</code></td></tr>
+  <tr><td><b>Filtro por identificador externo do caso:</b><br /><code>ExternalId eq "0000000-00.0000.0.00.0000"</code></td></tr>
+  <tr><td><b>Filtro por casos que possuem descendentes:</b><br /><code>HasDescendants eq "true"</code></td></tr>
+  <tr><td><b>Filtros por identificações do caso:</b><br /><code>Identities[IdentityProviderType eq "CNJ" and Value eq "0000000-00.0000.0.00.0000"]</code><br /><code>Identities[IdentityProviderType eq "CNJ" and Value co "0000000"]</code><br /><code>Identities[IdentityProviderType eq "LawOffice" and Value eq 000]</code><br /><code>Identities[IdentityProviderType eq "LawOfficeID" and Value eq 142]</code></td></tr>
+  <tr><td><b>Filtros combinados:</b><br /><code>Status eq "ATIVO" and SubType eq "CASO"</code><br /><code>Status eq "ATIVO" and StartDate ge "2026-02-01T03:00:00.000Z" and StartDate le "2026-03-01T02:59:59.999Z" and (Group.Name eq "08 - Consultivo") and (Owner.Name eq "Fabio") and Type eq "CONSULTIVO" and (CaseClient.Name eq "Star Wars Company") and (Phase co "Fase de Análise") and (LawOfficeID co "teste" or Title co "teste" or ExternalId co "teste" or CaseProcedure co "teste")</code><br /><code>Type eq "JUDICIAL_ESTADUAL" and SubType eq "RECURSO"</code><br /><code>(ClosedAt ge "2026-01-01" and ClosedAt le "2026-01-10") and Status eq "ATIVO"</code><br /><code>((Status eq "ATIVO") or (Status ne "ATIVO"))</code></td></tr>
+  </table>
+
+  </details>
 operationId: cases-get
 # query / path parameters
 parameters:

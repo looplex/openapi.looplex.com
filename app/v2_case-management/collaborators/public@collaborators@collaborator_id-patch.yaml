@@ -3,57 +3,9 @@ tags:
 summary: "/collaborators/:id"
 description: |
   **Patch Collaborator**<br />
-  Aplica operações de patch (RFC 6902) em um colaborador. As propriedades abaixo podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações.
-
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">name</code> | Nome do colaborador |
-  | <code style="white-space: nowrap">nickName</code> | Apelido do colaborador |
-  | <code style="white-space: nowrap">nationality</code> | Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país |
-  | <code style="white-space: nowrap">occupation</code> | Ocupação |
-  | <code style="white-space: nowrap">categoryId</code> | Categoria do colaborador, enviada como UUID |
-  | <code style="white-space: nowrap">externalServiceProviderId</code> | UUID do fornecedor ao qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo |
-  | <code style="white-space: nowrap">companyId</code> | UUID da empresa à qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo |
-  | <code style="white-space: nowrap">dob</code> | Data de nascimento, no formato date-time |
-  | <code style="white-space: nowrap">admissionDate</code> | Data de admissão, no formato date-time |
-  | <code style="white-space: nowrap">demissionDate</code> | Data de demissão, no formato date-time |
-  | <code style="white-space: nowrap">gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum) |
-  | <code style="white-space: nowrap">maritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum) |
-  | <code style="white-space: nowrap">role</code> | Vínculo empregatício (`VinculoEmpregaticio`). Valores permitidos: `ESTAGIARIO`, `CLT`, `AUTONOMO`, `TERCEIRIZADO`, `OUTRO`, `SOCIO`, `CORRESPONDENTE`, `ADVOGADO` ou `APRENDIZ` (nome do enum) |
-  | <code style="white-space: nowrap">status</code> | Valores permitidos (`BooleanStatus`): `INACTIVE` ou `ACTIVE` (nome do enum) |
-  | <code style="white-space: nowrap">addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |
-  | <code style="white-space: nowrap">phoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |
-  | <code style="white-space: nowrap">emails</code> | Array de e-mails. Somente `replace` |
-  | <code style="white-space: nowrap">identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |
-  | <code style="white-space: nowrap">customFields</code> | Patch em campos customizados |
+  Aplica operações de patch (RFC 6902) em um colaborador. As propriedades listadas nos exemplos da requisição podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
   Ao informar `externalServiceProviderId` ou `companyId` com valor, o outro vínculo é desfeito; `null` (ou `remove`) desfaz o vínculo. `affiliation` é somente leitura.
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "name", "value": "<nome>" },
-    { "op": "replace", "path": "nickName", "value": "<apelido>" },
-    { "op": "replace", "path": "nationality", "value": "<nacionalidade>" },
-    { "op": "replace", "path": "occupation", "value": "<ocupacao>" },
-    { "op": "replace", "path": "categoryId", "value": "<uuid>" },
-    { "op": "replace", "path": "externalServiceProviderId", "value": "<uuid>" },
-    { "op": "replace", "path": "companyId", "value": null },
-    { "op": "replace", "path": "dob", "value": "1990-01-01T00:00:00.000Z" },
-    { "op": "replace", "path": "admissionDate", "value": "2025-01-01T00:00:00.000Z" },
-    { "op": "replace", "path": "demissionDate", "value": "2026-01-01T00:00:00.000Z" },
-    { "op": "replace", "path": "gender", "value": "MALE" },
-    { "op": "replace", "path": "maritalStatus", "value": "SOLTEIRO" },
-    { "op": "replace", "path": "role", "value": "CLT" },
-    { "op": "replace", "path": "status", "value": "ACTIVE" },
-    { "op": "replace", "path": "addresses", "value": [ { "StreetAddress": "<logradouro>", "Type": "HOME" } ] },
-    { "op": "add", "path": "phoneNumbers", "value": [ { "Type": "mobile", "Value": "<telefone>" } ] },
-    { "op": "replace", "path": "emails", "value": [ { "Value": "<email>" } ] },
-    { "op": "replace", "path": "identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
-    { "op": "replace", "path": "/customFields/<campo>", "value": "<valor>" }
-  ]
-  ```
 operationId: collaborators-collaborator_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -67,6 +19,140 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        categoryId:
+          summary: "categoryId"
+          description: "Categoria do colaborador, enviada como UUID"
+          value:
+            - op: replace
+              path: "categoryId"
+              value: "<uuid>"
+        name:
+          summary: "name"
+          description: "Nome do colaborador"
+          value:
+            - op: replace
+              path: "name"
+              value: "<nome>"
+        nickName:
+          summary: "nickName"
+          description: "Apelido do colaborador"
+          value:
+            - op: replace
+              path: "nickName"
+              value: "<apelido>"
+        dob:
+          summary: "dob"
+          description: "Data de nascimento, no formato date-time"
+          value:
+            - op: replace
+              path: "dob"
+              value: "1990-01-01T00:00:00.000Z"
+        admissionDate:
+          summary: "admissionDate"
+          description: "Data de admissão, no formato date-time"
+          value:
+            - op: replace
+              path: "admissionDate"
+              value: "2025-01-01T00:00:00.000Z"
+        demissionDate:
+          summary: "demissionDate"
+          description: "Data de demissão, no formato date-time"
+          value:
+            - op: replace
+              path: "demissionDate"
+              value: "2026-01-01T00:00:00.000Z"
+        gender:
+          summary: "gender"
+          description: "Valores permitidos: `FEMALE` ou `MALE` (nome do enum)"
+          value:
+            - op: replace
+              path: "gender"
+              value: "MALE"
+        identities:
+          summary: "identities"
+          description: "Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace`"
+          value:
+            - op: replace
+              path: "identities"
+              value: [{"IdentityProviderType":"CPF","Value":"<cpf>"}]
+        nationality:
+          summary: "nationality"
+          description: "Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país"
+          value:
+            - op: replace
+              path: "nationality"
+              value: "<nacionalidade>"
+        maritalStatus:
+          summary: "maritalStatus"
+          description: "Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum)"
+          value:
+            - op: replace
+              path: "maritalStatus"
+              value: "SOLTEIRO"
+        occupation:
+          summary: "occupation"
+          description: "Ocupação"
+          value:
+            - op: replace
+              path: "occupation"
+              value: "<ocupacao>"
+        role:
+          summary: "role"
+          description: "Vínculo empregatício (`VinculoEmpregaticio`). Valores permitidos: `ESTAGIARIO`, `CLT`, `AUTONOMO`, `TERCEIRIZADO`, `OUTRO`, `SOCIO`, `CORRESPONDENTE`, `ADVOGADO` ou `APRENDIZ` (nome do enum)"
+          value:
+            - op: replace
+              path: "role"
+              value: "CLT"
+        status:
+          summary: "status"
+          description: "Valores permitidos (`BooleanStatus`): `INACTIVE` ou `ACTIVE` (nome do enum)"
+          value:
+            - op: replace
+              path: "status"
+              value: "ACTIVE"
+        externalServiceProviderId:
+          summary: "externalServiceProviderId"
+          description: "UUID do fornecedor ao qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo"
+          value:
+            - op: replace
+              path: "externalServiceProviderId"
+              value: "<uuid>"
+        companyId:
+          summary: "companyId"
+          description: "UUID da empresa à qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo"
+          value:
+            - op: replace
+              path: "companyId"
+              value: null
+        addresses:
+          summary: "addresses"
+          description: "Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`."
+          value:
+            - op: replace
+              path: "addresses"
+              value: [{"StreetAddress":"<logradouro>","Type":"HOME"}]
+        emails:
+          summary: "emails"
+          description: "Array de e-mails. Somente `replace`"
+          value:
+            - op: replace
+              path: "emails"
+              value: [{"Value":"<email>"}]
+        phoneNumbers:
+          summary: "phoneNumbers"
+          description: "Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`."
+          value:
+            - op: add
+              path: "phoneNumbers"
+              value: [{"Type":"mobile","Value":"<telefone>"}]
+        customFields:
+          summary: "customFields"
+          description: "Patch em campos customizados"
+          value:
+            - op: replace
+              path: "/customFields/<campo>"
+              value: "<valor>"
 responses:
   "204":
     description: "No Content"

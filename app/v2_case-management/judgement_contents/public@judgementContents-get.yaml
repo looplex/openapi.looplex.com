@@ -1,7 +1,17 @@
 tags:
   - Judgement Content
 summary: "/judgementContents"
-description: "**Fetch judgement contents paginated**"
+description: |
+  **Fetch judgement contents paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por identificador do tipo de julgamento:</b><br /><code>TrialTypeId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: judgementContents-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

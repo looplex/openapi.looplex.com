@@ -3,7 +3,30 @@ tags:
 
 summary: "Docket Entries"
 
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por tribunal:</b><br /><code>Court co "Tes"</code></td></tr>
+  <tr><td><b>Filtros por título da jurisdição:</b><br /><code>JurisdictionTitle eq "Teste"</code><br /><code>JurisdictionTitle co "Tes"</code></td></tr>
+  <tr><td><b>Filtros por órgão julgador:</b><br /><code>AdjudicatingCourt eq "Teste"</code><br /><code>AdjudicatingCourt co "Tes"</code></td></tr>
+  <tr><td><b>Filtro por provedor:</b><br /><code>Provider eq "SOLUCIONARE"</code></td></tr>
+  <tr><td><b>Filtros por data de disponibilização:</b><br /><code>DateOfAvailability eq "2026-01-01"</code><br /><code>DateOfAvailability gt "2026-01-01"</code><br /><code>DateOfAvailability ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtros por data do andamento:</b><br /><code>DocketEntryDate eq "2026-01-01"</code><br /><code>DocketEntryDate gt "2026-01-01"</code><br /><code>DocketEntryDate ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtros por data de captura:</b><br /><code>CaptureDate eq "2026-01-01"</code><br /><code>CaptureDate gt "2026-01-01"</code><br /><code>CaptureDate ge "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtros por conteúdo:</b><br /><code>Content eq "Teste"</code><br /><code>Content co "Tes"</code></td></tr>
+  <tr><td><b>Filtro por região:</b><br /><code>Region eq "SP"</code></td></tr>
+  <tr><td><b>Filtro por foro:</b><br /><code>CourtHouse eq "Teste"</code></td></tr>
+  <tr><td><b>Filtro por nível do tribunal:</b><br /><code>CourtLevel eq "PRIMEIRA_INSTANCIA"</code></td></tr>
+  <tr><td><b>Filtro por sistema do tribunal:</b><br /><code>CourtSystem eq "Teste"</code></td></tr>
+  <tr><td><b>Filtro por identificador CNJ externo:</b><br /><code>ExternalCnjId eq "00000000000"</code></td></tr>
+  <tr><td><b>Filtros por tipo de evento:</b><br /><code>EventType eq "EVENT_TYPE_BY_AI"</code><br /><code>EventType co "BY_AI"</code></td></tr>
+  </table>
+
+  </details>
 # description: "**Docket Entries**"
 
 operationId: api-v1-DocketEntries-get

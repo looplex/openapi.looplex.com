@@ -3,35 +3,8 @@ tags:
 summary: "/timesheets/:id"
 description: |
   **Patch Timesheet**<br />
-  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">description</code> | Descrição do lançamento (texto) |
-  | <code style="white-space: nowrap">workDate</code> | Data do trabalho, em formato date-time em UTC |
-  | <code style="white-space: nowrap">timeSpent</code> | Tempo gasto, em minutos (número inteiro) |
-  | <code style="white-space: nowrap">taskCode</code> | Código da tarefa |
-  | <code style="white-space: nowrap">activityCode</code> | Código da atividade |
-  | <code style="white-space: nowrap">owner</code> | Responsável. Envie `{ "Id": "<uuid>" }` |
-  | <code style="white-space: nowrap">applicant</code> | Solicitante. Envie `{ "Id": "<uuid>" }` |
-  | <code style="white-space: nowrap">area</code> | Área. Envie `{ "Id": "<uuid>" }` |
-  | <code style="white-space: nowrap">type</code> | Classificação. Envie `{ "Id": "<uuid>" }` |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "description", "value": "<description>" },
-    { "op": "replace", "path": "workDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "timeSpent", "value": 60 },
-    { "op": "replace", "path": "taskCode", "value": "<task_code>" },
-    { "op": "replace", "path": "activityCode", "value": "<activity_code>" },
-    { "op": "replace", "path": "owner", "value": { "Id": "<owner_unique_identifier>" } },
-    { "op": "replace", "path": "applicant", "value": { "Id": "<applicant_unique_identifier>" } },
-    { "op": "replace", "path": "area", "value": { "Id": "<area_unique_identifier>" } },
-    { "op": "replace", "path": "type", "value": { "Id": "<type_unique_identifier>" } }
-  ]
-  ```
 operationId: timesheets-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -45,6 +18,70 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        type:
+          summary: "type"
+          description: "Classificação. Envie um objeto com `Id`"
+          value:
+            - op: replace
+              path: "type"
+              value: {"Id":"<type_unique_identifier>"}
+        area:
+          summary: "area"
+          description: "Área. Envie um objeto com `Id`"
+          value:
+            - op: replace
+              path: "area"
+              value: {"Id":"<area_unique_identifier>"}
+        owner:
+          summary: "owner"
+          description: "Responsável. Envie um objeto com `Id`"
+          value:
+            - op: replace
+              path: "owner"
+              value: {"Id":"<owner_unique_identifier>"}
+        workDate:
+          summary: "workDate"
+          description: "Data do trabalho, em formato date-time em UTC"
+          value:
+            - op: replace
+              path: "workDate"
+              value: "2025-01-01T12:00:00.000Z"
+        timeSpent:
+          summary: "timeSpent"
+          description: "Tempo gasto, em minutos (número inteiro)"
+          value:
+            - op: replace
+              path: "timeSpent"
+              value: 60
+        taskCode:
+          summary: "taskCode"
+          description: "Código da tarefa"
+          value:
+            - op: replace
+              path: "taskCode"
+              value: "<task_code>"
+        activityCode:
+          summary: "activityCode"
+          description: "Código da atividade"
+          value:
+            - op: replace
+              path: "activityCode"
+              value: "<activity_code>"
+        applicant:
+          summary: "applicant"
+          description: "Solicitante. Envie um objeto com `Id`"
+          value:
+            - op: replace
+              path: "applicant"
+              value: {"Id":"<applicant_unique_identifier>"}
+        description:
+          summary: "description"
+          description: "Descrição do lançamento (texto)"
+          value:
+            - op: replace
+              path: "description"
+              value: "<description>"
 responses:
   "204":
     description: "No Content"

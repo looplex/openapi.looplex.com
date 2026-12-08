@@ -674,7 +674,7 @@
           "Case Management"
         ],
         "summary": "/cases/:id",
-        "description": "**Patch case properties**<br />\nAs propriedades abaixo podem ser alteradas com a operação `replace`, exceto onde indicada outra operação.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">title</code> | Nome jurídico do caso |\n| <code style=\"white-space: nowrap\">summary</code> | Observações (breve descrição do caso) |\n| <code style=\"white-space: nowrap\">subType</code> | Subtipo do caso (nome do enum). Valores permitidos: `CASO`, `SUBCASO`, `RECURSO` ou `INCIDENTE`; para casos _CONTRATO_: `CASO`, `CONTRATO_CONEXO`, `ADITIVO` ou `TERMO_OU_DOCUMENTO_ANCILAR`; para casos _SOCIETARIO_: `CASO`, `SUBSIDIARIAS_OU_AFILIADA`, `ORGAOS_DELIBERATIVOS` ou `COMITES` |\n| <code style=\"white-space: nowrap\">phase</code> | Fase do caso, nome ou guid |\n| <code style=\"white-space: nowrap\">group</code> | Área do caso, enviada como `{ \"id\": \"<uuid>\" }` ou `{ \"name\": \"<nome>\" }` |\n| <code style=\"white-space: nowrap\">legalCategories</code> | Assuntos do caso, array com nomes ou guids |\n| <code style=\"white-space: nowrap\">product</code> | Produtos do caso, array com nomes ou guids |\n| <code style=\"white-space: nowrap\">identities</code> | Identificações do caso (ex.: número CNJ), array de objetos `{ \"IdentityProviderType\": \"<tipo>\", \"Value\": \"<valor>\" }` |\n| <code style=\"white-space: nowrap\">locale</code> | Local da jurisdição. Array de objetos na ordem país, estado e cidade; cada objeto é enviado com `Id` ou `Name` (com inicial maiúscula), por exemplo `[{ \"Id\": \"<country_uuid>\" }, { \"Id\": \"<state_uuid>\" }, { \"Name\": \"<city_name>\" }]` |\n| <code style=\"white-space: nowrap\">courtVenue</code> | Foro de casos judiciais, administrativos e de arbitragem (guid ou nome), em texto |\n| <code style=\"white-space: nowrap\">caseProcedure</code> | Rito de casos judiciais, administrativos e de arbitragem (nome ou guid), em texto |\n| <code style=\"white-space: nowrap\">contractClassification</code> | Foro de casos _CONTRATO_ (guid ou nome), em texto |\n| <code style=\"white-space: nowrap\">contractType</code> | Rito de casos _CONTRATO_ (nome ou guid), em texto |\n| <code style=\"white-space: nowrap\">legalPersonClassification</code> | Foro de casos _SOCIETARIO_ (guid ou nome), em texto |\n| <code style=\"white-space: nowrap\">deliberativeBody</code> | Rito de casos _SOCIETARIO_ (nome ou guid), em texto |\n| <code style=\"white-space: nowrap\">retentionDate</code> | Data de retenção, no formato date-time (UTC) |\n| <code style=\"white-space: nowrap\">startDate</code> | Data de entrada, no formato date-time (UTC) |\n| <code style=\"white-space: nowrap\">formationDate</code> | Data de formação, no formato date-time (UTC) |\n| <code style=\"white-space: nowrap\">resJudicataDate</code> | Data do trânsito em julgado, no formato date-time (UTC) |\n| <code style=\"white-space: nowrap\">forecastEndDate</code> | Data prevista de encerramento, no formato date-time (UTC) |\n| <code style=\"white-space: nowrap\">caseClient</code> | Cliente do caso, enviado como `{ \"id\": \"<uuid>\", \"role\": \"<polo>\" }`. `role` aceita `ACTIVE`, `PASSIVE`, `THIRD_PARTY`, `NONE` ou `OTHER` (enum Position) |\n| <code style=\"white-space: nowrap\">legalServiceAgreement</code> | Contrato do caso, enviado como `{ \"id\": \"<uuid>\" }` |\n| <code style=\"white-space: nowrap\">owner</code> | Responsável pelo caso, enviado como `{ \"id\": \"<uuid>\" }` |\n| <code style=\"white-space: nowrap\">coowners</code> | Corresponsáveis, array de `{ \"id\": \"<uuid>\" }` |\n| <code style=\"white-space: nowrap\">externalServiceProvider</code> | Escritório responsável / correspondente, enviado como `{ \"id\": \"<uuid>\" }` |\n| <code style=\"white-space: nowrap\">globalValues</code> | Valores globais por polo, array de objetos. `AgainstPosition` identifica o item a alterar: `ACTIVE`, `PASSIVE` ou `THIRD_PARTY`. `Perspective` aceita `GAIN` ou `LOSS`. `Currency` aceita `BRL`, `USD` ou `EUR`. `CaseDeclaredValue`, `CaseForeseenValue` e `CaseContingencyValue` são números. Apenas itens de polos já existentes no caso são alterados |\n| <code style=\"white-space: nowrap\">parentCase</code> | Caso pai, guid em texto |\n| <code style=\"white-space: nowrap\">externalId</code> | Identificador externo do caso, em texto |\n| <code style=\"white-space: nowrap\">participants</code> | Vincula partes ao caso com `add`. O `value` é um array de partes, cada uma com `id` |\n| <code style=\"white-space: nowrap\">participants/{participantId}</code> | Com `replace`, altera o vínculo parte ↔ caso: o `value` é `{ \"Comments\": \"...\", \"Role\": \"...\" }`, altera as observações e/ou o papel da parte no caso. Propriedades ausentes do `value` não são alteradas e `null` limpa o campo. `Role` é um texto, gravado como enviado. Com `remove`, desvincula a parte do caso (a parte continua cadastrada). `Position` e `IsMainParty` só são definidos no `add` (para mudá-los, `remove` + `add`) |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"title\", \"value\": \"<titulo>\" },\n  { \"op\": \"replace\", \"path\": \"summary\", \"value\": \"<observacoes>\" },\n  { \"op\": \"replace\", \"path\": \"subType\", \"value\": \"CASO\" },\n  { \"op\": \"replace\", \"path\": \"phase\", \"value\": \"<fase>\" },\n  { \"op\": \"replace\", \"path\": \"group\", \"value\": { \"id\": \"<uuid>\" } },\n  { \"op\": \"replace\", \"path\": \"legalCategories\", \"value\": [\"<assunto>\"] },\n  { \"op\": \"replace\", \"path\": \"product\", \"value\": [\"<produto>\"] },\n  { \"op\": \"replace\", \"path\": \"locale\", \"value\": [{ \"Id\": \"<country_uuid>\" }, { \"Id\": \"<state_uuid>\" }, { \"Id\": \"<city_uuid>\" }] },\n  { \"op\": \"replace\", \"path\": \"identities\", \"value\": [{ \"IdentityProviderType\": \"CNJ\", \"Value\": \"<numero>\" }] },\n  { \"op\": \"replace\", \"path\": \"courtVenue\", \"value\": \"<foro>\" },\n  { \"op\": \"replace\", \"path\": \"caseProcedure\", \"value\": \"<rito>\" },\n  { \"op\": \"replace\", \"path\": \"contractClassification\", \"value\": \"<foro>\" },\n  { \"op\": \"replace\", \"path\": \"contractType\", \"value\": \"<rito>\" },\n  { \"op\": \"replace\", \"path\": \"legalPersonClassification\", \"value\": \"<foro>\" },\n  { \"op\": \"replace\", \"path\": \"deliberativeBody\", \"value\": \"<rito>\" },\n  { \"op\": \"replace\", \"path\": \"retentionDate\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"startDate\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"formationDate\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"resJudicataDate\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"forecastEndDate\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"caseClient\", \"value\": { \"id\": \"<uuid>\", \"role\": \"ACTIVE\" } },\n  { \"op\": \"replace\", \"path\": \"legalServiceAgreement\", \"value\": { \"id\": \"<uuid>\" } },\n  { \"op\": \"replace\", \"path\": \"owner\", \"value\": { \"id\": \"<uuid>\" } },\n  { \"op\": \"replace\", \"path\": \"coowners\", \"value\": [{ \"id\": \"<uuid>\" }] },\n  { \"op\": \"replace\", \"path\": \"externalServiceProvider\", \"value\": { \"id\": \"<uuid>\" } },\n  { \"op\": \"replace\", \"path\": \"globalValues\", \"value\": [{ \"AgainstPosition\": \"ACTIVE\", \"Perspective\": \"GAIN\", \"Currency\": \"BRL\", \"CaseDeclaredValue\": 1000 }] },\n  { \"op\": \"replace\", \"path\": \"parentCase\", \"value\": \"<uuid>\" },\n  { \"op\": \"replace\", \"path\": \"externalId\", \"value\": \"<id_externo>\" },\n  { \"op\": \"add\", \"path\": \"participants\", \"value\": [{ \"id\": \"<uuid>\" }] },\n  { \"op\": \"replace\", \"path\": \"participants/<participantId>\", \"value\": { \"Comments\": \"<observacoes>\", \"Role\": \"<papel>\" } },\n  { \"op\": \"remove\", \"path\": \"participants/<participantId>\" }\n]\n```\n\n**If you want to patch '_customFields_' property see** _<a href=\"/v2_case-management#tag/Custom-Fields\">this link</a>_\n",
+        "description": "**Patch case properties**<br />\nAs propriedades listadas nos exemplos da requisição podem ser alteradas com a operação `replace`, exceto onde indicada outra operação. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n\n**If you want to patch '_customFields_' property see** _<a href=\"/v2_case-management#tag/Custom-Fields\">this link</a>_\n",
         "operationId": "cases-patch-patch",
         "parameters": [
           {
@@ -697,6 +697,409 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "subType": {
+                  "summary": "subType",
+                  "description": "Subtipo do caso (nome do enum).\n\n- Valores permitidos: `CASO`, `SUBCASO`, `RECURSO` ou `INCIDENTE`;\n- Valores permitidos para casos _CONTRATO_: `CASO`, `CONTRATO_CONEXO`, `ADITIVO` ou `TERMO_OU_DOCUMENTO_ANCILAR`;\n- Valores permitidos para casos _SOCIETARIO_: `CASO`, `SUBSIDIARIAS_OU_AFILIADA`, `ORGAOS_DELIBERATIVOS` ou `COMITES`\n",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "subType",
+                      "value": "CASO"
+                    }
+                  ]
+                },
+                "identities": {
+                  "summary": "identities",
+                  "description": "Identificações do caso (ex.: número CNJ), array de objetos com `IdentityProviderType` e `Value`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "identities",
+                      "value": [
+                        {
+                          "IdentityProviderType": "CNJ",
+                          "Value": "<numero>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "title": {
+                  "summary": "title",
+                  "description": "Nome jurídico do caso",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "title",
+                      "value": "<titulo>"
+                    }
+                  ]
+                },
+                "summary": {
+                  "summary": "summary",
+                  "description": "Observações (breve descrição do caso)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "summary",
+                      "value": "<observacoes>"
+                    }
+                  ]
+                },
+                "locale": {
+                  "summary": "locale",
+                  "description": "Local da jurisdição. Array de objetos na ordem país, estado e cidade; cada objeto é enviado com `Id` ou `Name` (com inicial maiúscula)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "locale",
+                      "value": [
+                        {
+                          "Id": "<country_uuid>"
+                        },
+                        {
+                          "Id": "<state_uuid>"
+                        },
+                        {
+                          "Name": "<city_name>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "courtVenue": {
+                  "summary": "courtVenue",
+                  "description": "Foro de casos judiciais, administrativos e de arbitragem (guid ou nome), em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "courtVenue",
+                      "value": "<foro>"
+                    }
+                  ]
+                },
+                "caseProcedure": {
+                  "summary": "caseProcedure",
+                  "description": "Rito de casos judiciais, administrativos e de arbitragem (nome ou guid), em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "caseProcedure",
+                      "value": "<rito>"
+                    }
+                  ]
+                },
+                "contractClassification": {
+                  "summary": "contractClassification",
+                  "description": "Foro de casos _CONTRATO_ (guid ou nome), em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "contractClassification",
+                      "value": "<foro>"
+                    }
+                  ]
+                },
+                "contractType": {
+                  "summary": "contractType",
+                  "description": "Rito de casos _CONTRATO_ (nome ou guid), em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "contractType",
+                      "value": "<rito>"
+                    }
+                  ]
+                },
+                "legalPersonClassification": {
+                  "summary": "legalPersonClassification",
+                  "description": "Foro de casos _SOCIETARIO_ (guid ou nome), em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "legalPersonClassification",
+                      "value": "<foro>"
+                    }
+                  ]
+                },
+                "deliberativeBody": {
+                  "summary": "deliberativeBody",
+                  "description": "Rito de casos _SOCIETARIO_ (nome ou guid), em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "deliberativeBody",
+                      "value": "<rito>"
+                    }
+                  ]
+                },
+                "phase": {
+                  "summary": "phase",
+                  "description": "Fase do caso, nome ou guid",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "phase",
+                      "value": "<fase>"
+                    }
+                  ]
+                },
+                "legalCategories": {
+                  "summary": "legalCategories",
+                  "description": "Assuntos do caso, array com nomes ou guids",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "legalCategories",
+                      "value": [
+                        "<assunto>"
+                      ]
+                    }
+                  ]
+                },
+                "retentionDate": {
+                  "summary": "retentionDate",
+                  "description": "Data de retenção, no formato date-time (UTC)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "retentionDate",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "startDate": {
+                  "summary": "startDate",
+                  "description": "Data de entrada, no formato date-time (UTC)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "startDate",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "formationDate": {
+                  "summary": "formationDate",
+                  "description": "Data de formação, no formato date-time (UTC)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "formationDate",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "resJudicataDate": {
+                  "summary": "resJudicataDate",
+                  "description": "Data do trânsito em julgado, no formato date-time (UTC)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "resJudicataDate",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "forecastEndDate": {
+                  "summary": "forecastEndDate",
+                  "description": "Data prevista de encerramento, no formato date-time (UTC)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "forecastEndDate",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "group-id": {
+                  "summary": "group (id)",
+                  "description": "Área do caso, enviada como objeto com `id` ou com `name`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "group",
+                      "value": {
+                        "id": "<uuid>"
+                      }
+                    }
+                  ]
+                },
+                "group-name": {
+                  "summary": "group (name)",
+                  "description": "Área do caso, enviada como objeto com `id` ou com `name`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "group",
+                      "value": {
+                        "name": "<nome>"
+                      }
+                    }
+                  ]
+                },
+                "product": {
+                  "summary": "product",
+                  "description": "Produtos do caso, array com nomes ou guids",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "product",
+                      "value": [
+                        "<produto>"
+                      ]
+                    }
+                  ]
+                },
+                "caseClient": {
+                  "summary": "caseClient",
+                  "description": "Cliente do caso, enviado como objeto com `id` e `role`.\n\n- Valores permitidos para `role` (enum Position): `ACTIVE`, `PASSIVE`, `THIRD_PARTY`, `NONE` ou `OTHER`\n",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "caseClient",
+                      "value": {
+                        "id": "<uuid>",
+                        "role": "ACTIVE"
+                      }
+                    }
+                  ]
+                },
+                "legalServiceAgreement": {
+                  "summary": "legalServiceAgreement",
+                  "description": "Contrato do caso, enviado como objeto com `id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "legalServiceAgreement",
+                      "value": {
+                        "id": "<uuid>"
+                      }
+                    }
+                  ]
+                },
+                "owner": {
+                  "summary": "owner",
+                  "description": "Responsável pelo caso, enviado como objeto com `id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "owner",
+                      "value": {
+                        "id": "<uuid>"
+                      }
+                    }
+                  ]
+                },
+                "coowners": {
+                  "summary": "coowners",
+                  "description": "Corresponsáveis, array de objetos com `id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "coowners",
+                      "value": [
+                        {
+                          "id": "<uuid>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "externalServiceProvider": {
+                  "summary": "externalServiceProvider",
+                  "description": "Escritório responsável / correspondente, enviado como objeto com `id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "externalServiceProvider",
+                      "value": {
+                        "id": "<uuid>"
+                      }
+                    }
+                  ]
+                },
+                "participants": {
+                  "summary": "participants",
+                  "description": "Vincula partes ao caso com `add`. O `value` é um array de partes, cada uma com `id`",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "participants",
+                      "value": [
+                        {
+                          "id": "<uuid>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "participants-participantId-replace": {
+                  "summary": "participants/{participantId} (replace)",
+                  "description": "Com `replace`, altera o vínculo parte ↔ caso. O `value` é um objeto com `Comments` e/ou `Role`.\n\n- `Comments`: observações da parte no caso;\n- `Role`: papel da parte no caso, texto gravado como enviado;\n- Propriedades ausentes do `value` não são alteradas e `null` limpa o campo;\n- `Position` e `IsMainParty` só são definidos no `add` (para mudá-los, `remove` + `add`)\n",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "participants/<participantId>",
+                      "value": {
+                        "Comments": "<observacoes>",
+                        "Role": "<papel>"
+                      }
+                    }
+                  ]
+                },
+                "participants-participantId-remove": {
+                  "summary": "participants/{participantId} (remove)",
+                  "description": "Com `remove`, desvincula a parte do caso (a parte continua cadastrada).\n",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "participants/<participantId>"
+                    }
+                  ]
+                },
+                "globalValues": {
+                  "summary": "globalValues",
+                  "description": "Valores globais por polo, array de objetos.\n\n- `AgainstPosition` identifica o item a alterar. Valores permitidos: `ACTIVE`, `PASSIVE` ou `THIRD_PARTY`;\n- `Perspective`: valores permitidos: `GAIN` ou `LOSS`;\n- `Currency`: valores permitidos: `BRL`, `USD` ou `EUR`;\n- `CaseDeclaredValue`, `CaseForeseenValue` e `CaseContingencyValue`: números;\n- Apenas itens de polos já existentes no caso são alterados\n",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "globalValues",
+                      "value": [
+                        {
+                          "AgainstPosition": "ACTIVE",
+                          "Perspective": "GAIN",
+                          "Currency": "BRL",
+                          "CaseDeclaredValue": 1000
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "parentCase": {
+                  "summary": "parentCase",
+                  "description": "Caso pai, guid em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "parentCase",
+                      "value": "<uuid>"
+                    }
+                  ]
+                },
+                "externalId": {
+                  "summary": "externalId",
+                  "description": "Identificador externo do caso, em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "externalId",
+                      "value": "<id_externo>"
+                    }
+                  ]
                 }
               }
             }
@@ -734,7 +1137,7 @@
           "Case Management"
         ],
         "summary": "/cases",
-        "description": "**Fetch cases paginated**",
+        "description": "**Fetch cases paginated**<br />\nO parâmetro `filter` aceita a sintaxe SCIM. Os filtros abaixo podem ser combinados com `and`, `or` e parênteses.\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por título do caso:</b><br /><code>Title co \"Teste\"</code></td></tr>\n<tr><td><b>Filtro por subtipo do caso:</b><br /><code>SubType eq \"CASO\"</code></td></tr>\n<tr><td><b>Filtro por nível (instância) do caso:</b><br /><code>Level eq 1</code></td></tr>\n<tr><td><b>Filtro por rito do caso:</b><br /><code>CaseProcedure co \"Procedimento\"</code></td></tr>\n<tr><td><b>Filtros por observações do caso:</b><br /><code>Summary eq \"Teste\"</code><br /><code>Summary co \"&lt;summary&gt;\"</code></td></tr>\n<tr><td><b>Filtros por data de entrada:</b><br /><code>StartDate eq \"2026-01-01\"</code><br /><code>StartDate gt \"2025-12-01\"</code></td></tr>\n<tr><td><b>Filtros por data de formação:</b><br /><code>FormationDate eq \"2026-01-01\"</code><br /><code>FormationDate le \"2025-12-01\"</code></td></tr>\n<tr><td><b>Filtros por data do trânsito em julgado:</b><br /><code>ResJudicataDate eq \"2026-01-01\"</code><br /><code>ResJudicataDate ge \"2022-12-01\"</code></td></tr>\n<tr><td><b>Filtros por data prevista de encerramento:</b><br /><code>ForecastEndDate eq \"2026-01-01\"</code><br /><code>ForecastEndDate ge \"2025-12-01\"</code></td></tr>\n<tr><td><b>Filtros por data de criação:</b><br /><code>CreatedAt gt \"2026-01-01\"</code><br /><code>CreatedAt ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtros por data da última alteração:</b><br /><code>UpdatedAt lt \"2026-01-01\"</code><br /><code>UpdatedAt ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por situação do caso:</b><br /><code>Status eq \"ATIVO\"</code></td></tr>\n<tr><td><b>Filtros por área do caso:</b><br /><code>Group.Name co \"Consultivo\"</code><br /><code>Group.Name eq \"01 - RC1\"</code></td></tr>\n<tr><td><b>Filtros por responsável do caso:</b><br /><code>Owner.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>Owner.Name co \"Teste\"</code><br /><code>Owner.Name co \"Fab\"</code></td></tr>\n<tr><td><b>Filtro por tipo do caso:</b><br /><code>Type eq \"CONSULTIVO\"</code></td></tr>\n<tr><td><b>Filtro por identificador do caso:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtros por cliente do caso:</b><br /><code>CaseClient.Name co \"Teste\"</code><br /><code>CaseClient.Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtros por fase do caso:</b><br /><code>Phase eq \"Fase de Conhecimento\"</code><br /><code>Phase co \"Conhecimento\"</code></td></tr>\n<tr><td><b>Filtro por número CNJ do caso:</b><br /><code>CNJ co \"002030\"</code></td></tr>\n<tr><td><b>Filtros por corresponsáveis do caso:</b><br /><code>Coowners[Name co \"Fabio\"]</code><br /><code>Coowners[Id eq \"00000000-0000-0000-0000-000000000000\"]</code></td></tr>\n<tr><td><b>Filtros por data de encerramento:</b><br /><code>ClosedAt ge \"2026-01-01\"</code><br /><code>ClosedAt gt \"2022-01-01\"</code><br /><code>ClosedAt ge \"2022-01-01\"</code></td></tr>\n<tr><td><b>Filtro por identificador do caso no escritório (LawOfficeID):</b><br /><code>LawOfficeID eq 142</code></td></tr>\n<tr><td><b>Filtro por identificador externo do caso:</b><br /><code>ExternalId eq \"0000000-00.0000.0.00.0000\"</code></td></tr>\n<tr><td><b>Filtro por casos que possuem descendentes:</b><br /><code>HasDescendants eq \"true\"</code></td></tr>\n<tr><td><b>Filtros por identificações do caso:</b><br /><code>Identities[IdentityProviderType eq \"CNJ\" and Value eq \"0000000-00.0000.0.00.0000\"]</code><br /><code>Identities[IdentityProviderType eq \"CNJ\" and Value co \"0000000\"]</code><br /><code>Identities[IdentityProviderType eq \"LawOffice\" and Value eq 000]</code><br /><code>Identities[IdentityProviderType eq \"LawOfficeID\" and Value eq 142]</code></td></tr>\n<tr><td><b>Filtros combinados:</b><br /><code>Status eq \"ATIVO\" and SubType eq \"CASO\"</code><br /><code>Status eq \"ATIVO\" and StartDate ge \"2026-02-01T03:00:00.000Z\" and StartDate le \"2026-03-01T02:59:59.999Z\" and (Group.Name eq \"08 - Consultivo\") and (Owner.Name eq \"Fabio\") and Type eq \"CONSULTIVO\" and (CaseClient.Name eq \"Star Wars Company\") and (Phase co \"Fase de Análise\") and (LawOfficeID co \"teste\" or Title co \"teste\" or ExternalId co \"teste\" or CaseProcedure co \"teste\")</code><br /><code>Type eq \"JUDICIAL_ESTADUAL\" and SubType eq \"RECURSO\"</code><br /><code>(ClosedAt ge \"2026-01-01\" and ClosedAt le \"2026-01-10\") and Status eq \"ATIVO\"</code><br /><code>((Status eq \"ATIVO\") or (Status ne \"ATIVO\"))</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "cases-get",
         "parameters": [
           {
@@ -865,7 +1268,7 @@
           "Case Group"
         ],
         "summary": "/caseGroups",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"group_name\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"ACTIVE\"</code></td></tr>\n<tr><td><b>Filtros por colaboradores:</b><br /><code>Collaborators[Id eq \"00000000-0000-0000-0000-000000000000\"]</code><br /><code>Collaborators[Id eq \"00000000-0000-0000-0000-000000000000\" and IsDefault eq \"true\"]</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "caseGroups-get",
         "parameters": [
           {
@@ -996,7 +1399,7 @@
           "Claim"
         ],
         "summary": "/claims",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador do caso:</b><br /><code>CaseId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador legado do pedido:</b><br /><code>ClaimLegacyId eq 0</code></td></tr>\n<tr><td><b>Filtros combinados:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\" and CaseId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "claims-get",
         "parameters": [
           {
@@ -1177,7 +1580,7 @@
           "Claim"
         ],
         "summary": "/claims/:id",
-        "description": "**Patch Claim**<br />\nOnly the properties below can be patched, and only with the `replace` operation.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">effectiveDate</code> | Effective date, in date format |\n| <code style=\"white-space: nowrap\">dueDate</code> | Due date, in date format |\n| <code style=\"white-space: nowrap\">foreseenValue</code> | Foreseen value, as a decimal number |\n| <code style=\"white-space: nowrap\">contingencyValue</code> | Contingency value, as a decimal number |\n| <code style=\"white-space: nowrap\">subjectMatter</code> | Subject matter of the claim, as text |\n| <code style=\"white-space: nowrap\">reliefStatement</code> | Relief statement, as text |\n| <code style=\"white-space: nowrap\">remedyType</code> | Allowed values: `DANOS_MORAIS`, `DANOS_MATERIAIS`, `OBRIGACAO_DE_FAZER`, `DECLARATORIA`, `ENTREGA_DE_PRODUTOS_E_SERVICOS` or `MANDATO` (enum name) |\n| <code style=\"white-space: nowrap\">liquidated</code> | Whether the claim is liquidated. Allowed values: `true` or `false` |\n| <code style=\"white-space: nowrap\">provisionalRelief</code> | Allowed values: `URGENCIA_SATISFATIVA` or `EVIDENCIA_SATISFATIVA` (enum name) |\n| <code style=\"white-space: nowrap\">status</code> | Allowed values: `PROCEDENTE`, `PARCIALMENTE_PROCEDENTE`, `IMPROCEDENTE`, `ACORDO`, `PRESCRICAO_OU_DECADENCIA`, `LITISPENDENCIA_COISA_JULGADA_PEREMPCAO`, `ILEGITIMIDADE` or `DESISTENCIA` (enum name) |\n| <code style=\"white-space: nowrap\">againstPosition</code> | Allowed values: `ACTIVE`, `PASSIVE` or `THIRD_PARTY` (enum name) |\n| <code style=\"white-space: nowrap\">participants</code> | Array of participant ids (uuid) |\n| <code style=\"white-space: nowrap\">recurrence</code> | Allowed values: `SEM_RECORRENCIA`, `DIARIA`, `SEMANAL`, `MENSAL` or `ANUAL` (enum name) |\n| <code style=\"white-space: nowrap\">riskClassification</code> | Allowed values: `PROBABLE`, `POSSIBLE` or `REMOTE` (enum name) |\n\nThe values in the example below are only examples of allowed values.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"effectiveDate\", \"value\": \"2025-01-01\" },\n  { \"op\": \"replace\", \"path\": \"dueDate\", \"value\": \"2025-12-31\" },\n  { \"op\": \"replace\", \"path\": \"foreseenValue\", \"value\": 1000.50 },\n  { \"op\": \"replace\", \"path\": \"contingencyValue\", \"value\": 500 },\n  { \"op\": \"replace\", \"path\": \"subjectMatter\", \"value\": \"<subject_matter>\" },\n  { \"op\": \"replace\", \"path\": \"reliefStatement\", \"value\": \"<relief_statement>\" },\n  { \"op\": \"replace\", \"path\": \"remedyType\", \"value\": \"DANOS_MORAIS\" },\n  { \"op\": \"replace\", \"path\": \"liquidated\", \"value\": true },\n  { \"op\": \"replace\", \"path\": \"provisionalRelief\", \"value\": \"URGENCIA_SATISFATIVA\" },\n  { \"op\": \"replace\", \"path\": \"status\", \"value\": \"PROCEDENTE\" },\n  { \"op\": \"replace\", \"path\": \"againstPosition\", \"value\": \"PASSIVE\" },\n  { \"op\": \"replace\", \"path\": \"participants\", \"value\": [\"<participant_uuid>\"] },\n  { \"op\": \"replace\", \"path\": \"recurrence\", \"value\": \"MENSAL\" },\n  { \"op\": \"replace\", \"path\": \"riskClassification\", \"value\": \"PROBABLE\" }\n]\n```\n\n**If you want to patch '_customFields_' property see** _<a href=\"/v2_case-management#tag/Custom-Fields\">this link</a>_\n",
+        "description": "**Patch Claim**<br />\nOnly the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.\n\n**If you want to patch '_customFields_' property see** _<a href=\"/v2_case-management#tag/Custom-Fields\">this link</a>_\n",
         "operationId": "claims-claim_id-patch",
         "parameters": [
           {
@@ -1200,6 +1603,164 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "subjectMatter": {
+                  "summary": "subjectMatter",
+                  "description": "Subject matter of the claim, as text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "subjectMatter",
+                      "value": "<subject_matter>"
+                    }
+                  ]
+                },
+                "reliefStatement": {
+                  "summary": "reliefStatement",
+                  "description": "Relief statement, as text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "reliefStatement",
+                      "value": "<relief_statement>"
+                    }
+                  ]
+                },
+                "remedyType": {
+                  "summary": "remedyType",
+                  "description": "Allowed values: `DANOS_MORAIS`, `DANOS_MATERIAIS`, `OBRIGACAO_DE_FAZER`, `DECLARATORIA`, `ENTREGA_DE_PRODUTOS_E_SERVICOS` or `MANDATO` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "remedyType",
+                      "value": "DANOS_MORAIS"
+                    }
+                  ]
+                },
+                "provisionalRelief": {
+                  "summary": "provisionalRelief",
+                  "description": "Allowed values: `URGENCIA_SATISFATIVA` or `EVIDENCIA_SATISFATIVA` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "provisionalRelief",
+                      "value": "URGENCIA_SATISFATIVA"
+                    }
+                  ]
+                },
+                "againstPosition": {
+                  "summary": "againstPosition",
+                  "description": "Allowed values: `ACTIVE`, `PASSIVE` or `THIRD_PARTY` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "againstPosition",
+                      "value": "PASSIVE"
+                    }
+                  ]
+                },
+                "participants": {
+                  "summary": "participants",
+                  "description": "Array of participant ids (uuid)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "participants",
+                      "value": [
+                        "<participant_uuid>"
+                      ]
+                    }
+                  ]
+                },
+                "riskClassification": {
+                  "summary": "riskClassification",
+                  "description": "Allowed values: `PROBABLE`, `POSSIBLE` or `REMOTE` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "riskClassification",
+                      "value": "PROBABLE"
+                    }
+                  ]
+                },
+                "foreseenValue": {
+                  "summary": "foreseenValue",
+                  "description": "Foreseen value, as a decimal number",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "foreseenValue",
+                      "value": 1000.5
+                    }
+                  ]
+                },
+                "contingencyValue": {
+                  "summary": "contingencyValue",
+                  "description": "Contingency value, as a decimal number",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "contingencyValue",
+                      "value": 500
+                    }
+                  ]
+                },
+                "liquidated": {
+                  "summary": "liquidated",
+                  "description": "Whether the claim is liquidated. Allowed values: `true` or `false`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "liquidated",
+                      "value": true
+                    }
+                  ]
+                },
+                "effectiveDate": {
+                  "summary": "effectiveDate",
+                  "description": "Effective date, in date format",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "effectiveDate",
+                      "value": "2025-01-01"
+                    }
+                  ]
+                },
+                "dueDate": {
+                  "summary": "dueDate",
+                  "description": "Due date, in date format",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "dueDate",
+                      "value": "2025-12-31"
+                    }
+                  ]
+                },
+                "recurrence": {
+                  "summary": "recurrence",
+                  "description": "Allowed values: `SEM_RECORRENCIA`, `DIARIA`, `SEMANAL`, `MENSAL` or `ANUAL` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "recurrence",
+                      "value": "MENSAL"
+                    }
+                  ]
+                },
+                "status": {
+                  "summary": "status",
+                  "description": "Allowed values: `PROCEDENTE`, `PARCIALMENTE_PROCEDENTE`, `IMPROCEDENTE`, `ACORDO`, `PRESCRICAO_OU_DECADENCIA`, `LITISPENDENCIA_COISA_JULGADA_PEREMPCAO`, `ILEGITIMIDADE` or `DESISTENCIA` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "status",
+                      "value": "PROCEDENTE"
+                    }
+                  ]
                 }
               }
             }
@@ -1284,7 +1845,7 @@
           "Client"
         ],
         "summary": "/clients",
-        "description": "**Fetch clients paginated**",
+        "description": "**Fetch clients paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtros por nome:</b><br /><code>Name co \"Fab\"</code><br /><code>Name eq \"Fabio\"</code></td></tr>\n<tr><td><b>Filtros por apelido:</b><br /><code>NickName co \"Fab\"</code><br /><code>NickName eq \"Fabio\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"ACTIVE\"</code></td></tr>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por tipo:</b><br /><code>Type eq \"NATURAL_PERSON\"</code></td></tr>\n<tr><td><b>Filtro por gênero:</b><br /><code>Gender eq \"MALE\"</code></td></tr>\n<tr><td><b>Filtro por estado civil:</b><br /><code>MaritalStatus eq \"SOLTEIRO\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "clients-get",
         "parameters": [
           {
@@ -1465,7 +2026,7 @@
           "Client"
         ],
         "summary": "/clients/:id",
-        "description": "**Patch Client**<br />\nAplica operações de patch (RFC 6902) em um cliente. Somente as propriedades abaixo podem ser alteradas, com a operação `replace`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">name</code> | Nome do cliente |\n| <code style=\"white-space: nowrap\">nickName</code> | Apelido do cliente |\n| <code style=\"white-space: nowrap\">email</code> | E-mail do cliente |\n| <code style=\"white-space: nowrap\">website</code> | Site do cliente |\n| <code style=\"white-space: nowrap\">comments</code> | Comentários |\n| <code style=\"white-space: nowrap\">dob</code> | Data de nascimento, no formato date-time |\n| <code style=\"white-space: nowrap\">gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum). |\n| <code style=\"white-space: nowrap\">maritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum). |\n| <code style=\"white-space: nowrap\">identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |\n| <code style=\"white-space: nowrap\">customFields</code> | Patch em campos customizados |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"name\", \"value\": \"<nome>\" },\n  { \"op\": \"replace\", \"path\": \"nickName\", \"value\": \"<apelido>\" },\n  { \"op\": \"replace\", \"path\": \"email\", \"value\": \"<email>\" },\n  { \"op\": \"replace\", \"path\": \"website\", \"value\": \"<site>\" },\n  { \"op\": \"replace\", \"path\": \"comments\", \"value\": \"<comentarios>\" },\n  { \"op\": \"replace\", \"path\": \"dob\", \"value\": \"1990-01-01T00:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"gender\", \"value\": \"MALE\" },\n  { \"op\": \"replace\", \"path\": \"maritalStatus\", \"value\": \"SOLTEIRO\" },\n  { \"op\": \"replace\", \"path\": \"identities\", \"value\": [ { \"IdentityProviderType\": \"CPF\", \"Value\": \"<cpf>\" } ] },\n  { \"op\": \"replace\", \"path\": \"/customFields/<campo>\", \"value\": \"<valor>\" }\n]\n```\n",
+        "description": "**Patch Client**<br />\nAplica operações de patch (RFC 6902) em um cliente. Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "clients-patch",
         "parameters": [
           {
@@ -1495,6 +2056,123 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "name": {
+                  "summary": "name",
+                  "description": "Nome do cliente",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name",
+                      "value": "<nome>"
+                    }
+                  ]
+                },
+                "nickName": {
+                  "summary": "nickName",
+                  "description": "Apelido do cliente",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "nickName",
+                      "value": "<apelido>"
+                    }
+                  ]
+                },
+                "email": {
+                  "summary": "email",
+                  "description": "E-mail do cliente",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "email",
+                      "value": "<email>"
+                    }
+                  ]
+                },
+                "website": {
+                  "summary": "website",
+                  "description": "Site do cliente",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "website",
+                      "value": "<site>"
+                    }
+                  ]
+                },
+                "comments": {
+                  "summary": "comments",
+                  "description": "Comentários",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "comments",
+                      "value": "<comentarios>"
+                    }
+                  ]
+                },
+                "dob": {
+                  "summary": "dob",
+                  "description": "Data de nascimento, no formato date-time",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "dob",
+                      "value": "1990-01-01T00:00:00.000Z"
+                    }
+                  ]
+                },
+                "gender": {
+                  "summary": "gender",
+                  "description": "Valores permitidos: `FEMALE` ou `MALE` (nome do enum).",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "gender",
+                      "value": "MALE"
+                    }
+                  ]
+                },
+                "maritalStatus": {
+                  "summary": "maritalStatus",
+                  "description": "Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum).",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "maritalStatus",
+                      "value": "SOLTEIRO"
+                    }
+                  ]
+                },
+                "identities": {
+                  "summary": "identities",
+                  "description": "Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "identities",
+                      "value": [
+                        {
+                          "IdentityProviderType": "CPF",
+                          "Value": "<cpf>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Patch em campos customizados",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "/customFields/<campo>",
+                      "value": "<valor>"
+                    }
+                  ]
                 }
               }
             }
@@ -1532,7 +2210,7 @@
           "Case Guarantee"
         ],
         "summary": "/caseGuarantees",
-        "description": "**Fetch items paginated**<br />\n**Atributos filtráveis:** Id, Type, Classification, Date, Description, Claims, Currency, Value, UpdatedValue, CaseId<br />\n**e.g:** CaseId eq \"<case_id>\"\n",
+        "description": "**Fetch items paginated**<br />\n**Atributos filtráveis:** Id, Type, Classification, Date, Description, Claims, Currency, Value, UpdatedValue, CaseId<br />\n**e.g:** CaseId eq \"<case_id>\"\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por tipo:</b><br /><code>Type eq \"DINHEIRO\"</code></td></tr>\n<tr><td><b>Filtro por data da garantia:</b><br /><code>Date gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por descrição:</b><br /><code>Description co \"term\"</code></td></tr>\n<tr><td><b>Filtro por título:</b><br /><code>Title co \"term\"</code></td></tr>\n<tr><td><b>Filtro por classificação:</b><br /><code>Classification co \"term\"</code></td></tr>\n<tr><td><b>Filtro por pedidos vinculados:</b><br /><code>Claims[Id eq \"00000000-0000-0000-0000-000000000000\"]</code></td></tr>\n<tr><td><b>Filtro por moeda:</b><br /><code>Currency eq \"BRL\"</code></td></tr>\n<tr><td><b>Filtro por valor:</b><br /><code>Value gt \"1000\"</code></td></tr>\n<tr><td><b>Filtro por valor atualizado:</b><br /><code>UpdatedValue lt \"5000\"</code></td></tr>\n<tr><td><b>Filtro por identificador do caso:</b><br /><code>CaseId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "caseGuarantees-get",
         "parameters": [
           {
@@ -1713,7 +2391,7 @@
           "Case Guarantee"
         ],
         "summary": "/caseGuarantees/:id",
-        "description": "**Patch case guarantee**<br />\nSomente as propriedades abaixo podem ser alteradas, com a operação `replace`, exceto o vínculo com pedidos (`claims`), que usa `add` ou `remove`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">type</code> | Valores permitidos: `DINHEIRO`, `BENS`, `SEGURO_OU_FIANCA` ou `BLOQUEIO` (nome do enum, sem diferenciar maiúsculas de minúsculas) |\n| <code style=\"white-space: nowrap\">classification</code> | Classificação da garantia, em texto |\n| <code style=\"white-space: nowrap\">date</code> | Data da garantia, no formato date-time (UTC) |\n| <code style=\"white-space: nowrap\">description</code> | Descrição (observação) da garantia |\n| <code style=\"white-space: nowrap\">title</code> | Identificação da garantia |\n| <code style=\"white-space: nowrap\">currency</code> | Valores permitidos: `BRL`, `USD` ou `EUR` (nome do enum) |\n| <code style=\"white-space: nowrap\">value</code> | Valor da garantia, número decimal |\n| <code style=\"white-space: nowrap\">updatedValue</code> | Valor atualizado da garantia, número decimal |\n| <code style=\"white-space: nowrap\">claims</code> | Vínculo com pedidos. Com `add` vincula e com `remove` desvincula, um pedido por requisição. O `value` é o guid do pedido (texto) ou um objeto `{ \"Id\": \"<uuid>\" }` |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"type\", \"value\": \"DINHEIRO\" },\n  { \"op\": \"replace\", \"path\": \"classification\", \"value\": \"Fiança\" },\n  { \"op\": \"replace\", \"path\": \"date\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"description\", \"value\": \"<descricao>\" },\n  { \"op\": \"replace\", \"path\": \"title\", \"value\": \"<titulo>\" },\n  { \"op\": \"replace\", \"path\": \"currency\", \"value\": \"BRL\" },\n  { \"op\": \"replace\", \"path\": \"value\", \"value\": 1000.50 },\n  { \"op\": \"replace\", \"path\": \"updatedValue\", \"value\": 1100.75 },\n  { \"op\": \"add\", \"path\": \"claims\", \"value\": \"<claim_uuid>\" },\n  { \"op\": \"remove\", \"path\": \"claims\", \"value\": { \"Id\": \"<claim_uuid>\" } }\n]\n```\n",
+        "description": "**Patch case guarantee**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`, exceto o vínculo com pedidos (`claims`), que usa `add` ou `remove`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "caseGuarantees-caseGuarantee_id-patch",
         "parameters": [
           {
@@ -1736,6 +2414,120 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "title": {
+                  "summary": "title",
+                  "description": "Identificação da garantia",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "title",
+                      "value": "<titulo>"
+                    }
+                  ]
+                },
+                "type": {
+                  "summary": "type",
+                  "description": "Valores permitidos: `DINHEIRO`, `BENS`, `SEGURO_OU_FIANCA` ou `BLOQUEIO` (nome do enum, sem diferenciar maiúsculas de minúsculas)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "type",
+                      "value": "DINHEIRO"
+                    }
+                  ]
+                },
+                "classification": {
+                  "summary": "classification",
+                  "description": "Classificação da garantia, em texto",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "classification",
+                      "value": "Fiança"
+                    }
+                  ]
+                },
+                "date": {
+                  "summary": "date",
+                  "description": "Data da garantia, no formato date-time (UTC)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "date",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "description": {
+                  "summary": "description",
+                  "description": "Descrição (observação) da garantia",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "description",
+                      "value": "<descricao>"
+                    }
+                  ]
+                },
+                "claims-add": {
+                  "summary": "claims (add)",
+                  "description": "Vínculo com pedidos. Com `add` vincula e com `remove` desvincula, um pedido por requisição. O `value` é o guid do pedido (texto) ou um objeto com `Id`",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "claims",
+                      "value": "<claim_uuid>"
+                    }
+                  ]
+                },
+                "claims-remove": {
+                  "summary": "claims (remove)",
+                  "description": "Vínculo com pedidos. Com `add` vincula e com `remove` desvincula, um pedido por requisição. O `value` é o guid do pedido (texto) ou um objeto com `Id`",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "claims",
+                      "value": {
+                        "Id": "<claim_uuid>"
+                      }
+                    }
+                  ]
+                },
+                "currency": {
+                  "summary": "currency",
+                  "description": "Valores permitidos: `BRL`, `USD` ou `EUR` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "currency",
+                      "value": "BRL"
+                    }
+                  ]
+                },
+                "value": {
+                  "summary": "value",
+                  "description": "Valor da garantia, número decimal",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "value",
+                      "value": 1000.5
+                    }
+                  ]
+                },
+                "updatedValue": {
+                  "summary": "updatedValue",
+                  "description": "Valor atualizado da garantia, número decimal",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "updatedValue",
+                      "value": 1100.75
+                    }
+                  ]
                 }
               }
             }
@@ -1813,7 +2605,7 @@
           "Case Guarantee Movement"
         ],
         "summary": "/caseGuaranteeMovements",
-        "description": "**Fetch items paginated**<br />\n**Atributos filtráveis:** Id, Type, Date, TransferredTo, Justification, Value, RemainingBalance, AlvaraStatus, GuaranteeId<br />\n**e.g:** GuaranteeId eq \"<case_guarantee_id>\"\n",
+        "description": "**Fetch items paginated**<br />\n**Atributos filtráveis:** Id, Type, Date, TransferredTo, Justification, Value, RemainingBalance, AlvaraStatus, GuaranteeId<br />\n**e.g:** GuaranteeId eq \"<case_guarantee_id>\"\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por data da movimentação:</b><br /><code>Date gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por destino da transferência:</b><br /><code>TransferredTo co \"term\"</code></td></tr>\n<tr><td><b>Filtro por justificativa:</b><br /><code>Justification co \"term\"</code></td></tr>\n<tr><td><b>Filtro por valor:</b><br /><code>Value gt \"1000\"</code></td></tr>\n<tr><td><b>Filtro por saldo remanescente:</b><br /><code>RemainingBalance lt \"5000\"</code></td></tr>\n<tr><td><b>Filtro por identificador da garantia:</b><br /><code>GuaranteeId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "caseGuaranteeMovements-get",
         "parameters": [
           {
@@ -1994,7 +2786,7 @@
           "Case Guarantee Movement"
         ],
         "summary": "/caseGuaranteeMovements/:id",
-        "description": "**Patch case guarantee movement**<br />\nSomente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">type</code> | Valores permitidos: `Transferencia` ou `Recuperacao` (nome do enum, sem diferenciar maiúsculas de minúsculas) |\n| <code style=\"white-space: nowrap\">date</code> | Data da movimentação, no formato date-time (UTC) |\n| <code style=\"white-space: nowrap\">transferredTo</code> | Para quem ou onde o valor foi transferido |\n| <code style=\"white-space: nowrap\">justification</code> | Justificativa da movimentação |\n| <code style=\"white-space: nowrap\">value</code> | Valor movimentado, número decimal |\n| <code style=\"white-space: nowrap\">remainingBalance</code> | Saldo remanescente após a movimentação, número decimal |\n| <code style=\"white-space: nowrap\">alvaraStatus</code> | Situação do alvará. Valores permitidos: `AguardandoExpedicaoAlvara`, `AlvaraRetirado` ou `AlvaraRecuperado` (nome do enum, sem diferenciar maiúsculas de minúsculas) |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"type\", \"value\": \"Transferencia\" },\n  { \"op\": \"replace\", \"path\": \"date\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"transferredTo\", \"value\": \"<destino>\" },\n  { \"op\": \"replace\", \"path\": \"justification\", \"value\": \"<justificativa>\" },\n  { \"op\": \"replace\", \"path\": \"value\", \"value\": 1000.50 },\n  { \"op\": \"replace\", \"path\": \"remainingBalance\", \"value\": 500 },\n  { \"op\": \"replace\", \"path\": \"alvaraStatus\", \"value\": \"AlvaraRetirado\" }\n]\n```\n",
+        "description": "**Patch case guarantee movement**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "caseGuaranteeMovements-caseGuaranteeMovement_id-patch",
         "parameters": [
           {
@@ -2017,6 +2809,85 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "type": {
+                  "summary": "type",
+                  "description": "Valores permitidos: `Transferencia` ou `Recuperacao` (nome do enum, sem diferenciar maiúsculas de minúsculas)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "type",
+                      "value": "Transferencia"
+                    }
+                  ]
+                },
+                "date": {
+                  "summary": "date",
+                  "description": "Data da movimentação, no formato date-time (UTC)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "date",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "transferredTo": {
+                  "summary": "transferredTo",
+                  "description": "Para quem ou onde o valor foi transferido",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "transferredTo",
+                      "value": "<destino>"
+                    }
+                  ]
+                },
+                "justification": {
+                  "summary": "justification",
+                  "description": "Justificativa da movimentação",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "justification",
+                      "value": "<justificativa>"
+                    }
+                  ]
+                },
+                "value": {
+                  "summary": "value",
+                  "description": "Valor movimentado, número decimal",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "value",
+                      "value": 1000.5
+                    }
+                  ]
+                },
+                "remainingBalance": {
+                  "summary": "remainingBalance",
+                  "description": "Saldo remanescente após a movimentação, número decimal",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "remainingBalance",
+                      "value": 500
+                    }
+                  ]
+                },
+                "alvaraStatus": {
+                  "summary": "alvaraStatus",
+                  "description": "Situação do alvará. Valores permitidos: `AguardandoExpedicaoAlvara`, `AlvaraRetirado` ou `AlvaraRecuperado` (nome do enum, sem diferenciar maiúsculas de minúsculas)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "alvaraStatus",
+                      "value": "AlvaraRetirado"
+                    }
+                  ]
                 }
               }
             }
@@ -2163,7 +3034,7 @@
           "Decision"
         ],
         "summary": "/decisions",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador do caso:</b><br /><code>CaseId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtros combinados:</b><br /><code>CaseId eq \"00000000-0000-0000-0000-000000000000\" or CaseId eq \"11111111-1111-1111-1111-111111111111\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "decisions-get",
         "parameters": [
           {
@@ -2344,7 +3215,7 @@
           "Decision"
         ],
         "summary": "/decisions/:id",
-        "description": "**Patch Decision**<br />\nOnly the properties below can be patched, and only with the `replace` operation.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">date</code> | Decision date, in date-time format |\n| <code style=\"white-space: nowrap\">resolutionContent</code> | Decision content, as text |\n| <code style=\"white-space: nowrap\">summaryOfFindings</code> | Summary of the decision, as text |\n| <code style=\"white-space: nowrap\">excerpt</code> | Literal excerpt of the decision text |\n| <code style=\"white-space: nowrap\">issuePreservation</code> | Whether the decision contains issue preservation (prequestionamento). Allowed values: `true` or `false` |\n| <code style=\"white-space: nowrap\">grantedValue</code> | Granted value, as a decimal number |\n| <code style=\"white-space: nowrap\">isClosing</code> | Whether the decision is a closing decision. Allowed values: `true` or `false` |\n| <code style=\"white-space: nowrap\">result</code> | Allowed values: `PROVAVEL`, `POSSIVEL` or `REMOTO` (enum name) |\n| <code style=\"white-space: nowrap\">motivationForInvoluntaryDismissal</code> | Allowed values: `INCOMPETENCIA_DE_JUIZO`, `AUSENCIA_DE_LEGITIMIDADE_OU_DE_INTERESSE_PROCESSUAL`, `INCAPACIDADE_DA_PARTE_DEFEITO_DE_REPRESENTACAO_OU_FALTA_DE_AUTORIZACAO`, `FALTA_DE_CAUCAO_OU_DE_OUTRA_PRESTACAO`, `LITISCONSORCIO_NECESSARIO`, `INEPCIA_DE_PETICAO_INICIAL` or `ABANDONO_OU_PARALISACAO_DA_CAUSA` (enum name) |\n| <code style=\"white-space: nowrap\">lastDecisionId</code> | Id (uuid) of the previous decision |\n| <code style=\"white-space: nowrap\">remedyType</code> | Id (uuid) of the decision remedy, sent as a string |\n| <code style=\"white-space: nowrap\">decisionType</code> | Id (uuid) of the decision type, sent as a string |\n| <code style=\"white-space: nowrap\">trialType</code> | Id (uuid) of the trial type, sent as a string |\n| <code style=\"white-space: nowrap\">judgementContent</code> | Id (uuid) of the judgement content, sent as a string |\nThe values in the example below are only examples of allowed values.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"date\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"resolutionContent\", \"value\": \"<resolution_content>\" },\n  { \"op\": \"replace\", \"path\": \"summaryOfFindings\", \"value\": \"<summary_of_findings>\" },\n  { \"op\": \"replace\", \"path\": \"excerpt\", \"value\": \"<excerpt>\" },\n  { \"op\": \"replace\", \"path\": \"issuePreservation\", \"value\": true },\n  { \"op\": \"replace\", \"path\": \"grantedValue\", \"value\": 1000.50 },\n  { \"op\": \"replace\", \"path\": \"isClosing\", \"value\": false },\n  { \"op\": \"replace\", \"path\": \"result\", \"value\": \"PROVAVEL\" },\n  { \"op\": \"replace\", \"path\": \"motivationForInvoluntaryDismissal\", \"value\": \"INCOMPETENCIA_DE_JUIZO\" },\n  { \"op\": \"replace\", \"path\": \"lastDecisionId\", \"value\": \"<decision_uuid>\" },\n  { \"op\": \"replace\", \"path\": \"remedyType\", \"value\": \"<remedy_uuid>\" },\n  { \"op\": \"replace\", \"path\": \"decisionType\", \"value\": \"<decision_type_uuid>\" },\n  { \"op\": \"replace\", \"path\": \"trialType\", \"value\": \"<trial_type_uuid>\" },\n  { \"op\": \"replace\", \"path\": \"judgementContent\", \"value\": \"<judgement_content_uuid>\" }\n]\n```\n",
+        "description": "**Patch Decision**<br />\nOnly the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.\n",
         "operationId": "decisions-decision_id-patch",
         "parameters": [
           {
@@ -2367,6 +3238,162 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "lastDecisionId": {
+                  "summary": "lastDecisionId",
+                  "description": "Id (uuid) of the previous decision",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "lastDecisionId",
+                      "value": "<decision_uuid>"
+                    }
+                  ]
+                },
+                "date": {
+                  "summary": "date",
+                  "description": "Decision date, in date-time format",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "date",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "resolutionContent": {
+                  "summary": "resolutionContent",
+                  "description": "Decision content, as text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "resolutionContent",
+                      "value": "<resolution_content>"
+                    }
+                  ]
+                },
+                "excerpt": {
+                  "summary": "excerpt",
+                  "description": "Literal excerpt of the decision text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "excerpt",
+                      "value": "<excerpt>"
+                    }
+                  ]
+                },
+                "summaryOfFindings": {
+                  "summary": "summaryOfFindings",
+                  "description": "Summary of the decision, as text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "summaryOfFindings",
+                      "value": "<summary_of_findings>"
+                    }
+                  ]
+                },
+                "remedyType": {
+                  "summary": "remedyType",
+                  "description": "Id (uuid) of the decision remedy, sent as a string",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "remedyType",
+                      "value": "<remedy_uuid>"
+                    }
+                  ]
+                },
+                "decisionType": {
+                  "summary": "decisionType",
+                  "description": "Id (uuid) of the decision type, sent as a string",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "decisionType",
+                      "value": "<decision_type_uuid>"
+                    }
+                  ]
+                },
+                "trialType": {
+                  "summary": "trialType",
+                  "description": "Id (uuid) of the trial type, sent as a string",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "trialType",
+                      "value": "<trial_type_uuid>"
+                    }
+                  ]
+                },
+                "issuePreservation": {
+                  "summary": "issuePreservation",
+                  "description": "Whether the decision contains issue preservation (prequestionamento). Allowed values: `true` or `false`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "issuePreservation",
+                      "value": true
+                    }
+                  ]
+                },
+                "judgementContent": {
+                  "summary": "judgementContent",
+                  "description": "Id (uuid) of the judgement content, sent as a string",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "judgementContent",
+                      "value": "<judgement_content_uuid>"
+                    }
+                  ]
+                },
+                "motivationForInvoluntaryDismissal": {
+                  "summary": "motivationForInvoluntaryDismissal",
+                  "description": "Allowed values: `INCOMPETENCIA_DE_JUIZO`, `AUSENCIA_DE_LEGITIMIDADE_OU_DE_INTERESSE_PROCESSUAL`, `INCAPACIDADE_DA_PARTE_DEFEITO_DE_REPRESENTACAO_OU_FALTA_DE_AUTORIZACAO`, `FALTA_DE_CAUCAO_OU_DE_OUTRA_PRESTACAO`, `LITISCONSORCIO_NECESSARIO`, `INEPCIA_DE_PETICAO_INICIAL` or `ABANDONO_OU_PARALISACAO_DA_CAUSA` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "motivationForInvoluntaryDismissal",
+                      "value": "INCOMPETENCIA_DE_JUIZO"
+                    }
+                  ]
+                },
+                "result": {
+                  "summary": "result",
+                  "description": "Allowed values: `PROVAVEL`, `POSSIVEL` or `REMOTO` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "result",
+                      "value": "PROVAVEL"
+                    }
+                  ]
+                },
+                "isClosing": {
+                  "summary": "isClosing",
+                  "description": "Whether the decision is a closing decision. Allowed values: `true` or `false`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "isClosing",
+                      "value": false
+                    }
+                  ]
+                },
+                "grantedValue": {
+                  "summary": "grantedValue",
+                  "description": "Granted value, as a decimal number",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "grantedValue",
+                      "value": 1000.5
+                    }
+                  ]
                 }
               }
             }
@@ -2444,7 +3471,7 @@
           "Collaborator"
         ],
         "summary": "/collaborators",
-        "description": "**Fetch items paginated**<br />\nValid filter properties: `Id`, `Name`, `NickName`, `Dob`, `Gender`, `MaritalStatus`, `Occupation`, `AdmissionDate`, `DemissionDate`, `Status`, `Role`, `Emails.Value`, `ExternalServiceProviderId`, `CompanyId`, `Affiliation.Id`, `Affiliation.Name`, `Affiliation.Document`, `Affiliation.Email`<br />\nCollaborators of the law office itself (no provider or company): `Affiliation.Id eq \"null\"` (`null` must be quoted; `pr` is not supported).\n",
+        "description": "**Fetch items paginated**<br />\nValid filter properties: `Id`, `Name`, `NickName`, `Dob`, `Gender`, `MaritalStatus`, `Occupation`, `AdmissionDate`, `DemissionDate`, `Status`, `Role`, `Emails.Value`, `ExternalServiceProviderId`, `CompanyId`, `Affiliation.Id`, `Affiliation.Name`, `Affiliation.Document`, `Affiliation.Email`<br />\nCollaborators of the law office itself (no provider or company): `Affiliation.Id eq \"null\"` (`null` must be quoted; `pr` is not supported).\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Fab\"</code></td></tr>\n<tr><td><b>Filtro por apelido:</b><br /><code>NickName co \"Fab\"</code></td></tr>\n<tr><td><b>Filtro por data de nascimento:</b><br /><code>Dob gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por gênero:</b><br /><code>Gender eq \"MALE\"</code></td></tr>\n<tr><td><b>Filtro por estado civil:</b><br /><code>MaritalStatus eq \"SOLTEIRO\"</code></td></tr>\n<tr><td><b>Filtro por ocupação:</b><br /><code>Occupation co \"Advogado\"</code></td></tr>\n<tr><td><b>Filtro por e-mails:</b><br /><code>Emails.Value eq \"fab@looplex.com.br\"</code></td></tr>\n<tr><td><b>Filtro por data de admissão:</b><br /><code>AdmissionDate gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por data de demissão:</b><br /><code>DemissionDate gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por vínculo empregatício:</b><br /><code>Role eq \"CLT\"</code></td></tr>\n<tr><td><b>Filtro por identificador do fornecedor externo:</b><br /><code>ExternalServiceProviderId eq \"C37F443E-F36B-1410-82E6-004B235F5E65\"</code></td></tr>\n<tr><td><b>Filtro por identificador da empresa:</b><br /><code>CompanyId eq \"DF28BF3E-F36B-1410-82E6-004B235F5E65\"</code></td></tr>\n<tr><td><b>Filtros por afiliação:</b><br /><code>Affiliation.Id eq \"null\"</code><br /><code>Affiliation.Name co \"Metlife\"</code><br /><code>Affiliation.Document eq \"92267951000140\"</code><br /><code>Affiliation.Email eq \"contato@fornecedor.com.br\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "collaborators-get",
         "parameters": [
           {
@@ -2631,7 +3658,7 @@
           "Collaborator"
         ],
         "summary": "/collaborators/:id",
-        "description": "**Patch Collaborator**<br />\nAplica operações de patch (RFC 6902) em um colaborador. As propriedades abaixo podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">name</code> | Nome do colaborador |\n| <code style=\"white-space: nowrap\">nickName</code> | Apelido do colaborador |\n| <code style=\"white-space: nowrap\">nationality</code> | Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país |\n| <code style=\"white-space: nowrap\">occupation</code> | Ocupação |\n| <code style=\"white-space: nowrap\">categoryId</code> | Categoria do colaborador, enviada como UUID |\n| <code style=\"white-space: nowrap\">externalServiceProviderId</code> | UUID do fornecedor ao qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo |\n| <code style=\"white-space: nowrap\">companyId</code> | UUID da empresa à qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo |\n| <code style=\"white-space: nowrap\">dob</code> | Data de nascimento, no formato date-time |\n| <code style=\"white-space: nowrap\">admissionDate</code> | Data de admissão, no formato date-time |\n| <code style=\"white-space: nowrap\">demissionDate</code> | Data de demissão, no formato date-time |\n| <code style=\"white-space: nowrap\">gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum) |\n| <code style=\"white-space: nowrap\">maritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum) |\n| <code style=\"white-space: nowrap\">role</code> | Vínculo empregatício (`VinculoEmpregaticio`). Valores permitidos: `ESTAGIARIO`, `CLT`, `AUTONOMO`, `TERCEIRIZADO`, `OUTRO`, `SOCIO`, `CORRESPONDENTE`, `ADVOGADO` ou `APRENDIZ` (nome do enum) |\n| <code style=\"white-space: nowrap\">status</code> | Valores permitidos (`BooleanStatus`): `INACTIVE` ou `ACTIVE` (nome do enum) |\n| <code style=\"white-space: nowrap\">addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |\n| <code style=\"white-space: nowrap\">phoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |\n| <code style=\"white-space: nowrap\">emails</code> | Array de e-mails. Somente `replace` |\n| <code style=\"white-space: nowrap\">identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |\n| <code style=\"white-space: nowrap\">customFields</code> | Patch em campos customizados |\n\nAo informar `externalServiceProviderId` ou `companyId` com valor, o outro vínculo é desfeito; `null` (ou `remove`) desfaz o vínculo. `affiliation` é somente leitura.\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"name\", \"value\": \"<nome>\" },\n  { \"op\": \"replace\", \"path\": \"nickName\", \"value\": \"<apelido>\" },\n  { \"op\": \"replace\", \"path\": \"nationality\", \"value\": \"<nacionalidade>\" },\n  { \"op\": \"replace\", \"path\": \"occupation\", \"value\": \"<ocupacao>\" },\n  { \"op\": \"replace\", \"path\": \"categoryId\", \"value\": \"<uuid>\" },\n  { \"op\": \"replace\", \"path\": \"externalServiceProviderId\", \"value\": \"<uuid>\" },\n  { \"op\": \"replace\", \"path\": \"companyId\", \"value\": null },\n  { \"op\": \"replace\", \"path\": \"dob\", \"value\": \"1990-01-01T00:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"admissionDate\", \"value\": \"2025-01-01T00:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"demissionDate\", \"value\": \"2026-01-01T00:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"gender\", \"value\": \"MALE\" },\n  { \"op\": \"replace\", \"path\": \"maritalStatus\", \"value\": \"SOLTEIRO\" },\n  { \"op\": \"replace\", \"path\": \"role\", \"value\": \"CLT\" },\n  { \"op\": \"replace\", \"path\": \"status\", \"value\": \"ACTIVE\" },\n  { \"op\": \"replace\", \"path\": \"addresses\", \"value\": [ { \"StreetAddress\": \"<logradouro>\", \"Type\": \"HOME\" } ] },\n  { \"op\": \"add\", \"path\": \"phoneNumbers\", \"value\": [ { \"Type\": \"mobile\", \"Value\": \"<telefone>\" } ] },\n  { \"op\": \"replace\", \"path\": \"emails\", \"value\": [ { \"Value\": \"<email>\" } ] },\n  { \"op\": \"replace\", \"path\": \"identities\", \"value\": [ { \"IdentityProviderType\": \"CPF\", \"Value\": \"<cpf>\" } ] },\n  { \"op\": \"replace\", \"path\": \"/customFields/<campo>\", \"value\": \"<valor>\" }\n]\n```\n",
+        "description": "**Patch Collaborator**<br />\nAplica operações de patch (RFC 6902) em um colaborador. As propriedades listadas nos exemplos da requisição podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n\nAo informar `externalServiceProviderId` ou `companyId` com valor, o outro vínculo é desfeito; `null` (ou `remove`) desfaz o vínculo. `affiliation` é somente leitura.\n",
         "operationId": "collaborators-collaborator_id-patch",
         "parameters": [
           {
@@ -2654,6 +3681,236 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "categoryId": {
+                  "summary": "categoryId",
+                  "description": "Categoria do colaborador, enviada como UUID",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "categoryId",
+                      "value": "<uuid>"
+                    }
+                  ]
+                },
+                "name": {
+                  "summary": "name",
+                  "description": "Nome do colaborador",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name",
+                      "value": "<nome>"
+                    }
+                  ]
+                },
+                "nickName": {
+                  "summary": "nickName",
+                  "description": "Apelido do colaborador",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "nickName",
+                      "value": "<apelido>"
+                    }
+                  ]
+                },
+                "dob": {
+                  "summary": "dob",
+                  "description": "Data de nascimento, no formato date-time",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "dob",
+                      "value": "1990-01-01T00:00:00.000Z"
+                    }
+                  ]
+                },
+                "admissionDate": {
+                  "summary": "admissionDate",
+                  "description": "Data de admissão, no formato date-time",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "admissionDate",
+                      "value": "2025-01-01T00:00:00.000Z"
+                    }
+                  ]
+                },
+                "demissionDate": {
+                  "summary": "demissionDate",
+                  "description": "Data de demissão, no formato date-time",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "demissionDate",
+                      "value": "2026-01-01T00:00:00.000Z"
+                    }
+                  ]
+                },
+                "gender": {
+                  "summary": "gender",
+                  "description": "Valores permitidos: `FEMALE` ou `MALE` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "gender",
+                      "value": "MALE"
+                    }
+                  ]
+                },
+                "identities": {
+                  "summary": "identities",
+                  "description": "Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "identities",
+                      "value": [
+                        {
+                          "IdentityProviderType": "CPF",
+                          "Value": "<cpf>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "nationality": {
+                  "summary": "nationality",
+                  "description": "Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "nationality",
+                      "value": "<nacionalidade>"
+                    }
+                  ]
+                },
+                "maritalStatus": {
+                  "summary": "maritalStatus",
+                  "description": "Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "maritalStatus",
+                      "value": "SOLTEIRO"
+                    }
+                  ]
+                },
+                "occupation": {
+                  "summary": "occupation",
+                  "description": "Ocupação",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "occupation",
+                      "value": "<ocupacao>"
+                    }
+                  ]
+                },
+                "role": {
+                  "summary": "role",
+                  "description": "Vínculo empregatício (`VinculoEmpregaticio`). Valores permitidos: `ESTAGIARIO`, `CLT`, `AUTONOMO`, `TERCEIRIZADO`, `OUTRO`, `SOCIO`, `CORRESPONDENTE`, `ADVOGADO` ou `APRENDIZ` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "role",
+                      "value": "CLT"
+                    }
+                  ]
+                },
+                "status": {
+                  "summary": "status",
+                  "description": "Valores permitidos (`BooleanStatus`): `INACTIVE` ou `ACTIVE` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "status",
+                      "value": "ACTIVE"
+                    }
+                  ]
+                },
+                "externalServiceProviderId": {
+                  "summary": "externalServiceProviderId",
+                  "description": "UUID do fornecedor ao qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "externalServiceProviderId",
+                      "value": "<uuid>"
+                    }
+                  ]
+                },
+                "companyId": {
+                  "summary": "companyId",
+                  "description": "UUID da empresa à qual o colaborador está vinculado. `null` (ou `remove`) desfaz o vínculo",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "companyId",
+                      "value": null
+                    }
+                  ]
+                },
+                "addresses": {
+                  "summary": "addresses",
+                  "description": "Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`.",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "addresses",
+                      "value": [
+                        {
+                          "StreetAddress": "<logradouro>",
+                          "Type": "HOME"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "emails": {
+                  "summary": "emails",
+                  "description": "Array de e-mails. Somente `replace`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "emails",
+                      "value": [
+                        {
+                          "Value": "<email>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "phoneNumbers": {
+                  "summary": "phoneNumbers",
+                  "description": "Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`.",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "phoneNumbers",
+                      "value": [
+                        {
+                          "Type": "mobile",
+                          "Value": "<telefone>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Patch em campos customizados",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "/customFields/<campo>",
+                      "value": "<valor>"
+                    }
+                  ]
                 }
               }
             }
@@ -2744,7 +4001,7 @@
           "Entry"
         ],
         "summary": "/entries/:id",
-        "description": "**Patch Entry**<br />\nOnly the properties below can be patched, and only with the `replace` operation.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">date</code> | Entry date, in date-time format |\n| <code style=\"white-space: nowrap\">classification</code> | Entry classification |\n| <code style=\"white-space: nowrap\">description</code> | Entry text |\n| <code style=\"white-space: nowrap\">isInternal</code> | Whether the entry is for internal use only. Allowed values: `true` or `false` |\n| <code style=\"white-space: nowrap\">classificationType</code> | Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name) |\n| <code style=\"white-space: nowrap\">customFields</code> | Custom fields. The `path` is `/customFields/<field>` and the `value` is a single value (string, number or boolean) |\n\nThe values in the example below are only examples of allowed values.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"date\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"classification\", \"value\": \"<classification>\" },\n  { \"op\": \"replace\", \"path\": \"description\", \"value\": \"<description>\" },\n  { \"op\": \"replace\", \"path\": \"isInternal\", \"value\": true },\n  { \"op\": \"replace\", \"path\": \"classificationType\", \"value\": \"MANUAL\" },\n  { \"op\": \"replace\", \"path\": \"/customFields/<field>\", \"value\": \"<value>\" }\n]\n```\n",
+        "description": "**Patch Entry**<br />\nOnly the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.\n",
         "operationId": "entries-id-patch",
         "parameters": [
           {
@@ -2767,6 +4024,74 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "date": {
+                  "summary": "date",
+                  "description": "Entry date, in date-time format",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "date",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "classification": {
+                  "summary": "classification",
+                  "description": "Entry classification",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "classification",
+                      "value": "<classification>"
+                    }
+                  ]
+                },
+                "description": {
+                  "summary": "description",
+                  "description": "Entry text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "description",
+                      "value": "<description>"
+                    }
+                  ]
+                },
+                "isInternal": {
+                  "summary": "isInternal",
+                  "description": "Whether the entry is for internal use only. Allowed values: `true` or `false`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "isInternal",
+                      "value": true
+                    }
+                  ]
+                },
+                "classificationType": {
+                  "summary": "classificationType",
+                  "description": "Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "classificationType",
+                      "value": "MANUAL"
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Custom fields. The `path` is `/customFields/<field>` and the `value` is a single value (string, number or boolean)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "/customFields/<field>",
+                      "value": "<value>"
+                    }
+                  ]
                 }
               }
             }
@@ -2851,7 +4176,7 @@
           "Entry"
         ],
         "summary": "/entries",
-        "description": "**Fetch entries paginated**\n",
+        "description": "**Fetch entries paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por responsável:</b><br /><code>Owner.Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "entries-get",
         "parameters": [
           {
@@ -2979,7 +4304,7 @@
           "External Service Provider"
         ],
         "summary": "/externalServiceProviders",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"term\"</code></td></tr>\n<tr><td><b>Filtro por tipo:</b><br /><code>Type co \"F\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"ACTIVE\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "externalServiceProviders-get",
         "parameters": [
           {
@@ -3110,7 +4435,7 @@
           "Legal category"
         ],
         "summary": "/legalCategories",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por categoria legal:</b><br /><code>LegalCategory co \"natureza\"</code></td></tr>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por área:</b><br /><code>Group eq \"PROCESSOS_JUDICIAIS_ESTADUAL\"</code></td></tr>\n<tr><td><b>Filtros combinados:</b><br /><code>LegalCategory co \"natureza\" and Group eq \"PROCESSOS_JUDICIAIS_ESTADUAL\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "legalCategories-get",
         "parameters": [
           {
@@ -3291,7 +4616,7 @@
           "Legal category"
         ],
         "summary": "/legalCategories/:id",
-        "description": "**Patch Legal Category**<br />\nSomente as propriedades abaixo podem ser alteradas, com a operação `replace`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">legalCategory</code> | Nome da natureza da causa |\n| <code style=\"white-space: nowrap\">group</code> | Valor de `GrupoNaturezaDaCausa`. Valores permitidos: `PROCESSOS_ADMINISTRATIVOS`, `PROCESSOS_JUDICIAIS_ESTADUAL`, `PROCESSOS_JUDICIAIS_FEDERAL`, `PROCESSOS_JUDICIAIS_TRABALHISTA`, `PROCESSOS_CONSULTIVO`, `PROCESSOS_ELEITORAL`, `PROCESSOS_MILITAR_ESTADUAL` ou `PROCESSOS_MILITAR_UNIAO` (nome do enum) |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"legalCategory\", \"value\": \"<nome>\" },\n  { \"op\": \"replace\", \"path\": \"group\", \"value\": \"PROCESSOS_JUDICIAIS_ESTADUAL\" }\n]\n```\n",
+        "description": "**Patch Legal Category**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "legalCategories-legalCategory_id-patch",
         "parameters": [
           {
@@ -3314,6 +4639,30 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "legalCategory": {
+                  "summary": "legalCategory",
+                  "description": "Nome da natureza da causa",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "legalCategory",
+                      "value": "<nome>"
+                    }
+                  ]
+                },
+                "group": {
+                  "summary": "group",
+                  "description": "Valor de `GrupoNaturezaDaCausa`. Valores permitidos: `PROCESSOS_ADMINISTRATIVOS`, `PROCESSOS_JUDICIAIS_ESTADUAL`, `PROCESSOS_JUDICIAIS_FEDERAL`, `PROCESSOS_JUDICIAIS_TRABALHISTA`, `PROCESSOS_CONSULTIVO`, `PROCESSOS_ELEITORAL`, `PROCESSOS_MILITAR_ESTADUAL` ou `PROCESSOS_MILITAR_UNIAO` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "group",
+                      "value": "PROCESSOS_JUDICIAIS_ESTADUAL"
+                    }
+                  ]
                 }
               }
             }
@@ -3449,7 +4798,7 @@
           "Legal service agreement"
         ],
         "summary": "/legalServiceAgreements",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"contract\"</code></td></tr>\n<tr><td><b>Filtro por data de criação:</b><br /><code>CreatedAt gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por data de início:</b><br /><code>StartDate gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por data prevista de encerramento:</b><br /><code>ForecastEndDate lt \"2026-05-01\"</code></td></tr>\n<tr><td><b>Filtro por data de vencimento:</b><br /><code>DueDate le \"2026-04-01\"</code></td></tr>\n<tr><td><b>Filtro por número:</b><br /><code>Number gt 0</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"ATIVO\"</code></td></tr>\n<tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "legalServiceAgreement-get",
         "parameters": [
           {
@@ -3632,7 +4981,7 @@
           "Participant"
         ],
         "summary": "/participants",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"name\"</code></td></tr>\n<tr><td><b>Filtros por identificações:</b><br /><code>Identities[IdentityProviderType eq \"CPF\" and Value eq \"00000000000\"]</code><br /><code>Identities[IdentityProviderType eq \"CNPJ\" and Value eq \"00000000000000\"]</code></td></tr>\n<tr><td><b>Filtros combinados:</b><br /><code>(Identities[IdentityProviderType eq \"CPF\" and Value eq \"00000000000\"] or Identities[IdentityProviderType eq \"CNPJ\" and Value eq \"00000000000000\"])</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "participants-get",
         "parameters": [
           {
@@ -3761,7 +5110,7 @@
           "Participant"
         ],
         "summary": "/participants/:id",
-        "description": "**Patch Participant**<br />\nAplica operações de patch (RFC 6902) em uma parte. As propriedades abaixo podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">name</code> | Nome da parte |\n| <code style=\"white-space: nowrap\">nickName</code> | Apelido da parte |\n| <code style=\"white-space: nowrap\">lawyerOffice</code> | Escritório de advocacia |\n| <code style=\"white-space: nowrap\">nationality</code> | Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país |\n| <code style=\"white-space: nowrap\">dob</code> | Data de nascimento, no formato date-time |\n| <code style=\"white-space: nowrap\">gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum) |\n| <code style=\"white-space: nowrap\">maritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum) |\n| <code style=\"white-space: nowrap\">addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |\n| <code style=\"white-space: nowrap\">addresses/{id}</code> | Remove o endereço com o `id` (UUID) informado. Operação: `remove` |\n| <code style=\"white-space: nowrap\">phoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |\n| <code style=\"white-space: nowrap\">phoneNumbers/{id}</code> | Remove o telefone com o `id` (UUID) informado. Operação: `remove` |\n| <code style=\"white-space: nowrap\">identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |\n| <code style=\"white-space: nowrap\">customFields</code> | Patch em campos customizados |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"name\", \"value\": \"<nome>\" },\n  { \"op\": \"replace\", \"path\": \"nickName\", \"value\": \"<apelido>\" },\n  { \"op\": \"replace\", \"path\": \"lawyerOffice\", \"value\": \"<escritorio>\" },\n  { \"op\": \"replace\", \"path\": \"nationality\", \"value\": \"<nacionalidade>\" },\n  { \"op\": \"replace\", \"path\": \"dob\", \"value\": \"1990-01-01T00:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"gender\", \"value\": \"MALE\" },\n  { \"op\": \"replace\", \"path\": \"maritalStatus\", \"value\": \"SOLTEIRO\" },\n  { \"op\": \"replace\", \"path\": \"addresses\", \"value\": [ { \"StreetAddress\": \"<logradouro>\", \"Type\": \"HOME\" } ] },\n  { \"op\": \"remove\", \"path\": \"addresses/<uuid>\" },\n  { \"op\": \"add\", \"path\": \"phoneNumbers\", \"value\": [ { \"Type\": \"mobile\", \"Value\": \"<telefone>\" } ] },\n  { \"op\": \"remove\", \"path\": \"phoneNumbers/<uuid>\" },\n  { \"op\": \"replace\", \"path\": \"identities\", \"value\": [ { \"IdentityProviderType\": \"CPF\", \"Value\": \"<cpf>\" } ] },\n  { \"op\": \"replace\", \"path\": \"/customFields/<campo>\", \"value\": \"<valor>\" }\n]\n```\n",
+        "description": "**Patch Participant**<br />\nAplica operações de patch (RFC 6902) em uma parte. As propriedades listadas nos exemplos da requisição podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "participants-participant_id-patch",
         "parameters": [
           {
@@ -3784,6 +5133,164 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "name": {
+                  "summary": "name",
+                  "description": "Nome da parte",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name",
+                      "value": "<nome>"
+                    }
+                  ]
+                },
+                "nickName": {
+                  "summary": "nickName",
+                  "description": "Apelido da parte",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "nickName",
+                      "value": "<apelido>"
+                    }
+                  ]
+                },
+                "lawyerOffice": {
+                  "summary": "lawyerOffice",
+                  "description": "Escritório de advocacia",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "lawyerOffice",
+                      "value": "<escritorio>"
+                    }
+                  ]
+                },
+                "addresses": {
+                  "summary": "addresses",
+                  "description": "Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`.",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "addresses",
+                      "value": [
+                        {
+                          "StreetAddress": "<logradouro>",
+                          "Type": "HOME"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "addresses-id": {
+                  "summary": "addresses/{id}",
+                  "description": "Remove o endereço com o `id` (UUID) informado. Operação: `remove`",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "addresses/<uuid>"
+                    }
+                  ]
+                },
+                "identities": {
+                  "summary": "identities",
+                  "description": "Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "identities",
+                      "value": [
+                        {
+                          "IdentityProviderType": "CPF",
+                          "Value": "<cpf>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "phoneNumbers": {
+                  "summary": "phoneNumbers",
+                  "description": "Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`.",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "phoneNumbers",
+                      "value": [
+                        {
+                          "Type": "mobile",
+                          "Value": "<telefone>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "phoneNumbers-id": {
+                  "summary": "phoneNumbers/{id}",
+                  "description": "Remove o telefone com o `id` (UUID) informado. Operação: `remove`",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "phoneNumbers/<uuid>"
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Patch em campos customizados",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "/customFields/<campo>",
+                      "value": "<valor>"
+                    }
+                  ]
+                },
+                "dob": {
+                  "summary": "dob",
+                  "description": "Data de nascimento, no formato date-time",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "dob",
+                      "value": "1990-01-01T00:00:00.000Z"
+                    }
+                  ]
+                },
+                "gender": {
+                  "summary": "gender",
+                  "description": "Valores permitidos: `FEMALE` ou `MALE` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "gender",
+                      "value": "MALE"
+                    }
+                  ]
+                },
+                "nationality": {
+                  "summary": "nationality",
+                  "description": "Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "nationality",
+                      "value": "<nacionalidade>"
+                    }
+                  ]
+                },
+                "maritalStatus": {
+                  "summary": "maritalStatus",
+                  "description": "Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "maritalStatus",
+                      "value": "SOLTEIRO"
+                    }
+                  ]
                 }
               }
             }
@@ -3867,7 +5374,7 @@
           "Performance"
         ],
         "summary": "/performances",
-        "description": "**Fetch items paginated**<br />\n`O filtro é obrigatório`: a listagem sem filter retorna erro (USP_performance_pquery).<br />\n**Atributos filtráveis:** Id, PaidValue, DiscountedValue, DiscountedPercentage, PaymentDate, Description, Status, CreatedAt, CaseClaimId, CaseGuaranteeId<br />\n**e.g:** CaseClaimId eq \"<case_claim_id>\"\n",
+        "description": "**Fetch items paginated**<br />\n`O filtro é obrigatório`: a listagem sem filter retorna erro (USP_performance_pquery).<br />\n**Atributos filtráveis:** Id, PaidValue, DiscountedValue, DiscountedPercentage, PaymentDate, Description, Status, CreatedAt, CaseClaimId, CaseGuaranteeId<br />\n**e.g:** CaseClaimId eq \"<case_claim_id>\"\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por data de pagamento:</b><br /><code>PaymentDate gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por descrição:</b><br /><code>Description co \"term\"</code></td></tr>\n<tr><td><b>Filtro por valor pago:</b><br /><code>PaidValue gt \"1000\"</code></td></tr>\n<tr><td><b>Filtro por valor descontado:</b><br /><code>DiscountedValue lt \"5000\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"1\"</code></td></tr>\n<tr><td><b>Filtro por identificador do pedido do caso:</b><br /><code>CaseClaimId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador da garantia do caso:</b><br /><code>CaseGuaranteeId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "performances-get",
         "parameters": [
           {
@@ -4048,7 +5555,7 @@
           "Performance"
         ],
         "summary": "/performances/:id",
-        "description": "**Patch performance**<br />\nSomente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">paidValue</code> | Valor pago, número decimal |\n| <code style=\"white-space: nowrap\">discountedValue</code> | Valor abatido, número decimal |\n| <code style=\"white-space: nowrap\">discountedPercentage</code> | Percentual abatido, número decimal |\n| <code style=\"white-space: nowrap\">paymentDate</code> | Data do pagamento, no formato date-time (UTC) |\n| <code style=\"white-space: nowrap\">description</code> | Descrição do cumprimento |\n| <code style=\"white-space: nowrap\">status</code> | Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum, em maiúsculas) |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"paidValue\", \"value\": 1000.50 },\n  { \"op\": \"replace\", \"path\": \"discountedValue\", \"value\": 100 },\n  { \"op\": \"replace\", \"path\": \"discountedPercentage\", \"value\": 10 },\n  { \"op\": \"replace\", \"path\": \"paymentDate\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"description\", \"value\": \"<descricao>\" },\n  { \"op\": \"replace\", \"path\": \"status\", \"value\": \"ACTIVE\" }\n]\n```\n",
+        "description": "**Patch performance**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "performances-performance_id-patch",
         "parameters": [
           {
@@ -4071,6 +5578,74 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "paidValue": {
+                  "summary": "paidValue",
+                  "description": "Valor pago, número decimal",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "paidValue",
+                      "value": 1000.5
+                    }
+                  ]
+                },
+                "discountedValue": {
+                  "summary": "discountedValue",
+                  "description": "Valor abatido, número decimal",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "discountedValue",
+                      "value": 100
+                    }
+                  ]
+                },
+                "discountedPercentage": {
+                  "summary": "discountedPercentage",
+                  "description": "Percentual abatido, número decimal",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "discountedPercentage",
+                      "value": 10
+                    }
+                  ]
+                },
+                "paymentDate": {
+                  "summary": "paymentDate",
+                  "description": "Data do pagamento, no formato date-time (UTC)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "paymentDate",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "description": {
+                  "summary": "description",
+                  "description": "Descrição do cumprimento",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "description",
+                      "value": "<descricao>"
+                    }
+                  ]
+                },
+                "status": {
+                  "summary": "status",
+                  "description": "Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum, em maiúsculas)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "status",
+                      "value": "ACTIVE"
+                    }
+                  ]
                 }
               }
             }
@@ -4148,7 +5723,7 @@
           "Address"
         ],
         "summary": "/addresses",
-        "description": "**Fetch items paginated**<br />\nFiltros SCIM aceitos: `Id`, `Context`, `StreetAddress`, `StreetAddressNumber`, `ExtendedAddress`, `PostalCode`, `Locality.Name`, `Region.Name`, `Country.Name`\n",
+        "description": "**Fetch items paginated**<br />\nFiltros SCIM aceitos: `Id`, `Context`, `StreetAddress`, `StreetAddressNumber`, `ExtendedAddress`, `PostalCode`, `Locality.Name`, `Region.Name`, `Country.Name`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por contexto:</b><br /><code>Context eq \"CLIENT\"</code></td></tr>\n<tr><td><b>Filtro por logradouro:</b><br /><code>StreetAddress co \"street\"</code></td></tr>\n<tr><td><b>Filtro por número do endereço:</b><br /><code>StreetAddressNumber eq \"123\"</code></td></tr>\n<tr><td><b>Filtro por complemento:</b><br /><code>ExtendedAddress co \"complement\"</code></td></tr>\n<tr><td><b>Filtro por CEP:</b><br /><code>PostalCode eq \"12345000\"</code></td></tr>\n<tr><td><b>Filtro por cidade:</b><br /><code>Locality.Name co \"city\"</code></td></tr>\n<tr><td><b>Filtro por estado:</b><br /><code>Region.Name eq \"SP\"</code></td></tr>\n<tr><td><b>Filtro por país:</b><br /><code>Country.Name eq \"BR\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "addresses-get",
         "parameters": [
           {
@@ -4329,7 +5904,7 @@
           "Address"
         ],
         "summary": "/addresses/:id",
-        "description": "**Patch Address**<br />\nSomente as propriedades abaixo podem ser alteradas, com a operação `replace`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">streetAddress</code> | Logradouro |\n| <code style=\"white-space: nowrap\">streetAddressNumber</code> | Número do endereço |\n| <code style=\"white-space: nowrap\">extendedAddress</code> | Complemento |\n| <code style=\"white-space: nowrap\">type</code> | Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum) |\n| <code style=\"white-space: nowrap\">country</code> | País, enviado como texto (nome, código Alpha2/Alpha3 ou código numérico) |\n| <code style=\"white-space: nowrap\">region</code> | Estado, enviado como texto (nome ou sigla) |\n| <code style=\"white-space: nowrap\">locality</code> | Cidade, enviada como texto (nome ou código IBGE) |\n| <code style=\"white-space: nowrap\">postalCode</code> | CEP; somente os dígitos numéricos são gravados |\n| <code style=\"white-space: nowrap\">customFields</code> | Patch em campos customizados |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"streetAddress\", \"value\": \"<logradouro>\" },\n  { \"op\": \"replace\", \"path\": \"streetAddressNumber\", \"value\": \"<numero>\" },\n  { \"op\": \"replace\", \"path\": \"extendedAddress\", \"value\": \"<complemento>\" },\n  { \"op\": \"replace\", \"path\": \"type\", \"value\": \"HOME\" },\n  { \"op\": \"replace\", \"path\": \"country\", \"value\": \"BR\" },\n  { \"op\": \"replace\", \"path\": \"region\", \"value\": \"SP\" },\n  { \"op\": \"replace\", \"path\": \"locality\", \"value\": \"<localidade>\" },\n  { \"op\": \"replace\", \"path\": \"postalCode\", \"value\": \"<cep>\" },\n  { \"op\": \"replace\", \"path\": \"/customFields/<campo>\", \"value\": \"<valor>\" }\n]\n```\n",
+        "description": "**Patch Address**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "addresses-id-patch",
         "parameters": [
           {
@@ -4352,6 +5927,107 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "country": {
+                  "summary": "country",
+                  "description": "País, enviado como texto (nome, código Alpha2/Alpha3 ou código numérico)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "country",
+                      "value": "BR"
+                    }
+                  ]
+                },
+                "postalCode": {
+                  "summary": "postalCode",
+                  "description": "CEP; somente os dígitos numéricos são gravados",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "postalCode",
+                      "value": "<cep>"
+                    }
+                  ]
+                },
+                "streetAddress": {
+                  "summary": "streetAddress",
+                  "description": "Logradouro",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "streetAddress",
+                      "value": "<logradouro>"
+                    }
+                  ]
+                },
+                "streetAddressNumber": {
+                  "summary": "streetAddressNumber",
+                  "description": "Número do endereço",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "streetAddressNumber",
+                      "value": "<numero>"
+                    }
+                  ]
+                },
+                "locality": {
+                  "summary": "locality",
+                  "description": "Cidade, enviada como texto (nome ou código IBGE)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "locality",
+                      "value": "<localidade>"
+                    }
+                  ]
+                },
+                "region": {
+                  "summary": "region",
+                  "description": "Estado, enviado como texto (nome ou sigla)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "region",
+                      "value": "SP"
+                    }
+                  ]
+                },
+                "extendedAddress": {
+                  "summary": "extendedAddress",
+                  "description": "Complemento",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "extendedAddress",
+                      "value": "<complemento>"
+                    }
+                  ]
+                },
+                "type": {
+                  "summary": "type",
+                  "description": "Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "type",
+                      "value": "HOME"
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Patch em campos customizados",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "/customFields/<campo>",
+                      "value": "<valor>"
+                    }
+                  ]
                 }
               }
             }
@@ -4435,7 +6111,7 @@
           "Additional information"
         ],
         "summary": "/additionalInformations",
-        "description": "**Fetch items paginated**<br />\nFiltros SCIM aceitos: `Id`, `Name`, `FieldType`, `Status`, `IsMandatory`, `LinkType`\n",
+        "description": "**Fetch items paginated**<br />\nFiltros SCIM aceitos: `Id`, `Name`, `FieldType`, `Status`, `IsMandatory`, `LinkType`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtros por nome:</b><br /><code>Name co \"test\"</code><br /><code>Name eq \"Campo X\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"true\"</code></td></tr>\n<tr><td><b>Filtros por tipo de vínculo:</b><br /><code>LinkType eq \"CASE\"</code><br /><code>LinkType eq \"EMPLOYEE\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "additionalInformations-get",
         "parameters": [
           {
@@ -4616,7 +6292,7 @@
           "Additional information"
         ],
         "summary": "/additionalInformations/:id",
-        "description": "**Patch Additional Information**<br />\nSomente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">name</code> | Nome do dado complementar (texto) |\n| <code style=\"white-space: nowrap\">fieldSize</code> | Tamanho do campo (número inteiro) |\n| <code style=\"white-space: nowrap\">isMandatory</code> | Valores permitidos: `true` ou `false` |\n| <code style=\"white-space: nowrap\">status</code> | Valores permitidos: `true` ou `false` |\n| <code style=\"white-space: nowrap\">schema</code> | Schema JSON (texto) |\n| <code style=\"white-space: nowrap\">customFields</code> | Objeto com campos customizados |\n| <code style=\"white-space: nowrap\">linkType</code> | Valores permitidos: `CASE` ou `EMPLOYEE` (nome do enum) |\n| <code style=\"white-space: nowrap\">client</code> | Envie `{ \"id\": \"<uuid>\" }` |\n| <code style=\"white-space: nowrap\">clientGroups</code> | Lista de `{ \"id\": \"<uuid>\" }`. A lista enviada substitui a lista atual |\n| <code style=\"white-space: nowrap\">groups</code> | Lista de `{ \"id\": \"<uuid>\" }`. A lista enviada substitui a lista atual |\n| <code style=\"white-space: nowrap\">values</code> | Lista de textos. A lista enviada substitui a lista atual |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"name\", \"value\": \"<name>\" },\n  { \"op\": \"replace\", \"path\": \"fieldSize\", \"value\": 100 },\n  { \"op\": \"replace\", \"path\": \"isMandatory\", \"value\": true },\n  { \"op\": \"replace\", \"path\": \"status\", \"value\": true },\n  { \"op\": \"replace\", \"path\": \"schema\", \"value\": \"[]\" },\n  { \"op\": \"replace\", \"path\": \"customFields\", \"value\": { \"<key>\": \"<value>\" } },\n  { \"op\": \"replace\", \"path\": \"linkType\", \"value\": \"CASE\" },\n  { \"op\": \"replace\", \"path\": \"client\", \"value\": { \"id\": \"<client_unique_identifier>\" } },\n  { \"op\": \"replace\", \"path\": \"clientGroups\", \"value\": [{ \"id\": \"<client_group_unique_identifier>\" }] },\n  { \"op\": \"replace\", \"path\": \"groups\", \"value\": [{ \"id\": \"<group_unique_identifier>\" }] },\n  { \"op\": \"replace\", \"path\": \"values\", \"value\": [\"<value1>\", \"<value2>\"] }\n]\n```\n",
+        "description": "**Patch Additional Information**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "additionalInformations-id-patch",
         "parameters": [
           {
@@ -4639,6 +6315,144 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "name": {
+                  "summary": "name",
+                  "description": "Nome do dado complementar (texto)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name",
+                      "value": "<name>"
+                    }
+                  ]
+                },
+                "fieldSize": {
+                  "summary": "fieldSize",
+                  "description": "Tamanho do campo (número inteiro)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "fieldSize",
+                      "value": 100
+                    }
+                  ]
+                },
+                "isMandatory": {
+                  "summary": "isMandatory",
+                  "description": "Valores permitidos: `true` ou `false`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "isMandatory",
+                      "value": true
+                    }
+                  ]
+                },
+                "status": {
+                  "summary": "status",
+                  "description": "Valores permitidos: `true` ou `false`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "status",
+                      "value": true
+                    }
+                  ]
+                },
+                "schema": {
+                  "summary": "schema",
+                  "description": "Schema JSON (texto)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "schema",
+                      "value": "[]"
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Objeto com campos customizados",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "customFields",
+                      "value": {
+                        "<key>": "<value>"
+                      }
+                    }
+                  ]
+                },
+                "values": {
+                  "summary": "values",
+                  "description": "Lista de textos. A lista enviada substitui a lista atual",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "values",
+                      "value": [
+                        "<value1>",
+                        "<value2>"
+                      ]
+                    }
+                  ]
+                },
+                "linkType": {
+                  "summary": "linkType",
+                  "description": "Valores permitidos: `CASE` ou `EMPLOYEE` (nome do enum)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "linkType",
+                      "value": "CASE"
+                    }
+                  ]
+                },
+                "client": {
+                  "summary": "client",
+                  "description": "Envie um objeto com `id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "client",
+                      "value": {
+                        "id": "<client_unique_identifier>"
+                      }
+                    }
+                  ]
+                },
+                "clientGroups": {
+                  "summary": "clientGroups",
+                  "description": "Lista de objetos com `id`. A lista enviada substitui a lista atual",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "clientGroups",
+                      "value": [
+                        {
+                          "id": "<client_group_unique_identifier>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "groups": {
+                  "summary": "groups",
+                  "description": "Lista de objetos com `id`. A lista enviada substitui a lista atual",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "groups",
+                      "value": [
+                        {
+                          "id": "<group_unique_identifier>"
+                        }
+                      ]
+                    }
+                  ]
                 }
               }
             }
@@ -4722,7 +6536,7 @@
           "Additional information value"
         ],
         "summary": "/additionalInformationValues",
-        "description": "**Fetch items paginated**<br />\nValor de um dado complementar para um processo ou funcionário\n",
+        "description": "**Fetch items paginated**<br />\nValor de um dado complementar para um processo ou funcionário\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador do dado complementar:</b><br /><code>AdditionalInformationId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador do colaborador:</b><br /><code>EmployeeId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador do caso:</b><br /><code>CaseId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtros por valor:</b><br /><code>Value co \"term\"</code><br /><code>Value eq \"term\"</code></td></tr>\n<tr><td><b>Filtro por data de criação:</b><br /><code>CreatedAt gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por data da última alteração:</b><br /><code>UpdatedAt lt \"2026-01-01\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "additionalInformationValues-get",
         "parameters": [
           {
@@ -4903,7 +6717,7 @@
           "Additional information value"
         ],
         "summary": "/additionalInformationValues/:id",
-        "description": "**Patch Additional Information Value**<br />\nSomente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">value</code> | Valor (texto) |\n| <code style=\"white-space: nowrap\">customFields</code> | Valor de uma chave dos campos customizados, com o caminho `/customFields/<key>`. Valores permitidos: texto, número ou `true`/`false` |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"value\", \"value\": \"<value>\" },\n  { \"op\": \"replace\", \"path\": \"/customFields/<key>\", \"value\": \"<value>\" }\n]\n```\n",
+        "description": "**Patch Additional Information Value**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "additionalInformationValues-id-patch",
         "parameters": [
           {
@@ -4926,6 +6740,30 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "value": {
+                  "summary": "value",
+                  "description": "Valor (texto)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "value",
+                      "value": "<value>"
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Valor de uma chave dos campos customizados, com o caminho `/customFields/<key>`. Valores permitidos: texto, número ou `true`/`false`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "/customFields/<key>",
+                      "value": "<value>"
+                    }
+                  ]
                 }
               }
             }
@@ -5127,7 +6965,7 @@
           "Phase"
         ],
         "summary": "/phases",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"phase_name\"</code></td></tr>\n<tr><td><b>Filtro por tipo de caso:</b><br /><code>CaseType eq \"JUDICIAL_ESTADUAL\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"ACTIVE\"</code></td></tr>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "phases-get",
         "parameters": [
           {
@@ -5258,7 +7096,7 @@
           "Relief Statement"
         ],
         "summary": "/reliefStatements",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por pedido (ReliefStatement):</b><br /><code>ReliefStatement co \"term\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "reliefStatements-get",
         "parameters": [
           {
@@ -5389,7 +7227,7 @@
           "Product"
         ],
         "summary": "/products",
-        "description": "**Fetch items paginated**<br />\nValid filter properties: `Id`, `Name`, `ClientId`\n",
+        "description": "**Fetch items paginated**<br />\nValid filter properties: `Id`, `Name`, `ClientId`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"term\"</code></td></tr>\n<tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtros combinados:</b><br /><code>ClientId eq \"00000000-0000-0000-0000-000000000000\" or Name co \"term\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "products-get",
         "parameters": [
           {
@@ -5570,7 +7408,7 @@
           "Product"
         ],
         "summary": "/products/:id",
-        "description": "**Patch Product**<br />\nOnly the properties below can be patched, and only with the `replace` operation.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">productName</code> | Product name (string) |\n| <code style=\"white-space: nowrap\">clients</code> | Array of clients. Each item is a client guid or an object `{ \"id\": \"<uuid>\" }`. The array sent replaces the current clients |\n| <code style=\"white-space: nowrap\">customFields</code> | Object with custom fields |\n\nThe values in the example below are only examples of allowed values.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"productName\", \"value\": \"<product_name>\" },\n  { \"op\": \"replace\", \"path\": \"clients\", \"value\": [{ \"id\": \"<client_unique_identifier>\" }] },\n  { \"op\": \"replace\", \"path\": \"customFields\", \"value\": { \"<key>\": \"<value>\" } }\n]\n```\n",
+        "description": "**Patch Product**<br />\nOnly the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.\n",
         "operationId": "products-id-patch",
         "parameters": [
           {
@@ -5593,6 +7431,47 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "clients": {
+                  "summary": "clients",
+                  "description": "Array of clients. Each item is a client guid or an object with `id`. The array sent replaces the current clients",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "clients",
+                      "value": [
+                        {
+                          "id": "<client_unique_identifier>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "productName": {
+                  "summary": "productName",
+                  "description": "Product name (string)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "productName",
+                      "value": "<product_name>"
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Object with custom fields",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "customFields",
+                      "value": {
+                        "<key>": "<value>"
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -5676,7 +7555,7 @@
           "Subject Matter"
         ],
         "summary": "/subjectMatters",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"term\"</code></td></tr>\n<tr><td><b>Filtros por filhos:</b><br /><code>Children.CaseType eq \"JUDICIAL_ESTADUAL\"</code><br /><code>Children.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>Children.SubjectMatter co \"term\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "subjectMatters-get",
         "parameters": [
           {
@@ -5807,7 +7686,7 @@
           "Timesheet"
         ],
         "summary": "/timesheets",
-        "description": "**Fetch timesheets paginated**<br />\nFiltros SCIM aceitos: `Id`, `WorkDate`, `TaskCode`, `ActivityCode`, `CreatedAt`, `UpdatedAt`, `IsInvoiced`, `Owner.Id`, `ClientId`, `Area.Id`, `Type.Id`, `Case.Id`<br />\n`Area.Id` é a área do lançamento, não a do caso\n",
+        "description": "**Fetch timesheets paginated**<br />\nFiltros SCIM aceitos: `Id`, `WorkDate`, `TaskCode`, `ActivityCode`, `CreatedAt`, `UpdatedAt`, `IsInvoiced`, `Owner.Id`, `ClientId`, `Area.Id`, `Type.Id`, `Case.Id`<br />\n`Area.Id` é a área do lançamento, não a do caso\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por data de execução:</b><br /><code>WorkDate gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por código da tarefa:</b><br /><code>TaskCode eq \"P000\"</code></td></tr>\n<tr><td><b>Filtro por código da atividade:</b><br /><code>ActivityCode eq \"A100\"</code></td></tr>\n<tr><td><b>Filtro por data de criação:</b><br /><code>CreatedAt ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por data da última alteração:</b><br /><code>UpdatedAt le \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por faturamento:</b><br /><code>IsInvoiced eq \"true\"</code></td></tr>\n<tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por área:</b><br /><code>Area.Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por tipo:</b><br /><code>Type.Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "timesheets-get",
         "parameters": [
           {
@@ -6122,7 +8001,7 @@
           "Timesheet"
         ],
         "summary": "/timesheets/:id",
-        "description": "**Patch Timesheet**<br />\nSomente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">description</code> | Descrição do lançamento (texto) |\n| <code style=\"white-space: nowrap\">workDate</code> | Data do trabalho, em formato date-time em UTC |\n| <code style=\"white-space: nowrap\">timeSpent</code> | Tempo gasto, em minutos (número inteiro) |\n| <code style=\"white-space: nowrap\">taskCode</code> | Código da tarefa |\n| <code style=\"white-space: nowrap\">activityCode</code> | Código da atividade |\n| <code style=\"white-space: nowrap\">owner</code> | Responsável. Envie `{ \"Id\": \"<uuid>\" }` |\n| <code style=\"white-space: nowrap\">applicant</code> | Solicitante. Envie `{ \"Id\": \"<uuid>\" }` |\n| <code style=\"white-space: nowrap\">area</code> | Área. Envie `{ \"Id\": \"<uuid>\" }` |\n| <code style=\"white-space: nowrap\">type</code> | Classificação. Envie `{ \"Id\": \"<uuid>\" }` |\n\nOs valores do exemplo abaixo são apenas exemplos de valores permitidos.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"description\", \"value\": \"<description>\" },\n  { \"op\": \"replace\", \"path\": \"workDate\", \"value\": \"2025-01-01T12:00:00.000Z\" },\n  { \"op\": \"replace\", \"path\": \"timeSpent\", \"value\": 60 },\n  { \"op\": \"replace\", \"path\": \"taskCode\", \"value\": \"<task_code>\" },\n  { \"op\": \"replace\", \"path\": \"activityCode\", \"value\": \"<activity_code>\" },\n  { \"op\": \"replace\", \"path\": \"owner\", \"value\": { \"Id\": \"<owner_unique_identifier>\" } },\n  { \"op\": \"replace\", \"path\": \"applicant\", \"value\": { \"Id\": \"<applicant_unique_identifier>\" } },\n  { \"op\": \"replace\", \"path\": \"area\", \"value\": { \"Id\": \"<area_unique_identifier>\" } },\n  { \"op\": \"replace\", \"path\": \"type\", \"value\": { \"Id\": \"<type_unique_identifier>\" } }\n]\n```\n",
+        "description": "**Patch Timesheet**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "timesheets-id-patch",
         "parameters": [
           {
@@ -6145,6 +8024,115 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "type": {
+                  "summary": "type",
+                  "description": "Classificação. Envie um objeto com `Id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "type",
+                      "value": {
+                        "Id": "<type_unique_identifier>"
+                      }
+                    }
+                  ]
+                },
+                "area": {
+                  "summary": "area",
+                  "description": "Área. Envie um objeto com `Id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "area",
+                      "value": {
+                        "Id": "<area_unique_identifier>"
+                      }
+                    }
+                  ]
+                },
+                "owner": {
+                  "summary": "owner",
+                  "description": "Responsável. Envie um objeto com `Id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "owner",
+                      "value": {
+                        "Id": "<owner_unique_identifier>"
+                      }
+                    }
+                  ]
+                },
+                "workDate": {
+                  "summary": "workDate",
+                  "description": "Data do trabalho, em formato date-time em UTC",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "workDate",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "timeSpent": {
+                  "summary": "timeSpent",
+                  "description": "Tempo gasto, em minutos (número inteiro)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "timeSpent",
+                      "value": 60
+                    }
+                  ]
+                },
+                "taskCode": {
+                  "summary": "taskCode",
+                  "description": "Código da tarefa",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "taskCode",
+                      "value": "<task_code>"
+                    }
+                  ]
+                },
+                "activityCode": {
+                  "summary": "activityCode",
+                  "description": "Código da atividade",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "activityCode",
+                      "value": "<activity_code>"
+                    }
+                  ]
+                },
+                "applicant": {
+                  "summary": "applicant",
+                  "description": "Solicitante. Envie um objeto com `Id`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "applicant",
+                      "value": {
+                        "Id": "<applicant_unique_identifier>"
+                      }
+                    }
+                  ]
+                },
+                "description": {
+                  "summary": "description",
+                  "description": "Descrição do lançamento (texto)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "description",
+                      "value": "<description>"
+                    }
+                  ]
                 }
               }
             }
@@ -6228,7 +8216,7 @@
           "Court Order"
         ],
         "summary": "/courtorders",
-        "description": "**Fetch items paginated**<br />\nValid filter properties: `Id`, `Court`, `JurisdictionTitle`, `AdjudicatingCourt`, `Provider`, `SearchTerms`, `DateOfAvailability`, `PublicationDate`, `CaptureDate`, `Content`, `Region`, `CourtHouse`, `CourtLevel`, `CourtOrderCommunicationChannel`, `CourtSystem`, `CourtOrderServiceType`, `CourtOrderType`, `ExternalCnjId`, `CaseInfo.Id`, `CaseInfo.Title`, `Group.Id`, `Group.Name`, `Owner.Id`, `Owner.Name`, `EventType`, `Status`\n",
+        "description": "**Fetch items paginated**<br />\nValid filter properties: `Id`, `Court`, `JurisdictionTitle`, `AdjudicatingCourt`, `Provider`, `SearchTerms`, `DateOfAvailability`, `PublicationDate`, `CaptureDate`, `Content`, `Region`, `CourtHouse`, `CourtLevel`, `CourtOrderCommunicationChannel`, `CourtSystem`, `CourtOrderServiceType`, `CourtOrderType`, `ExternalCnjId`, `CaseInfo.Id`, `CaseInfo.Title`, `Group.Id`, `Group.Name`, `Owner.Id`, `Owner.Name`, `EventType`, `Status`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtros por tribunal:</b><br /><code>Court eq \"Teste\"</code><br /><code>Court co \"Tes\"</code><br /><code>Court eq \"null\"</code><br /><code>Court ne \"null\"</code></td></tr>\n<tr><td><b>Filtros por título da jurisdição:</b><br /><code>JurisdictionTitle eq \"Teste\"</code><br /><code>JurisdictionTitle co \"Tes\"</code></td></tr>\n<tr><td><b>Filtros por órgão julgador:</b><br /><code>AdjudicatingCourt eq \"Teste\"</code><br /><code>AdjudicatingCourt co \"Tes\"</code></td></tr>\n<tr><td><b>Filtro por provedor:</b><br /><code>Provider eq \"SOLUCIONARE\"</code></td></tr>\n<tr><td><b>Filtros por termos de busca:</b><br /><code>SearchTerms eq \"Teste\"</code><br /><code>SearchTerms co \"Tes\"</code></td></tr>\n<tr><td><b>Filtros por data de disponibilização:</b><br /><code>DateOfAvailability eq \"2026-01-01\"</code><br /><code>DateOfAvailability gt \"2026-01-01\"</code><br /><code>DateOfAvailability ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtros por data de publicação:</b><br /><code>PublicationDate eq \"2026-01-01\"</code><br /><code>PublicationDate gt \"2026-01-01\"</code><br /><code>PublicationDate ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtros por data de captura:</b><br /><code>CaptureDate eq \"2026-01-01\"</code><br /><code>CaptureDate gt \"2026-01-01\"</code><br /><code>CaptureDate ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtros por conteúdo:</b><br /><code>Content eq \"Teste\"</code><br /><code>Content co \"Tes\"</code></td></tr>\n<tr><td><b>Filtros por foro:</b><br /><code>CourtHouse eq \"Teste\"</code><br /><code>CourtHouse co \"Tes\"</code></td></tr>\n<tr><td><b>Filtro por nível do tribunal:</b><br /><code>CourtLevel eq \"PRIMEIRA_INSTANCIA\"</code></td></tr>\n<tr><td><b>Filtro por canal de comunicação:</b><br /><code>CourtOrderCommunicationChannel eq \"DIARIO_OFICIAL_ESTADUAL\"</code></td></tr>\n<tr><td><b>Filtros por sistema do tribunal:</b><br /><code>CourtSystem eq \"Teste\"</code><br /><code>CourtSystem co \"Tes\"</code></td></tr>\n<tr><td><b>Filtro por tipo de serviço:</b><br /><code>CourtOrderServiceType eq \"OFICIAL_DE_JUSTICA\"</code></td></tr>\n<tr><td><b>Filtro por tipo de court order:</b><br /><code>CourtOrderType eq \"DECISAO_MONOCRATICA\"</code></td></tr>\n<tr><td><b>Filtros por identificador CNJ externo:</b><br /><code>ExternalCnjId eq \"0000000000\"</code><br /><code>ExternalCnjId co \"0000000000\"</code></td></tr>\n<tr><td><b>Filtros por caso vinculado:</b><br /><code>CaseInfo.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>CaseInfo.Title eq \"Teste\"</code><br /><code>CaseInfo.Title co \"Tes\"</code><br /><code>CaseInfo.Id eq \"null\"</code><br /><code>CaseInfo.Id ne \"null\"</code><br /><code>CaseInfo.Id eq \"null\" AND Court ne \"null\"</code></td></tr>\n<tr><td><b>Filtros por tipo de evento:</b><br /><code>EventType eq \"EVENT_TYPE_BY_AI\"</code><br /><code>EventType co \"BY_AI\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"NOVA\"</code></td></tr>\n<tr><td><b>Filtros por área:</b><br /><code>Group.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>Group.Name eq \"Teste\"</code><br /><code>Group.Name co \"Tes\"</code><br /><code>Group.Id eq \"null\"</code></td></tr>\n<tr><td><b>Filtros por responsável:</b><br /><code>Owner.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>Owner.Name eq \"Teste\"</code><br /><code>Owner.Name co \"Tes\"</code><br /><code>Owner.Id ne \"null\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "api-v1-CourtOrders-get",
         "parameters": [
           {
@@ -6409,7 +8397,7 @@
           "Court Order"
         ],
         "summary": "/courtorders/:id",
-        "description": "**Patch Court Order**<br />\nThe court orders come from an external service, so only the properties below can be patched, and only with the `replace` operation.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">eventType</code> | Event type (string), filled by AI after the capture of the court order |\n| <code style=\"white-space: nowrap\">caseInfo</code> | Case linked to the court order. Send `{ \"id\": \"<case id>\" }` to link, or `null` to unlink |\n| <code style=\"white-space: nowrap\">status</code> | Court order status. Allowed values: `NOVA`, `VISUALIZADA` or `FINALIZADA` (enum name) |\n\nThe values in the example below are only examples of allowed values.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"eventType\", \"value\": \"<event_type>\" },\n  { \"op\": \"replace\", \"path\": \"caseInfo\", \"value\": { \"id\": \"<case_unique_identifier>\" } },\n  { \"op\": \"replace\", \"path\": \"status\", \"value\": \"FINALIZADA\" }\n]\n```\n",
+        "description": "**Patch Court Order**<br />\nThe court orders come from an external service, so only the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.\n",
         "operationId": "api-v1-CourtOrders-id-patch",
         "parameters": [
           {
@@ -6432,6 +8420,43 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "eventType": {
+                  "summary": "eventType",
+                  "description": "Event type (string), filled by AI after the capture of the court order",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "eventType",
+                      "value": "<event_type>"
+                    }
+                  ]
+                },
+                "caseInfo": {
+                  "summary": "caseInfo",
+                  "description": "Case linked to the court order. Send an object with `id` to link, or `null` to unlink",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "caseInfo",
+                      "value": {
+                        "id": "<case_unique_identifier>"
+                      }
+                    }
+                  ]
+                },
+                "status": {
+                  "summary": "status",
+                  "description": "Court order status. Allowed values: `NOVA`, `VISUALIZADA` or `FINALIZADA` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "status",
+                      "value": "FINALIZADA"
+                    }
+                  ]
                 }
               }
             }
@@ -6469,7 +8494,7 @@
           "Docket Entry"
         ],
         "summary": "Docket Entries",
-        "description": "**Fetch items paginated**",
+        "description": "**Fetch items paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por tribunal:</b><br /><code>Court co \"Tes\"</code></td></tr>\n<tr><td><b>Filtros por título da jurisdição:</b><br /><code>JurisdictionTitle eq \"Teste\"</code><br /><code>JurisdictionTitle co \"Tes\"</code></td></tr>\n<tr><td><b>Filtros por órgão julgador:</b><br /><code>AdjudicatingCourt eq \"Teste\"</code><br /><code>AdjudicatingCourt co \"Tes\"</code></td></tr>\n<tr><td><b>Filtro por provedor:</b><br /><code>Provider eq \"SOLUCIONARE\"</code></td></tr>\n<tr><td><b>Filtros por data de disponibilização:</b><br /><code>DateOfAvailability eq \"2026-01-01\"</code><br /><code>DateOfAvailability gt \"2026-01-01\"</code><br /><code>DateOfAvailability ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtros por data do andamento:</b><br /><code>DocketEntryDate eq \"2026-01-01\"</code><br /><code>DocketEntryDate gt \"2026-01-01\"</code><br /><code>DocketEntryDate ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtros por data de captura:</b><br /><code>CaptureDate eq \"2026-01-01\"</code><br /><code>CaptureDate gt \"2026-01-01\"</code><br /><code>CaptureDate ge \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtros por conteúdo:</b><br /><code>Content eq \"Teste\"</code><br /><code>Content co \"Tes\"</code></td></tr>\n<tr><td><b>Filtro por região:</b><br /><code>Region eq \"SP\"</code></td></tr>\n<tr><td><b>Filtro por foro:</b><br /><code>CourtHouse eq \"Teste\"</code></td></tr>\n<tr><td><b>Filtro por nível do tribunal:</b><br /><code>CourtLevel eq \"PRIMEIRA_INSTANCIA\"</code></td></tr>\n<tr><td><b>Filtro por sistema do tribunal:</b><br /><code>CourtSystem eq \"Teste\"</code></td></tr>\n<tr><td><b>Filtro por identificador CNJ externo:</b><br /><code>ExternalCnjId eq \"00000000000\"</code></td></tr>\n<tr><td><b>Filtros por tipo de evento:</b><br /><code>EventType eq \"EVENT_TYPE_BY_AI\"</code><br /><code>EventType co \"BY_AI\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "api-v1-DocketEntries-get",
         "parameters": [
           {
@@ -6650,7 +8675,7 @@
           "Docket Entry"
         ],
         "summary": "/docketEntries/:id",
-        "description": "**Patch Docket Entry**<br />\nThe docket entries come from an external service, so only the properties below can be patched, and only with the `replace` operation.\n\n| Property | Description |\n|---|---|\n| <code style=\"white-space: nowrap\">eventType</code> | Event type (string), filled by AI after the capture |\n| <code style=\"white-space: nowrap\">caseInfo</code> | Case linked to the docket entry. Send `{ \"id\": \"<case id>\" }` to link, or `null` to unlink |\n\nThe values in the example below are only examples of allowed values.\n\n```json\n[\n  { \"op\": \"replace\", \"path\": \"eventType\", \"value\": \"<event_type>\" },\n  { \"op\": \"replace\", \"path\": \"caseInfo\", \"value\": { \"id\": \"<case_unique_identifier>\" } }\n]\n```\n",
+        "description": "**Patch Docket Entry**<br />\nThe docket entries come from an external service, so only the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.\n",
         "operationId": "api-v1-DocketEntries-id-patch",
         "parameters": [
           {
@@ -6673,6 +8698,32 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "eventType": {
+                  "summary": "eventType",
+                  "description": "Event type (string), filled by AI after the capture",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "eventType",
+                      "value": "<event_type>"
+                    }
+                  ]
+                },
+                "caseInfo": {
+                  "summary": "caseInfo",
+                  "description": "Case linked to the docket entry. Send an object with `id` to link, or `null` to unlink",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "caseInfo",
+                      "value": {
+                        "id": "<case_unique_identifier>"
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -6756,7 +8807,7 @@
           "Decision Type"
         ],
         "summary": "/decisionTypes",
-        "description": "**Fetch decision types paginated**",
+        "description": "**Fetch decision types paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por instância:</b><br /><code>Instance eq \"1\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "decisionTypes-get",
         "parameters": [
           {
@@ -6832,7 +8883,7 @@
           "Judgement Content"
         ],
         "summary": "/judgementContents",
-        "description": "**Fetch judgement contents paginated**",
+        "description": "**Fetch judgement contents paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador do tipo de julgamento:</b><br /><code>TrialTypeId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "judgementContents-get",
         "parameters": [
           {
@@ -6908,7 +8959,7 @@
           "Procedural Matter"
         ],
         "summary": "/proceduralMatters",
-        "description": "**Fetch procedural matters paginated**",
+        "description": "**Fetch procedural matters paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "proceduralMatters-get",
         "parameters": [
           {
@@ -6984,7 +9035,7 @@
           "Remedy"
         ],
         "summary": "/remedies",
-        "description": "**Fetch remedies paginated**",
+        "description": "**Fetch remedies paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "remedies-get",
         "parameters": [
           {
@@ -7060,7 +9111,7 @@
           "Applicant"
         ],
         "summary": "/applicants",
-        "description": "**Fetch applicants paginated**<br />\nLists the active contacts flagged as applicant. Valid filter properties: `Id`, `Name`, `ClientId`<br />\nUse `ClientId eq \"<client_uuid>\"` to list the applicants of a client; without it, returns the applicants of all clients without repetition\n",
+        "description": "**Fetch applicants paginated**<br />\nLists the active contacts flagged as applicant. Valid filter properties: `Id`, `Name`, `ClientId`<br />\nUse `ClientId eq \"<client_uuid>\"` to list the applicants of a client; without it, returns the applicants of all clients without repetition\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Maria\"</code></td></tr>\n<tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "applicants-get",
         "parameters": [
           {
@@ -7136,7 +9187,7 @@
           "Trial Type"
         ],
         "summary": "/trialTypes",
-        "description": "**Fetch trial types paginated**",
+        "description": "**Fetch trial types paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador do tipo de decisão:</b><br /><code>DecisionTypeId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "trialTypes-get",
         "parameters": [
           {

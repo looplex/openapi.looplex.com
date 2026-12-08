@@ -3,29 +3,8 @@ tags:
 summary: "/entries/:id"
 description: |
   **Patch Entry**<br />
-  Only the properties below can be patched, and only with the `replace` operation.
+  Only the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">date</code> | Entry date, in date-time format |
-  | <code style="white-space: nowrap">classification</code> | Entry classification |
-  | <code style="white-space: nowrap">description</code> | Entry text |
-  | <code style="white-space: nowrap">isInternal</code> | Whether the entry is for internal use only. Allowed values: `true` or `false` |
-  | <code style="white-space: nowrap">classificationType</code> | Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name) |
-  | <code style="white-space: nowrap">customFields</code> | Custom fields. The `path` is `/customFields/<field>` and the `value` is a single value (string, number or boolean) |
-
-  The values in the example below are only examples of allowed values.
-
-  ```json
-  [
-    { "op": "replace", "path": "date", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "classification", "value": "<classification>" },
-    { "op": "replace", "path": "description", "value": "<description>" },
-    { "op": "replace", "path": "isInternal", "value": true },
-    { "op": "replace", "path": "classificationType", "value": "MANUAL" },
-    { "op": "replace", "path": "/customFields/<field>", "value": "<value>" }
-  ]
-  ```
 operationId: entries-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -39,6 +18,49 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        date:
+          summary: "date"
+          description: "Entry date, in date-time format"
+          value:
+            - op: replace
+              path: "date"
+              value: "2025-01-01T12:00:00.000Z"
+        classification:
+          summary: "classification"
+          description: "Entry classification"
+          value:
+            - op: replace
+              path: "classification"
+              value: "<classification>"
+        description:
+          summary: "description"
+          description: "Entry text"
+          value:
+            - op: replace
+              path: "description"
+              value: "<description>"
+        isInternal:
+          summary: "isInternal"
+          description: "Whether the entry is for internal use only. Allowed values: `true` or `false`"
+          value:
+            - op: replace
+              path: "isInternal"
+              value: true
+        classificationType:
+          summary: "classificationType"
+          description: "Allowed values: `TIMESHEET`, `COURT_NOTICES_AND_SERVICE`, `DOCKET_ENTRY`, `EMAIL`, `AUTOMATIC`, `MANUAL`, `ANALYZED_DOCUMENT` or `GENERATED_DOCUMENT` (enum name)"
+          value:
+            - op: replace
+              path: "classificationType"
+              value: "MANUAL"
+        customFields:
+          summary: "customFields"
+          description: "Custom fields. The `path` is `/customFields/<field>` and the `value` is a single value (string, number or boolean)"
+          value:
+            - op: replace
+              path: "/customFields/<field>"
+              value: "<value>"
 responses:
   "204":
     description: "No Content"

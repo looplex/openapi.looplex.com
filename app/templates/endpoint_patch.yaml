@@ -5,7 +5,9 @@ summary: "/{{TAG_NAME}}s/:id"
 # summary: {{TITLE}}
 
 description: |
-  **Patch {{TAG_NAME}} properties**<br/>
+  **Patch {{TAG_NAME}} properties**<br />
+  As propriedades listadas nos exemplos da requisição podem ser alteradas com a operação `replace`, exceto onde indicada outra operação. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
+
   **If you want to patch '_CustomFields_' property see** _<a href="/v2_case-management#tag/Custom-Fields">this link</a>_
 # description: {{DESCRIPTION}}
 
@@ -40,6 +42,15 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      # um exemplo por propriedade, na ordem em que aparecem no objeto (schema Get da entidade)
+      examples:
+        {{PROPERTY}}:
+          summary: "{{PROPERTY}}"
+          description: "{{PROPERTY_DESCRIPTION}}"
+          value:
+            - op: replace
+              path: "{{PROPERTY}}"
+              value: "<valor>"
 
 # http responses
 responses:

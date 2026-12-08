@@ -1,7 +1,19 @@
 tags:
   - Phase
 summary: "/phases"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "phase_name"</code></td></tr>
+  <tr><td><b>Filtro por tipo de caso:</b><br /><code>CaseType eq "JUDICIAL_ESTADUAL"</code></td></tr>
+  <tr><td><b>Filtro por situação:</b><br /><code>Status eq "ACTIVE"</code></td></tr>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: phases-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

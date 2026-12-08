@@ -3,39 +3,8 @@ tags:
 summary: "/additionalInformations/:id"
 description: |
   **Patch Additional Information**<br />
-  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">name</code> | Nome do dado complementar (texto) |
-  | <code style="white-space: nowrap">fieldSize</code> | Tamanho do campo (número inteiro) |
-  | <code style="white-space: nowrap">isMandatory</code> | Valores permitidos: `true` ou `false` |
-  | <code style="white-space: nowrap">status</code> | Valores permitidos: `true` ou `false` |
-  | <code style="white-space: nowrap">schema</code> | Schema JSON (texto) |
-  | <code style="white-space: nowrap">customFields</code> | Objeto com campos customizados |
-  | <code style="white-space: nowrap">linkType</code> | Valores permitidos: `CASE` ou `EMPLOYEE` (nome do enum) |
-  | <code style="white-space: nowrap">client</code> | Envie `{ "id": "<uuid>" }` |
-  | <code style="white-space: nowrap">clientGroups</code> | Lista de `{ "id": "<uuid>" }`. A lista enviada substitui a lista atual |
-  | <code style="white-space: nowrap">groups</code> | Lista de `{ "id": "<uuid>" }`. A lista enviada substitui a lista atual |
-  | <code style="white-space: nowrap">values</code> | Lista de textos. A lista enviada substitui a lista atual |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "name", "value": "<name>" },
-    { "op": "replace", "path": "fieldSize", "value": 100 },
-    { "op": "replace", "path": "isMandatory", "value": true },
-    { "op": "replace", "path": "status", "value": true },
-    { "op": "replace", "path": "schema", "value": "[]" },
-    { "op": "replace", "path": "customFields", "value": { "<key>": "<value>" } },
-    { "op": "replace", "path": "linkType", "value": "CASE" },
-    { "op": "replace", "path": "client", "value": { "id": "<client_unique_identifier>" } },
-    { "op": "replace", "path": "clientGroups", "value": [{ "id": "<client_group_unique_identifier>" }] },
-    { "op": "replace", "path": "groups", "value": [{ "id": "<group_unique_identifier>" }] },
-    { "op": "replace", "path": "values", "value": ["<value1>", "<value2>"] }
-  ]
-  ```
 operationId: additionalInformations-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -49,6 +18,84 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        name:
+          summary: "name"
+          description: "Nome do dado complementar (texto)"
+          value:
+            - op: replace
+              path: "name"
+              value: "<name>"
+        fieldSize:
+          summary: "fieldSize"
+          description: "Tamanho do campo (número inteiro)"
+          value:
+            - op: replace
+              path: "fieldSize"
+              value: 100
+        isMandatory:
+          summary: "isMandatory"
+          description: "Valores permitidos: `true` ou `false`"
+          value:
+            - op: replace
+              path: "isMandatory"
+              value: true
+        status:
+          summary: "status"
+          description: "Valores permitidos: `true` ou `false`"
+          value:
+            - op: replace
+              path: "status"
+              value: true
+        schema:
+          summary: "schema"
+          description: "Schema JSON (texto)"
+          value:
+            - op: replace
+              path: "schema"
+              value: "[]"
+        customFields:
+          summary: "customFields"
+          description: "Objeto com campos customizados"
+          value:
+            - op: replace
+              path: "customFields"
+              value: {"<key>":"<value>"}
+        values:
+          summary: "values"
+          description: "Lista de textos. A lista enviada substitui a lista atual"
+          value:
+            - op: replace
+              path: "values"
+              value: ["<value1>","<value2>"]
+        linkType:
+          summary: "linkType"
+          description: "Valores permitidos: `CASE` ou `EMPLOYEE` (nome do enum)"
+          value:
+            - op: replace
+              path: "linkType"
+              value: "CASE"
+        client:
+          summary: "client"
+          description: "Envie um objeto com `id`"
+          value:
+            - op: replace
+              path: "client"
+              value: {"id":"<client_unique_identifier>"}
+        clientGroups:
+          summary: "clientGroups"
+          description: "Lista de objetos com `id`. A lista enviada substitui a lista atual"
+          value:
+            - op: replace
+              path: "clientGroups"
+              value: [{"id":"<client_group_unique_identifier>"}]
+        groups:
+          summary: "groups"
+          description: "Lista de objetos com `id`. A lista enviada substitui a lista atual"
+          value:
+            - op: replace
+              path: "groups"
+              value: [{"id":"<group_unique_identifier>"}]
 responses:
   "204":
     description: "No Content"

@@ -3,37 +3,8 @@ tags:
 summary: "/clients/:id"
 description: |
   **Patch Client**<br />
-  Aplica operações de patch (RFC 6902) em um cliente. Somente as propriedades abaixo podem ser alteradas, com a operação `replace`.
+  Aplica operações de patch (RFC 6902) em um cliente. Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">name</code> | Nome do cliente |
-  | <code style="white-space: nowrap">nickName</code> | Apelido do cliente |
-  | <code style="white-space: nowrap">email</code> | E-mail do cliente |
-  | <code style="white-space: nowrap">website</code> | Site do cliente |
-  | <code style="white-space: nowrap">comments</code> | Comentários |
-  | <code style="white-space: nowrap">dob</code> | Data de nascimento, no formato date-time |
-  | <code style="white-space: nowrap">gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum). |
-  | <code style="white-space: nowrap">maritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum). |
-  | <code style="white-space: nowrap">identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |
-  | <code style="white-space: nowrap">customFields</code> | Patch em campos customizados |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "name", "value": "<nome>" },
-    { "op": "replace", "path": "nickName", "value": "<apelido>" },
-    { "op": "replace", "path": "email", "value": "<email>" },
-    { "op": "replace", "path": "website", "value": "<site>" },
-    { "op": "replace", "path": "comments", "value": "<comentarios>" },
-    { "op": "replace", "path": "dob", "value": "1990-01-01T00:00:00.000Z" },
-    { "op": "replace", "path": "gender", "value": "MALE" },
-    { "op": "replace", "path": "maritalStatus", "value": "SOLTEIRO" },
-    { "op": "replace", "path": "identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
-    { "op": "replace", "path": "/customFields/<campo>", "value": "<valor>" }
-  ]
-  ```
 operationId: clients-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -53,6 +24,77 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        name:
+          summary: "name"
+          description: "Nome do cliente"
+          value:
+            - op: replace
+              path: "name"
+              value: "<nome>"
+        nickName:
+          summary: "nickName"
+          description: "Apelido do cliente"
+          value:
+            - op: replace
+              path: "nickName"
+              value: "<apelido>"
+        email:
+          summary: "email"
+          description: "E-mail do cliente"
+          value:
+            - op: replace
+              path: "email"
+              value: "<email>"
+        website:
+          summary: "website"
+          description: "Site do cliente"
+          value:
+            - op: replace
+              path: "website"
+              value: "<site>"
+        comments:
+          summary: "comments"
+          description: "Comentários"
+          value:
+            - op: replace
+              path: "comments"
+              value: "<comentarios>"
+        dob:
+          summary: "dob"
+          description: "Data de nascimento, no formato date-time"
+          value:
+            - op: replace
+              path: "dob"
+              value: "1990-01-01T00:00:00.000Z"
+        gender:
+          summary: "gender"
+          description: "Valores permitidos: `FEMALE` ou `MALE` (nome do enum)."
+          value:
+            - op: replace
+              path: "gender"
+              value: "MALE"
+        maritalStatus:
+          summary: "maritalStatus"
+          description: "Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum)."
+          value:
+            - op: replace
+              path: "maritalStatus"
+              value: "SOLTEIRO"
+        identities:
+          summary: "identities"
+          description: "Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace`"
+          value:
+            - op: replace
+              path: "identities"
+              value: [{"IdentityProviderType":"CPF","Value":"<cpf>"}]
+        customFields:
+          summary: "customFields"
+          description: "Patch em campos customizados"
+          value:
+            - op: replace
+              path: "/customFields/<campo>"
+              value: "<valor>"
 responses:
   "204":
     description: "No Content"

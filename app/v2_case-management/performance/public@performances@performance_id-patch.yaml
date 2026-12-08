@@ -3,29 +3,8 @@ tags:
 summary: "/performances/:id"
 description: |
   **Patch performance**<br />
-  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">paidValue</code> | Valor pago, número decimal |
-  | <code style="white-space: nowrap">discountedValue</code> | Valor abatido, número decimal |
-  | <code style="white-space: nowrap">discountedPercentage</code> | Percentual abatido, número decimal |
-  | <code style="white-space: nowrap">paymentDate</code> | Data do pagamento, no formato date-time (UTC) |
-  | <code style="white-space: nowrap">description</code> | Descrição do cumprimento |
-  | <code style="white-space: nowrap">status</code> | Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum, em maiúsculas) |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "paidValue", "value": 1000.50 },
-    { "op": "replace", "path": "discountedValue", "value": 100 },
-    { "op": "replace", "path": "discountedPercentage", "value": 10 },
-    { "op": "replace", "path": "paymentDate", "value": "2025-01-01T12:00:00.000Z" },
-    { "op": "replace", "path": "description", "value": "<descricao>" },
-    { "op": "replace", "path": "status", "value": "ACTIVE" }
-  ]
-  ```
 operationId: performances-performance_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -39,6 +18,49 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        paidValue:
+          summary: "paidValue"
+          description: "Valor pago, número decimal"
+          value:
+            - op: replace
+              path: "paidValue"
+              value: 1000.5
+        discountedValue:
+          summary: "discountedValue"
+          description: "Valor abatido, número decimal"
+          value:
+            - op: replace
+              path: "discountedValue"
+              value: 100
+        discountedPercentage:
+          summary: "discountedPercentage"
+          description: "Percentual abatido, número decimal"
+          value:
+            - op: replace
+              path: "discountedPercentage"
+              value: 10
+        paymentDate:
+          summary: "paymentDate"
+          description: "Data do pagamento, no formato date-time (UTC)"
+          value:
+            - op: replace
+              path: "paymentDate"
+              value: "2025-01-01T12:00:00.000Z"
+        description:
+          summary: "description"
+          description: "Descrição do cumprimento"
+          value:
+            - op: replace
+              path: "description"
+              value: "<descricao>"
+        status:
+          summary: "status"
+          description: "Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum, em maiúsculas)"
+          value:
+            - op: replace
+              path: "status"
+              value: "ACTIVE"
 responses:
   "204":
     description: "No Content"

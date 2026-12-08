@@ -4,6 +4,22 @@ summary: "/addresses"
 description: |
   **Fetch items paginated**<br />
   Filtros SCIM aceitos: `Id`, `Context`, `StreetAddress`, `StreetAddressNumber`, `ExtendedAddress`, `PostalCode`, `Locality.Name`, `Region.Name`, `Country.Name`
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por contexto:</b><br /><code>Context eq "CLIENT"</code></td></tr>
+  <tr><td><b>Filtro por logradouro:</b><br /><code>StreetAddress co "street"</code></td></tr>
+  <tr><td><b>Filtro por número do endereço:</b><br /><code>StreetAddressNumber eq "123"</code></td></tr>
+  <tr><td><b>Filtro por complemento:</b><br /><code>ExtendedAddress co "complement"</code></td></tr>
+  <tr><td><b>Filtro por CEP:</b><br /><code>PostalCode eq "12345000"</code></td></tr>
+  <tr><td><b>Filtro por cidade:</b><br /><code>Locality.Name co "city"</code></td></tr>
+  <tr><td><b>Filtro por estado:</b><br /><code>Region.Name eq "SP"</code></td></tr>
+  <tr><td><b>Filtro por país:</b><br /><code>Country.Name eq "BR"</code></td></tr>
+  </table>
+
+  </details>
 operationId: addresses-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

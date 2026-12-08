@@ -1,7 +1,17 @@
 tags:
   - Relief Statement
 summary: "/reliefStatements"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por pedido (ReliefStatement):</b><br /><code>ReliefStatement co "term"</code></td></tr>
+  </table>
+
+  </details>
 operationId: reliefStatements-get
 parameters:
   - $ref: ../../../app/parameters/common/OcpApimSubscriptionKey.yaml

@@ -1,7 +1,18 @@
 tags:
   - Claim
 summary: "/claims"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador do caso:</b><br /><code>CaseId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por identificador legado do pedido:</b><br /><code>ClaimLegacyId eq 0</code></td></tr>
+  <tr><td><b>Filtros combinados:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000" and CaseId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: claims-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

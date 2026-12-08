@@ -4,6 +4,20 @@ summary: "/additionalInformationValues"
 description: |
   **Fetch items paginated**<br />
   Valor de um dado complementar para um processo ou funcionário
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por identificador do dado complementar:</b><br /><code>AdditionalInformationId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por identificador do colaborador:</b><br /><code>EmployeeId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por identificador do caso:</b><br /><code>CaseId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtros por valor:</b><br /><code>Value co "term"</code><br /><code>Value eq "term"</code></td></tr>
+  <tr><td><b>Filtro por data de criação:</b><br /><code>CreatedAt gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por data da última alteração:</b><br /><code>UpdatedAt lt "2026-01-01"</code></td></tr>
+  </table>
+
+  </details>
 operationId: additionalInformationValues-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

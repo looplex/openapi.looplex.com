@@ -199,7 +199,7 @@
           "Tasks"
         ],
         "summary": "/tasks",
-        "description": "**Fetch tasks paginated**\n",
+        "description": "**Fetch tasks paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por tipo da tarefa:</b><br /><code>Data.Type eq \"MEETING\"</code></td></tr>\n<tr><td><b>Filtro por título da tarefa:</b><br /><code>Data.Title co \"prazo\"</code></td></tr>\n<tr><td><b>Filtro por descrição da tarefa:</b><br /><code>Data.Description co \"prazo\"</code></td></tr>\n<tr><td><b>Filtro por data de início:</b><br /><code>Data.StartDate ge \"2026-01-01T12:00:00.000Z\"</code></td></tr>\n<tr><td><b>Filtro por data de vencimento:</b><br /><code>Data.DueDate ge \"2026-01-10T20:00:00.000Z\"</code></td></tr>\n<tr><td><b>Filtro por caso:</b><br /><code>Data.Case.Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por situação da tarefa:</b><br /><code>Data.Status eq \"OPENED\"</code></td></tr>\n<tr><td><b>Filtros por responsável:</b><br /><code>Data.Owner.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>Data.Owner.Name co \"Fabio\"</code></td></tr>\n<tr><td><b>Filtro por código da atividade:</b><br /><code>Data.ActivityCode eq \"A101\"</code></td></tr>\n<tr><td><b>Filtro por código da tarefa:</b><br /><code>Data.TaskCode eq \"P100\"</code></td></tr>\n<tr><td><b>Filtro por data de conclusão:</b><br /><code>Data.CompletedAt lt \"2026-01-01T03:00:00.000Z\"</code></td></tr>\n<tr><td><b>Filtro por data de criação:</b><br /><code>Meta.Created gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por data da última alteração:</b><br /><code>Meta.LastModified gt \"2026-02-01\"</code></td></tr>\n<tr><td><b>Filtros por quem concluiu:</b><br /><code>Data.CompletedBy.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>Data.CompletedBy.Name co \"Fabio\"</code></td></tr>\n<tr><td><b>Filtros por quem criou:</b><br /><code>Data.CreatedBy.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>Data.CreatedBy.Name co \"Fabio\"</code></td></tr>\n<tr><td><b>Filtro por modelo de tarefa:</b><br /><code>Data.TaskTemplate.Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por link da entrevista:</b><br /><code>Data.InterviewLink eq \"https://entrevista.looplex.com/abc\"</code></td></tr>\n<tr><td><b>Filtro por subtipo da tarefa:</b><br /><code>Data.SubType eq \"SUBTASK\"</code></td></tr>\n<tr><td><b>Filtros por prioridade:</b><br /><code>Data.Priority eq \"HIGH\"</code><br /><code>Data.Priority eq \"LOW\"</code><br /><code>Data.Priority eq \"high\"</code><br /><code>Data.Priority eq \"MEDIUM\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "tasks-get",
         "parameters": [
           {
@@ -503,7 +503,6 @@
       "TipoDePush": {
         "title": "TipoDePush",
         "type": "string",
-        "example": "ANDAMENTO",
         "description": "PUBLICACAO<br/>\nANDAMENTO<br/>\n"
       },
       "PushFlattenGet": {

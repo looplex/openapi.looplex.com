@@ -5,6 +5,27 @@ description: |
   **Fetch items paginated**<br />
   Valid filter properties: `Id`, `Name`, `NickName`, `Dob`, `Gender`, `MaritalStatus`, `Occupation`, `AdmissionDate`, `DemissionDate`, `Status`, `Role`, `Emails.Value`, `ExternalServiceProviderId`, `CompanyId`, `Affiliation.Id`, `Affiliation.Name`, `Affiliation.Document`, `Affiliation.Email`<br />
   Collaborators of the law office itself (no provider or company): `Affiliation.Id eq "null"` (`null` must be quoted; `pr` is not supported).
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "Fab"</code></td></tr>
+  <tr><td><b>Filtro por apelido:</b><br /><code>NickName co "Fab"</code></td></tr>
+  <tr><td><b>Filtro por data de nascimento:</b><br /><code>Dob gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por gênero:</b><br /><code>Gender eq "MALE"</code></td></tr>
+  <tr><td><b>Filtro por estado civil:</b><br /><code>MaritalStatus eq "SOLTEIRO"</code></td></tr>
+  <tr><td><b>Filtro por ocupação:</b><br /><code>Occupation co "Advogado"</code></td></tr>
+  <tr><td><b>Filtro por e-mails:</b><br /><code>Emails.Value eq "fab@looplex.com.br"</code></td></tr>
+  <tr><td><b>Filtro por data de admissão:</b><br /><code>AdmissionDate gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por data de demissão:</b><br /><code>DemissionDate gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por vínculo empregatício:</b><br /><code>Role eq "CLT"</code></td></tr>
+  <tr><td><b>Filtro por identificador do fornecedor externo:</b><br /><code>ExternalServiceProviderId eq "C37F443E-F36B-1410-82E6-004B235F5E65"</code></td></tr>
+  <tr><td><b>Filtro por identificador da empresa:</b><br /><code>CompanyId eq "DF28BF3E-F36B-1410-82E6-004B235F5E65"</code></td></tr>
+  <tr><td><b>Filtros por afiliação:</b><br /><code>Affiliation.Id eq "null"</code><br /><code>Affiliation.Name co "Metlife"</code><br /><code>Affiliation.Document eq "92267951000140"</code><br /><code>Affiliation.Email eq "contato@fornecedor.com.br"</code></td></tr>
+  </table>
+
+  </details>
 operationId: collaborators-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

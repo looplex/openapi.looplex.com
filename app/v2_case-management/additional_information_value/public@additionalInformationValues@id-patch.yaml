@@ -3,21 +3,8 @@ tags:
 summary: "/additionalInformationValues/:id"
 description: |
   **Patch Additional Information Value**<br />
-  Somente as propriedades abaixo podem ser alteradas, e somente com a operação `replace`.
+  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">value</code> | Valor (texto) |
-  | <code style="white-space: nowrap">customFields</code> | Valor de uma chave dos campos customizados, com o caminho `/customFields/<key>`. Valores permitidos: texto, número ou `true`/`false` |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "value", "value": "<value>" },
-    { "op": "replace", "path": "/customFields/<key>", "value": "<value>" }
-  ]
-  ```
 operationId: additionalInformationValues-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -31,6 +18,21 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        value:
+          summary: "value"
+          description: "Valor (texto)"
+          value:
+            - op: replace
+              path: "value"
+              value: "<value>"
+        customFields:
+          summary: "customFields"
+          description: "Valor de uma chave dos campos customizados, com o caminho `/customFields/<key>`. Valores permitidos: texto, número ou `true`/`false`"
+          value:
+            - op: replace
+              path: "/customFields/<key>"
+              value: "<value>"
 responses:
   "204":
     description: "No Content"

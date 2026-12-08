@@ -1,7 +1,19 @@
 tags:
   - Case Group
 summary: "/caseGroups"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "group_name"</code></td></tr>
+  <tr><td><b>Filtro por situação:</b><br /><code>Status eq "ACTIVE"</code></td></tr>
+  <tr><td><b>Filtros por colaboradores:</b><br /><code>Collaborators[Id eq "00000000-0000-0000-0000-000000000000"]</code><br /><code>Collaborators[Id eq "00000000-0000-0000-0000-000000000000" and IsDefault eq "true"]</code></td></tr>
+  </table>
+
+  </details>
 operationId: caseGroups-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

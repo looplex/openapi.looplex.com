@@ -4,6 +4,17 @@ summary: "/additionalInformations"
 description: |
   **Fetch items paginated**<br />
   Filtros SCIM aceitos: `Id`, `Name`, `FieldType`, `Status`, `IsMandatory`, `LinkType`
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtros por nome:</b><br /><code>Name co "test"</code><br /><code>Name eq "Campo X"</code></td></tr>
+  <tr><td><b>Filtro por situação:</b><br /><code>Status eq "true"</code></td></tr>
+  <tr><td><b>Filtros por tipo de vínculo:</b><br /><code>LinkType eq "CASE"</code><br /><code>LinkType eq "EMPLOYEE"</code></td></tr>
+  </table>
+
+  </details>
 operationId: additionalInformations-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

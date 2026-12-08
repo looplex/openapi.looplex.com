@@ -1,7 +1,22 @@
 tags:
   - Client
 summary: "/clients"
-description: "**Fetch clients paginated**"
+description: |
+  **Fetch clients paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtros por nome:</b><br /><code>Name co "Fab"</code><br /><code>Name eq "Fabio"</code></td></tr>
+  <tr><td><b>Filtros por apelido:</b><br /><code>NickName co "Fab"</code><br /><code>NickName eq "Fabio"</code></td></tr>
+  <tr><td><b>Filtro por situação:</b><br /><code>Status eq "ACTIVE"</code></td></tr>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por tipo:</b><br /><code>Type eq "NATURAL_PERSON"</code></td></tr>
+  <tr><td><b>Filtro por gênero:</b><br /><code>Gender eq "MALE"</code></td></tr>
+  <tr><td><b>Filtro por estado civil:</b><br /><code>MaritalStatus eq "SOLTEIRO"</code></td></tr>
+  </table>
+
+  </details>
 operationId: clients-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

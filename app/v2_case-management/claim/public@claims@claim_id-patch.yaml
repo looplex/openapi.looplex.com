@@ -3,45 +3,7 @@ tags:
 summary: "/claims/:id"
 description: |
   **Patch Claim**<br />
-  Only the properties below can be patched, and only with the `replace` operation.
-
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">effectiveDate</code> | Effective date, in date format |
-  | <code style="white-space: nowrap">dueDate</code> | Due date, in date format |
-  | <code style="white-space: nowrap">foreseenValue</code> | Foreseen value, as a decimal number |
-  | <code style="white-space: nowrap">contingencyValue</code> | Contingency value, as a decimal number |
-  | <code style="white-space: nowrap">subjectMatter</code> | Subject matter of the claim, as text |
-  | <code style="white-space: nowrap">reliefStatement</code> | Relief statement, as text |
-  | <code style="white-space: nowrap">remedyType</code> | Allowed values: `DANOS_MORAIS`, `DANOS_MATERIAIS`, `OBRIGACAO_DE_FAZER`, `DECLARATORIA`, `ENTREGA_DE_PRODUTOS_E_SERVICOS` or `MANDATO` (enum name) |
-  | <code style="white-space: nowrap">liquidated</code> | Whether the claim is liquidated. Allowed values: `true` or `false` |
-  | <code style="white-space: nowrap">provisionalRelief</code> | Allowed values: `URGENCIA_SATISFATIVA` or `EVIDENCIA_SATISFATIVA` (enum name) |
-  | <code style="white-space: nowrap">status</code> | Allowed values: `PROCEDENTE`, `PARCIALMENTE_PROCEDENTE`, `IMPROCEDENTE`, `ACORDO`, `PRESCRICAO_OU_DECADENCIA`, `LITISPENDENCIA_COISA_JULGADA_PEREMPCAO`, `ILEGITIMIDADE` or `DESISTENCIA` (enum name) |
-  | <code style="white-space: nowrap">againstPosition</code> | Allowed values: `ACTIVE`, `PASSIVE` or `THIRD_PARTY` (enum name) |
-  | <code style="white-space: nowrap">participants</code> | Array of participant ids (uuid) |
-  | <code style="white-space: nowrap">recurrence</code> | Allowed values: `SEM_RECORRENCIA`, `DIARIA`, `SEMANAL`, `MENSAL` or `ANUAL` (enum name) |
-  | <code style="white-space: nowrap">riskClassification</code> | Allowed values: `PROBABLE`, `POSSIBLE` or `REMOTE` (enum name) |
-
-  The values in the example below are only examples of allowed values.
-
-  ```json
-  [
-    { "op": "replace", "path": "effectiveDate", "value": "2025-01-01" },
-    { "op": "replace", "path": "dueDate", "value": "2025-12-31" },
-    { "op": "replace", "path": "foreseenValue", "value": 1000.50 },
-    { "op": "replace", "path": "contingencyValue", "value": 500 },
-    { "op": "replace", "path": "subjectMatter", "value": "<subject_matter>" },
-    { "op": "replace", "path": "reliefStatement", "value": "<relief_statement>" },
-    { "op": "replace", "path": "remedyType", "value": "DANOS_MORAIS" },
-    { "op": "replace", "path": "liquidated", "value": true },
-    { "op": "replace", "path": "provisionalRelief", "value": "URGENCIA_SATISFATIVA" },
-    { "op": "replace", "path": "status", "value": "PROCEDENTE" },
-    { "op": "replace", "path": "againstPosition", "value": "PASSIVE" },
-    { "op": "replace", "path": "participants", "value": ["<participant_uuid>"] },
-    { "op": "replace", "path": "recurrence", "value": "MENSAL" },
-    { "op": "replace", "path": "riskClassification", "value": "PROBABLE" }
-  ]
-  ```
+  Only the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.
 
   **If you want to patch '_customFields_' property see** _<a href="/v2_case-management#tag/Custom-Fields">this link</a>_
 operationId: claims-claim_id-patch
@@ -57,6 +19,105 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        subjectMatter:
+          summary: "subjectMatter"
+          description: "Subject matter of the claim, as text"
+          value:
+            - op: replace
+              path: "subjectMatter"
+              value: "<subject_matter>"
+        reliefStatement:
+          summary: "reliefStatement"
+          description: "Relief statement, as text"
+          value:
+            - op: replace
+              path: "reliefStatement"
+              value: "<relief_statement>"
+        remedyType:
+          summary: "remedyType"
+          description: "Allowed values: `DANOS_MORAIS`, `DANOS_MATERIAIS`, `OBRIGACAO_DE_FAZER`, `DECLARATORIA`, `ENTREGA_DE_PRODUTOS_E_SERVICOS` or `MANDATO` (enum name)"
+          value:
+            - op: replace
+              path: "remedyType"
+              value: "DANOS_MORAIS"
+        provisionalRelief:
+          summary: "provisionalRelief"
+          description: "Allowed values: `URGENCIA_SATISFATIVA` or `EVIDENCIA_SATISFATIVA` (enum name)"
+          value:
+            - op: replace
+              path: "provisionalRelief"
+              value: "URGENCIA_SATISFATIVA"
+        againstPosition:
+          summary: "againstPosition"
+          description: "Allowed values: `ACTIVE`, `PASSIVE` or `THIRD_PARTY` (enum name)"
+          value:
+            - op: replace
+              path: "againstPosition"
+              value: "PASSIVE"
+        participants:
+          summary: "participants"
+          description: "Array of participant ids (uuid)"
+          value:
+            - op: replace
+              path: "participants"
+              value: ["<participant_uuid>"]
+        riskClassification:
+          summary: "riskClassification"
+          description: "Allowed values: `PROBABLE`, `POSSIBLE` or `REMOTE` (enum name)"
+          value:
+            - op: replace
+              path: "riskClassification"
+              value: "PROBABLE"
+        foreseenValue:
+          summary: "foreseenValue"
+          description: "Foreseen value, as a decimal number"
+          value:
+            - op: replace
+              path: "foreseenValue"
+              value: 1000.5
+        contingencyValue:
+          summary: "contingencyValue"
+          description: "Contingency value, as a decimal number"
+          value:
+            - op: replace
+              path: "contingencyValue"
+              value: 500
+        liquidated:
+          summary: "liquidated"
+          description: "Whether the claim is liquidated. Allowed values: `true` or `false`"
+          value:
+            - op: replace
+              path: "liquidated"
+              value: true
+        effectiveDate:
+          summary: "effectiveDate"
+          description: "Effective date, in date format"
+          value:
+            - op: replace
+              path: "effectiveDate"
+              value: "2025-01-01"
+        dueDate:
+          summary: "dueDate"
+          description: "Due date, in date format"
+          value:
+            - op: replace
+              path: "dueDate"
+              value: "2025-12-31"
+        recurrence:
+          summary: "recurrence"
+          description: "Allowed values: `SEM_RECORRENCIA`, `DIARIA`, `SEMANAL`, `MENSAL` or `ANUAL` (enum name)"
+          value:
+            - op: replace
+              path: "recurrence"
+              value: "MENSAL"
+        status:
+          summary: "status"
+          description: "Allowed values: `PROCEDENTE`, `PARCIALMENTE_PROCEDENTE`, `IMPROCEDENTE`, `ACORDO`, `PRESCRICAO_OU_DECADENCIA`, `LITISPENDENCIA_COISA_JULGADA_PEREMPCAO`, `ILEGITIMIDADE` or `DESISTENCIA` (enum name)"
+          value:
+            - op: replace
+              path: "status"
+              value: "PROCEDENTE"
 responses:
   "204":
     description: "No Content"

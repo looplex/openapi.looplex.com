@@ -3,23 +3,8 @@ tags:
 summary: "/products/:id"
 description: |
   **Patch Product**<br />
-  Only the properties below can be patched, and only with the `replace` operation.
+  Only the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">productName</code> | Product name (string) |
-  | <code style="white-space: nowrap">clients</code> | Array of clients. Each item is a client guid or an object `{ "id": "<uuid>" }`. The array sent replaces the current clients |
-  | <code style="white-space: nowrap">customFields</code> | Object with custom fields |
-
-  The values in the example below are only examples of allowed values.
-
-  ```json
-  [
-    { "op": "replace", "path": "productName", "value": "<product_name>" },
-    { "op": "replace", "path": "clients", "value": [{ "id": "<client_unique_identifier>" }] },
-    { "op": "replace", "path": "customFields", "value": { "<key>": "<value>" } }
-  ]
-  ```
 operationId: products-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -33,6 +18,28 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        clients:
+          summary: "clients"
+          description: "Array of clients. Each item is a client guid or an object with `id`. The array sent replaces the current clients"
+          value:
+            - op: replace
+              path: "clients"
+              value: [{"id":"<client_unique_identifier>"}]
+        productName:
+          summary: "productName"
+          description: "Product name (string)"
+          value:
+            - op: replace
+              path: "productName"
+              value: "<product_name>"
+        customFields:
+          summary: "customFields"
+          description: "Object with custom fields"
+          value:
+            - op: replace
+              path: "customFields"
+              value: {"<key>":"<value>"}
 responses:
   "204":
     description: "No Content"

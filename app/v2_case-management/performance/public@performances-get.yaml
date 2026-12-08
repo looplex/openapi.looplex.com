@@ -6,6 +6,21 @@ description: |
   `O filtro é obrigatório`: a listagem sem filter retorna erro (USP_performance_pquery).<br />
   **Atributos filtráveis:** Id, PaidValue, DiscountedValue, DiscountedPercentage, PaymentDate, Description, Status, CreatedAt, CaseClaimId, CaseGuaranteeId<br />
   **e.g:** CaseClaimId eq "<case_claim_id>"
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por data de pagamento:</b><br /><code>PaymentDate gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por descrição:</b><br /><code>Description co "term"</code></td></tr>
+  <tr><td><b>Filtro por valor pago:</b><br /><code>PaidValue gt "1000"</code></td></tr>
+  <tr><td><b>Filtro por valor descontado:</b><br /><code>DiscountedValue lt "5000"</code></td></tr>
+  <tr><td><b>Filtro por situação:</b><br /><code>Status eq "1"</code></td></tr>
+  <tr><td><b>Filtro por identificador do pedido do caso:</b><br /><code>CaseClaimId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por identificador da garantia do caso:</b><br /><code>CaseGuaranteeId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: performances-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

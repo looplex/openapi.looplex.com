@@ -5,6 +5,20 @@ description: |
   **Fetch items paginated**<br />
   **Atributos filtráveis:** Id, Type, Date, TransferredTo, Justification, Value, RemainingBalance, AlvaraStatus, GuaranteeId<br />
   **e.g:** GuaranteeId eq "<case_guarantee_id>"
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por data da movimentação:</b><br /><code>Date gt "2026-01-01"</code></td></tr>
+  <tr><td><b>Filtro por destino da transferência:</b><br /><code>TransferredTo co "term"</code></td></tr>
+  <tr><td><b>Filtro por justificativa:</b><br /><code>Justification co "term"</code></td></tr>
+  <tr><td><b>Filtro por valor:</b><br /><code>Value gt "1000"</code></td></tr>
+  <tr><td><b>Filtro por saldo remanescente:</b><br /><code>RemainingBalance lt "5000"</code></td></tr>
+  <tr><td><b>Filtro por identificador da garantia:</b><br /><code>GuaranteeId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
 operationId: caseGuaranteeMovements-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

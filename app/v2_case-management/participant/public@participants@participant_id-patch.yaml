@@ -3,43 +3,8 @@ tags:
 summary: "/participants/:id"
 description: |
   **Patch Participant**<br />
-  Aplica operações de patch (RFC 6902) em uma parte. As propriedades abaixo podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações.
+  Aplica operações de patch (RFC 6902) em uma parte. As propriedades listadas nos exemplos da requisição podem ser alteradas com a operação `replace`, exceto onde indicadas outras operações. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">name</code> | Nome da parte |
-  | <code style="white-space: nowrap">nickName</code> | Apelido da parte |
-  | <code style="white-space: nowrap">lawyerOffice</code> | Escritório de advocacia |
-  | <code style="white-space: nowrap">nationality</code> | Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país |
-  | <code style="white-space: nowrap">dob</code> | Data de nascimento, no formato date-time |
-  | <code style="white-space: nowrap">gender</code> | Valores permitidos: `FEMALE` ou `MALE` (nome do enum) |
-  | <code style="white-space: nowrap">maritalStatus</code> | Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum) |
-  | <code style="white-space: nowrap">addresses</code> | Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`. |
-  | <code style="white-space: nowrap">addresses/{id}</code> | Remove o endereço com o `id` (UUID) informado. Operação: `remove` |
-  | <code style="white-space: nowrap">phoneNumbers</code> | Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`. |
-  | <code style="white-space: nowrap">phoneNumbers/{id}</code> | Remove o telefone com o `id` (UUID) informado. Operação: `remove` |
-  | <code style="white-space: nowrap">identities</code> | Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace` |
-  | <code style="white-space: nowrap">customFields</code> | Patch em campos customizados |
-
-  Os valores do exemplo abaixo são apenas exemplos de valores permitidos.
-
-  ```json
-  [
-    { "op": "replace", "path": "name", "value": "<nome>" },
-    { "op": "replace", "path": "nickName", "value": "<apelido>" },
-    { "op": "replace", "path": "lawyerOffice", "value": "<escritorio>" },
-    { "op": "replace", "path": "nationality", "value": "<nacionalidade>" },
-    { "op": "replace", "path": "dob", "value": "1990-01-01T00:00:00.000Z" },
-    { "op": "replace", "path": "gender", "value": "MALE" },
-    { "op": "replace", "path": "maritalStatus", "value": "SOLTEIRO" },
-    { "op": "replace", "path": "addresses", "value": [ { "StreetAddress": "<logradouro>", "Type": "HOME" } ] },
-    { "op": "remove", "path": "addresses/<uuid>" },
-    { "op": "add", "path": "phoneNumbers", "value": [ { "Type": "mobile", "Value": "<telefone>" } ] },
-    { "op": "remove", "path": "phoneNumbers/<uuid>" },
-    { "op": "replace", "path": "identities", "value": [ { "IdentityProviderType": "CPF", "Value": "<cpf>" } ] },
-    { "op": "replace", "path": "/customFields/<campo>", "value": "<valor>" }
-  ]
-  ```
 operationId: participants-participant_id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -53,6 +18,96 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        name:
+          summary: "name"
+          description: "Nome da parte"
+          value:
+            - op: replace
+              path: "name"
+              value: "<nome>"
+        nickName:
+          summary: "nickName"
+          description: "Apelido da parte"
+          value:
+            - op: replace
+              path: "nickName"
+              value: "<apelido>"
+        lawyerOffice:
+          summary: "lawyerOffice"
+          description: "Escritório de advocacia"
+          value:
+            - op: replace
+              path: "lawyerOffice"
+              value: "<escritorio>"
+        addresses:
+          summary: "addresses"
+          description: "Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`."
+          value:
+            - op: replace
+              path: "addresses"
+              value: [{"StreetAddress":"<logradouro>","Type":"HOME"}]
+        addresses-id:
+          summary: "addresses/{id}"
+          description: "Remove o endereço com o `id` (UUID) informado. Operação: `remove`"
+          value:
+            - op: remove
+              path: "addresses/<uuid>"
+        identities:
+          summary: "identities"
+          description: "Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace`"
+          value:
+            - op: replace
+              path: "identities"
+              value: [{"IdentityProviderType":"CPF","Value":"<cpf>"}]
+        phoneNumbers:
+          summary: "phoneNumbers"
+          description: "Array de telefones. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do telefone: `home`, `work`, `mobile`, `fax`, `pager` ou `other`."
+          value:
+            - op: add
+              path: "phoneNumbers"
+              value: [{"Type":"mobile","Value":"<telefone>"}]
+        phoneNumbers-id:
+          summary: "phoneNumbers/{id}"
+          description: "Remove o telefone com o `id` (UUID) informado. Operação: `remove`"
+          value:
+            - op: remove
+              path: "phoneNumbers/<uuid>"
+        customFields:
+          summary: "customFields"
+          description: "Patch em campos customizados"
+          value:
+            - op: replace
+              path: "/customFields/<campo>"
+              value: "<valor>"
+        dob:
+          summary: "dob"
+          description: "Data de nascimento, no formato date-time"
+          value:
+            - op: replace
+              path: "dob"
+              value: "1990-01-01T00:00:00.000Z"
+        gender:
+          summary: "gender"
+          description: "Valores permitidos: `FEMALE` ou `MALE` (nome do enum)"
+          value:
+            - op: replace
+              path: "gender"
+              value: "MALE"
+        nationality:
+          summary: "nationality"
+          description: "Nacionalidade, enviada como nome, código Alpha2/Alpha3 ou código numérico do país"
+          value:
+            - op: replace
+              path: "nationality"
+              value: "<nacionalidade>"
+        maritalStatus:
+          summary: "maritalStatus"
+          description: "Valores permitidos: `SOLTEIRO`, `CASADO`, `VIUVO`, `DESQUITADO`, `DIVORCIADO` ou `OUTROS` (nome do enum)"
+          value:
+            - op: replace
+              path: "maritalStatus"
+              value: "SOLTEIRO"
 responses:
   "204":
     description: "No Content"

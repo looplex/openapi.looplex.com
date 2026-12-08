@@ -1,7 +1,19 @@
 tags:
   - Legal category
 summary: "/legalCategories"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por categoria legal:</b><br /><code>LegalCategory co "natureza"</code></td></tr>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por área:</b><br /><code>Group eq "PROCESSOS_JUDICIAIS_ESTADUAL"</code></td></tr>
+  <tr><td><b>Filtros combinados:</b><br /><code>LegalCategory co "natureza" and Group eq "PROCESSOS_JUDICIAIS_ESTADUAL"</code></td></tr>
+  </table>
+
+  </details>
 operationId: legalCategories-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml

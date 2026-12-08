@@ -3,21 +3,8 @@ tags:
 summary: "/docketEntries/:id"
 description: |
   **Patch Docket Entry**<br />
-  The docket entries come from an external service, so only the properties below can be patched, and only with the `replace` operation.
+  The docket entries come from an external service, so only the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.
 
-  | Property | Description |
-  |---|---|
-  | <code style="white-space: nowrap">eventType</code> | Event type (string), filled by AI after the capture |
-  | <code style="white-space: nowrap">caseInfo</code> | Case linked to the docket entry. Send `{ "id": "<case id>" }` to link, or `null` to unlink |
-
-  The values in the example below are only examples of allowed values.
-
-  ```json
-  [
-    { "op": "replace", "path": "eventType", "value": "<event_type>" },
-    { "op": "replace", "path": "caseInfo", "value": { "id": "<case_unique_identifier>" } }
-  ]
-  ```
 operationId: api-v1-DocketEntries-id-patch
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
@@ -31,6 +18,21 @@ requestBody:
         type: array
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        eventType:
+          summary: "eventType"
+          description: "Event type (string), filled by AI after the capture"
+          value:
+            - op: replace
+              path: "eventType"
+              value: "<event_type>"
+        caseInfo:
+          summary: "caseInfo"
+          description: "Case linked to the docket entry. Send an object with `id` to link, or `null` to unlink"
+          value:
+            - op: replace
+              path: "caseInfo"
+              value: {"id":"<case_unique_identifier>"}
 responses:
   "204":
     description: "No Content"

@@ -1,7 +1,19 @@
 tags:
   - Participant
 summary: "/participants"
-description: "**Fetch items paginated**"
+description: |
+  **Fetch items paginated**
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por nome:</b><br /><code>Name co "name"</code></td></tr>
+  <tr><td><b>Filtros por identificações:</b><br /><code>Identities[IdentityProviderType eq "CPF" and Value eq "00000000000"]</code><br /><code>Identities[IdentityProviderType eq "CNPJ" and Value eq "00000000000000"]</code></td></tr>
+  <tr><td><b>Filtros combinados:</b><br /><code>(Identities[IdentityProviderType eq "CPF" and Value eq "00000000000"] or Identities[IdentityProviderType eq "CNPJ" and Value eq "00000000000000"])</code></td></tr>
+  </table>
+
+  </details>
 operationId: participants-get
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
