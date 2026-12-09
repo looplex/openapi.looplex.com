@@ -202,6 +202,10 @@ paths:
   /legalServiceAgreements/{id}:
     get:
       $ref: legal_service_agreement\public@legalServiceAgreements@id-get.yaml
+    patch:
+      $ref: legal_service_agreement\public@legalServiceAgreements@id-patch.yaml
+    delete:
+      $ref: legal_service_agreement\public@legalServiceAgreements@id-delete.yaml
 
   # Participant
   /participants:
