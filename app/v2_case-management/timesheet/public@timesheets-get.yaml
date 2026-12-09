@@ -19,6 +19,7 @@ description: |
   <tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
   <tr><td><b>Filtro por área:</b><br /><code>Area.Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
   <tr><td><b>Filtro por tipo:</b><br /><code>Type.Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por caso:</b><br /><code>Case.Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
   </table>
 
   </details>

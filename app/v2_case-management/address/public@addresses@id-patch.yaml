@@ -68,6 +68,13 @@ requestBody:
             - op: replace
               path: "extendedAddress"
               value: "<complemento>"
+        neighborhood:
+          summary: "neighborhood"
+          description: "Bairro, até 30 caracteres"
+          value:
+            - op: replace
+              path: "neighborhood"
+              value: "<bairro>"
         type:
           summary: "type"
           description: "Valores permitidos: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY` (nome do enum)"

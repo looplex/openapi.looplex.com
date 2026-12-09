@@ -6,6 +6,10 @@ allOf:
     properties:
       status:
         $ref: ../../enums/v2_case-management/SituacaoDoProcesso.yaml
+      closingReason:
+        description: "**Motivo do encerramento**<br />Preenchido quando o caso foi encerrado (`status` = `ENCERRADO`)"
+        oneOf:
+          - $ref: ../../enums/v2_case-management/MotivoDoEncerramento.yaml
       type:
         $ref: ../../enums/common/RamosJudicial.yaml
       subType:

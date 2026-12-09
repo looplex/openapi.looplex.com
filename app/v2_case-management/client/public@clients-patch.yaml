@@ -39,6 +39,13 @@ requestBody:
             - op: replace
               path: "nickName"
               value: "<apelido>"
+        status:
+          summary: "status"
+          description: "Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum). Cliente inativo só aceita patch se o mesmo patch o reativar (`ACTIVE`)"
+          value:
+            - op: replace
+              path: "status"
+              value: "INACTIVE"
         email:
           summary: "email"
           description: "E-mail do cliente"

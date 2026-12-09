@@ -40,6 +40,13 @@ requestBody:
             - op: replace
               path: "lawyerOffice"
               value: "<escritorio>"
+        contactName:
+          summary: "contactName"
+          description: "Nome do contato da pessoa jurídica; valor vazio limpa o contato"
+          value:
+            - op: replace
+              path: "contactName"
+              value: "<nome_do_contato>"
         addresses:
           summary: "addresses"
           description: "Array de endereços. Operações: `add` (acrescenta os itens do array informado em `value`) e `replace` (substitui toda a lista; `[]` remove todos). Tipo (`Type`) do endereço: `HOME`, `WORK`, `OTHER`, `BILLING` ou `DELIVERY`."

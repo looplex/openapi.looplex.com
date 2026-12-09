@@ -1,0 +1,26 @@
+title: MotivoDoEncerramento
+type: string
+example: <motivo_do_encerramento>
+description: |
+  **Motivo do encerramento do caso**<br />
+  **Valores permitidos:**<br />
+  RETIRADO_DO_ESCRITORIO<br />
+  DECISAO_FINAL<br />
+  ACORDO<br />
+  PERDA_CLIENTE<br />
+  APENSAMENTO<br />
+  ARQUIVAMENTO<br />
+  DESISTENCIA<br />
+  EXCLUSAO_LIDE<br />
+  EXTINCAO_COM_JULGAMENTO_MERITO<br />
+  EXTINCAO_SEM_JULGAMENTO_MERITO<br />
+  IMPROCEDENCIA<br />
+  PAGAMENTO<br />
+  PROCEDENCIA<br />
+  PROVIDENCIA_REALIZADA<br />
+  PROVISORIO<br />
+  RENUNCIA<br />
+  SENTENCA<br />
+  TRANSITO_EM_JULGADO<br />
+  ATIVIDADES_FINALIZADAS<br />
+  CONTINUA_EM_OUTRO_CASO

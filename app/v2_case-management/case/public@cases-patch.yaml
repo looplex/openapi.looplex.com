@@ -20,6 +20,33 @@ requestBody:
         items:
           $ref: ../../schemas/common/PatchEntity.yaml
       examples:
+        status:
+          summary: "status"
+          description: |
+            Inativa um caso ativo (nome do enum).
+
+            - Valores permitidos: qualquer valor de `SituacaoDoProcesso` diferente de `ATIVO` e `EXCLUIDO` (por exemplo `ENCERRADO`, `ARQUIVO_MORTO` ou `SUSPENSO`);
+            - Só um caso `ATIVO` pode ser inativado, e reativar (`ATIVO`) não está disponível;
+            - `EXCLUIDO` é recusado: para excluir use `DELETE /cases/{id}`;
+            - Para `ENCERRADO`, envie também a operação de `closingReason` no mesmo corpo;
+            - O caso só é inativado se não tiver vínculo com fornecedor (Cadastro Push), faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta (no caso e nos subcasos) e se o usuário for responsável ou co-responsável
+          value:
+            - op: replace
+              path: "status"
+              value: "ARQUIVO_MORTO"
+        closingReason:
+          summary: "closingReason"
+          description: |
+            Motivo do encerramento (nome do enum `MotivoDoEncerramento`).
+
+            - Obrigatório quando `status` é alterado para `ENCERRADO`, e só pode ser enviado nesse caso
+          value:
+            - op: replace
+              path: "status"
+              value: "ENCERRADO"
+            - op: replace
+              path: "closingReason"
+              value: "ACORDO"
         subType:
           summary: "subType"
           description: |

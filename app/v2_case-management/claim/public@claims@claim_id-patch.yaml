@@ -62,6 +62,13 @@ requestBody:
             - op: replace
               path: "participants"
               value: ["<participant_uuid>"]
+        calculationRule:
+          summary: "calculationRule"
+          description: "Calculation rule, an object with `id` and `title` (both as text); `null` removes it"
+          value:
+            - op: replace
+              path: "calculationRule"
+              value: {"id":"<rule_id>","title":"<rule_title>"}
         riskClassification:
           summary: "riskClassification"
           description: "Allowed values: `PROBABLE`, `POSSIBLE` or `REMOTE` (enum name)"
@@ -83,6 +90,20 @@ requestBody:
             - op: replace
               path: "contingencyValue"
               value: 500
+        adjustedForseenValue:
+          summary: "adjustedForseenValue"
+          description: "Foreseen value after the liabilities calculation (monetary adjustment, interest, penalties and attorney fees), as a decimal number; `null` clears it"
+          value:
+            - op: replace
+              path: "adjustedForseenValue"
+              value: 1200.75
+        adjustedContingencyValue:
+          summary: "adjustedContingencyValue"
+          description: "Contingency value after the liabilities calculation (the adjusted foreseen value times the contingency percentage), as a decimal number; `null` clears it"
+          value:
+            - op: replace
+              path: "adjustedContingencyValue"
+              value: 600.4
         liquidated:
           summary: "liquidated"
           description: "Whether the claim is liquidated. Allowed values: `true` or `false`"

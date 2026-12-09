@@ -34,4 +34,10 @@ allOf:
         type: object
         example: {}
         description: ""
+      createdBy:
+        $ref: ../common/SimpleEntityGet.yaml
+        description: "**Criado por**"
+      updatedBy:
+        $ref: ../common/SimpleEntityGet.yaml
+        description: "**Atualizado por**"
       # guaranteeId: não é serializado (ShouldSerializeGuaranteeId = false), por isso não consta na resposta

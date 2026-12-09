@@ -29,6 +29,10 @@ allOf:
         type: string
         description: "**Extended address**"
         example: <complemento>
+      neighborhood:
+        type: [string, "null"]
+        example: <bairro>
+        description: "**Bairro**"
       type:
         $ref: ../../enums/v2_case-management/AddressType.yaml
       contextId:

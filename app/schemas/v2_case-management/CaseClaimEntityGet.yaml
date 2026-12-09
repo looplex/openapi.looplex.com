@@ -95,4 +95,3 @@ allOf:
         type: object
         description: "**Claim's custom fields**"
         example: {}
-      # calculationRule (TODO)

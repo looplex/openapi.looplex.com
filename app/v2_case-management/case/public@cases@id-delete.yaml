@@ -1,0 +1,27 @@
+tags:
+  - Case Management
+summary: "/cases/:id"
+description: |
+  **Delete a case**<br />
+  Exclusão lógica: o caso passa para o status `EXCLUIDO` e nenhum dado é apagado. Só um caso `ATIVO` pode ser excluído, e valem as mesmas regras de inativação do PATCH de `status` (sem vínculo com fornecedor, faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta, e usuário responsável ou co-responsável).
+operationId: cases-id-delete
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

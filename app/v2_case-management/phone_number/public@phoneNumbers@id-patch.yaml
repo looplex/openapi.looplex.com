@@ -1,0 +1,85 @@
+tags:
+  - Phone Number
+summary: "/phoneNumbers/:id"
+description: |
+  **Patch Phone Number**<br />
+  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
+
+operationId: phoneNumbers-id-patch
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+requestBody:
+  content:
+    application/json:
+      schema:
+        type: array
+        items:
+          $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        value:
+          summary: "value"
+          description: "Número do telefone; somente os dígitos são gravados e o tamanho é validado conforme o tipo"
+          value:
+            - op: replace
+              path: "value"
+              value: "11912345678"
+        type:
+          summary: "type"
+          description: "Valores permitidos: `home`, `work`, `mobile`, `fax`, `pager` ou `other` (nome do enum)"
+          value:
+            - op: replace
+              path: "type"
+              value: "mobile"
+        primary:
+          summary: "primary"
+          description: "Se é o telefone principal. Valores permitidos: `true` ou `false`"
+          value:
+            - op: replace
+              path: "primary"
+              value: true
+        contact:
+          summary: "contact"
+          description: "Nome do contato"
+          value:
+            - op: replace
+              path: "contact"
+              value: "<contato>"
+        extension:
+          summary: "extension"
+          description: "Ramal, até 10 caracteres"
+          value:
+            - op: replace
+              path: "extension"
+              value: "<ramal>"
+        countryCode:
+          summary: "countryCode"
+          description: "Código do país, número inteiro"
+          value:
+            - op: replace
+              path: "countryCode"
+              value: 55
+        customFields:
+          summary: "customFields"
+          description: "Patch em campos customizados"
+          value:
+            - op: replace
+              path: "customFields/<campo>"
+              value: "<valor>"
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

@@ -4,7 +4,8 @@ summary: "/addresses"
 description: |
   **Create Address**<br />
   Item created's guid is returned in **Location header**<br />
-  `streetAddress`, `type` (valor de `AddressType`, sem diferenciar maiúsculas), `region.name` (sigla do estado, 2 letras) e `postalCode` (8 dígitos, qualquer máscara) são obrigatórios.<br />
+  `streetAddress`, `type` (valor de `AddressType`, sem diferenciar maiúsculas), `region.name` (sigla do estado, 2 letras) e `postalCode` (8 dígitos, qualquer máscara) são obrigatórios para endereço no Brasil (país não informado conta como Brasil); no exterior, estado e cidade são texto livre (estado até 20 caracteres).<br />
+  Limites de tamanho: número 10, complemento 20, bairro 30 e cidade 30 caracteres.<br />
   **Atenção:** o contexto do endereço (`context`) não é lido do corpo da requisição (`[JsonIgnore]`) e a criação exige `context` e `contextId`; conferido apenas no código, não em execução
 operationId: addresses-post
 parameters:

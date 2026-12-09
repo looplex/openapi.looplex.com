@@ -1,7 +1,7 @@
 # https://redocly.com/docs/openapi-visual-reference/info/
 openapi: 3.1.1
 info:
-  version: 4.0.0
+  version: 4.0.8
   title: "Looplex Case Management"
   termsOfService: "https://docs.looplex.com.br/legal/termos-de-uso"
   contact:
@@ -56,6 +56,8 @@ paths:
       $ref: case\public@cases@uniqueId-get.yaml
     patch:
       $ref: case\public@cases-patch.yaml
+    delete:
+      $ref: case\public@cases@id-delete.yaml
   /cases:
     get:
       $ref: case\public@cases-get.yaml
@@ -247,6 +249,20 @@ paths:
       $ref: address\public@addresses@id-patch.yaml
     delete:
       $ref: address\public@addresses@id-delete.yaml
+
+  # Phone Number
+  /phoneNumbers:
+    get:
+      $ref: phone_number\public@phoneNumbers-get.yaml
+    post:
+      $ref: phone_number\public@phoneNumbers-post.yaml
+  /phoneNumbers/{id}:
+    get:
+      $ref: phone_number\public@phoneNumbers@id-get.yaml
+    patch:
+      $ref: phone_number\public@phoneNumbers@id-patch.yaml
+    delete:
+      $ref: phone_number\public@phoneNumbers@id-delete.yaml
 
   # Additional Information
   /additionalInformations:

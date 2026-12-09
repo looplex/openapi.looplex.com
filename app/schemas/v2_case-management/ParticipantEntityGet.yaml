@@ -35,6 +35,9 @@ allOf:
           **The participant's case**
       createdBy:
         $ref: ../common/SimpleEntityGet.yaml
+      updatedBy:
+        $ref: ../common/SimpleEntityGet.yaml
+        description: "**Funcionário que atualizou a parte por último**"
       name:
         type: string
         example: <nome_da_parte>
@@ -60,6 +63,10 @@ allOf:
         type: [string, "null"]
         description: "**Escritório do advogado (se houver)**"
         example: <escritorio>
+      contactName:
+        type: [string, "null"]
+        example: <nome_do_contato>
+        description: "**Nome do contato da pessoa jurídica**<br />Só é retornado para pessoa jurídica (`nature` = `LEGAL_PERSON`)"
       nature:
         example: NATURAL_PERSON
         $ref: ../../enums/v2_case-management/TipoPessoa.yaml
