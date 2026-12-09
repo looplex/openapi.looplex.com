@@ -215,6 +215,11 @@ paths:
     delete:
       $ref: participant\public@participants@participant_id-delete.yaml
 
+  # Timeline
+  /Timelines:
+    get:
+      $ref: timeline/public@Timelines-get.yaml
+
   # Performances
   /performances:
     get:

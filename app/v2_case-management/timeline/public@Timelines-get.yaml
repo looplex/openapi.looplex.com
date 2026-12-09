@@ -1,0 +1,82 @@
+tags:
+  - Timeline
+summary: "/Timelines"
+description: |
+  **Fetch timeline items paginated**<br />
+  Linha do tempo de **um caso**, com andamentos, andamentos do tribunal, publicações, decisões, garantias, cumprimentos, tarefas, horas, despesas, encerramento e reativação do caso.<br />
+  A consulta é contínua: a resposta traz `hasNext` e **não** traz o total de itens.<br />
+  `O filtro é obrigatório` e deve conter `CaseUuid eq "<case_uuid>"` no nível raiz, ligado aos demais termos somente por `and`. Sem ele, ou com o termo dentro de `or`, `not` ou parênteses, a requisição retorna erro 400.<br />
+  `startIndex` (default `1`) é a página, a partir de 1. `count` (default `30`, máximo `120`) é o tamanho da página.<br />
+  **Atributos filtráveis:** CaseUuid, IncludeSubcases, Date, Type, TypeCode, Title, Description<br />
+  **e.g:** CaseUuid eq "<case_uuid>" and Type eq "TASK" and Date ge "2026-01-01"
+
+  - `IncludeSubcases eq "true"` inclui também os itens dos subcasos (o padrão é somente o caso informado). Cada item traz `caseUuid`, `caseTitle`, `caseExternalNumber` e `caseClass` do caso de origem.
+  - `Date ge` / `Date le` definem o período. A data final é inclusiva: `Date le "2026-01-31"` retorna até o fim do dia 31.
+  - `Type` / `TypeCode` filtram os tipos de item. Decisão e encerramento vêm somente do caso informado; reativação também dos subcasos.
+  - As despesas não têm `id`.
+
+  <details><summary><b>Exemplos de filtros disponíveis</b></summary>
+
+  <table>
+  <tr><td><b>Filtro por caso (obrigatório):</b><br /><code>CaseUuid eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtro por subcasos:</b><br /><code>IncludeSubcases eq "true"</code></td></tr>
+  <tr><td><b>Filtros por data:</b><br /><code>Date ge "2026-01-01"</code><br /><code>Date le "2026-01-31"</code></td></tr>
+  <tr><td><b>Filtros por tipo:</b><br /><code>Type eq "TIMESHEET"</code><br /><code>TypeCode eq "3"</code></td></tr>
+  <tr><td><b>Filtro por título:</b><br /><code>Title co "Reunião"</code></td></tr>
+  <tr><td><b>Filtro por descrição:</b><br /><code>Description co "prazo"</code></td></tr>
+  <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  </table>
+
+  </details>
+operationId: timelines-get
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/scim/StartIndex.yaml
+  - name: count
+    in: query
+    required: false
+    description: |
+      **Total count of items to return**<br />
+      `Default: 30` | `Max of 120`
+    example: 30
+    schema:
+      type: integer
+  - $ref: ../../parameters/scim/Filter.yaml
+responses:
+  "200":
+    description: "OK"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            startIndex:
+              description: "**Index of search**"
+              type: integer
+              example: 1
+            itemsPerPage:
+              description: "**Total count of items to return**"
+              type: integer
+              example: 30
+            hasNext:
+              description: "**Indica se existe próxima página**"
+              type: boolean
+              example: false
+            Resources:
+              type: array
+              items:
+                $ref: ../../schemas/v2_case-management/TimelineEntityGet.yaml
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: '../../scim/SCIMError.yaml'

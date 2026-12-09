@@ -21,3 +21,32 @@ properties:
     type: [string, "null"]
     example: <descricao>
     description: "**Descrição do evento**"
+  caseUuid:
+    type: [string, "null"]
+    format: uuid
+    example: <global_unique_identifier>
+    description: "**Caso do item**. Útil quando a consulta inclui os subcasos (`IncludeSubcases eq \"true\"`)"
+  caseTitle:
+    type: [string, "null"]
+    example: <titulo_do_caso>
+    description: "**Título do caso do item**"
+  caseExternalNumber:
+    type: [string, "null"]
+    example: <numero_externo_do_caso>
+    description: "**Número externo do caso do item**"
+  caseClass:
+    type: [string, "null"]
+    example: Processo
+    description: "**Classe do caso do item**: Processo, Sub Processo, Recurso ou Incidente"
+
+  taskType:
+    type: [string, "null"]
+    enum: [DEADLINE, MEETING, COURT_HEARING, FIELD_TASK, null]
+    example: MEETING
+    description: "**Tipo da tarefa**, só nos itens do tipo `Tarefa`. Os mesmos valores de `/Tasks`"
+
+  subType:
+    type: [string, "null"]
+    enum: [MANUAL, AUTOMATIC, OUTLOOK, DOCUMENT_ANALYSIS, DOCUMENT_GENERATION, null]
+    example: MANUAL
+    description: "**Subtipo do andamento**, só nos itens do tipo `Andamento`. `Andamento manual` no filtro da tela reúne `MANUAL`, `OUTLOOK`, `DOCUMENT_ANALYSIS` e `DOCUMENT_GENERATION`"
