@@ -1162,7 +1162,7 @@
           "Case Management"
         ],
         "summary": "/cases/:id",
-        "description": "**Delete a case**<br />\nExclusão lógica: o caso passa para o status `EXCLUIDO` e nenhum dado é apagado. Só um caso `ATIVO` pode ser excluído, e valem as mesmas regras de inativação do PATCH de `status` (sem vínculo com fornecedor, faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta, e usuário responsável ou co-responsável).\n",
+        "description": "**Delete a case**<br />\nSó um caso `ATIVO` pode ser excluído, e valem as mesmas regras de inativação do PATCH de `status` (sem vínculo com fornecedor, faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta, e usuário responsável ou co-responsável).\n",
         "operationId": "cases-id-delete",
         "parameters": [
           {

@@ -3,7 +3,7 @@ tags:
 summary: "/cases/:id"
 description: |
   **Delete a case**<br />
-  Exclusão lógica: o caso passa para o status `EXCLUIDO` e nenhum dado é apagado. Só um caso `ATIVO` pode ser excluído, e valem as mesmas regras de inativação do PATCH de `status` (sem vínculo com fornecedor, faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta, e usuário responsável ou co-responsável).
+  Só um caso `ATIVO` pode ser excluído, e valem as mesmas regras de inativação do PATCH de `status` (sem vínculo com fornecedor, faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta, e usuário responsável ou co-responsável).
 operationId: cases-id-delete
 parameters:
   - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
