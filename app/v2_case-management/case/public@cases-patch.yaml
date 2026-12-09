@@ -23,13 +23,14 @@ requestBody:
         status:
           summary: "status"
           description: |
-            Inativa um caso ativo (nome do enum).
+            Inativa um caso ativo ou reativa um caso inativo (nome do enum).
 
-            - Valores permitidos: qualquer valor de `SituacaoDoProcesso` diferente de `ATIVO` e `EXCLUIDO` (por exemplo `ENCERRADO`, `ARQUIVO_MORTO` ou `SUSPENSO`);
-            - Só um caso `ATIVO` pode ser inativado, e reativar (`ATIVO`) não está disponível;
+            - Valores permitidos: qualquer valor de `SituacaoDoProcesso` diferente de `EXCLUIDO` (por exemplo `ENCERRADO`, `ARQUIVO_MORTO`, `SUSPENSO` ou `ATIVO`);
+            - Só um caso `ATIVO` pode ser inativado;
+            - Para reativar, envie `ATIVO` em um caso inativo (um caso já `ATIVO` ou `EXCLUIDO` é recusado). Os dados de encerramento (`closedAt`, `closedBy` e o motivo) são limpos, e `closingReason` não pode ser enviado;
             - `EXCLUIDO` é recusado: para excluir use `DELETE /cases/{id}`;
             - Para `ENCERRADO`, envie também a operação de `closingReason` no mesmo corpo;
-            - O caso só é inativado se não tiver vínculo com fornecedor (Cadastro Push), faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta (no caso e nos subcasos) e se o usuário for responsável ou co-responsável
+            - O caso só é inativado se não tiver vínculo com fornecedor (Cadastro Push), faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta (no caso e nos subcasos) e se o usuário for responsável ou co-responsável. Essas regras não valem para a reativação
           value:
             - op: replace
               path: "status"
@@ -47,6 +48,16 @@ requestBody:
             - op: replace
               path: "closingReason"
               value: "ACORDO"
+        level:
+          summary: "level"
+          description: |
+            Instância do caso, um inteiro.
+
+            - Só é gravado quando maior que 0; sem valor positivo, a instância atual é mantida
+          value:
+            - op: replace
+              path: "level"
+              value: 2
         subType:
           summary: "subType"
           description: |

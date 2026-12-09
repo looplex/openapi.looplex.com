@@ -702,7 +702,7 @@
               "examples": {
                 "status": {
                   "summary": "status",
-                  "description": "Inativa um caso ativo (nome do enum).\n\n- Valores permitidos: qualquer valor de `SituacaoDoProcesso` diferente de `ATIVO` e `EXCLUIDO` (por exemplo `ENCERRADO`, `ARQUIVO_MORTO` ou `SUSPENSO`);\n- Só um caso `ATIVO` pode ser inativado, e reativar (`ATIVO`) não está disponível;\n- `EXCLUIDO` é recusado: para excluir use `DELETE /cases/{id}`;\n- Para `ENCERRADO`, envie também a operação de `closingReason` no mesmo corpo;\n- O caso só é inativado se não tiver vínculo com fornecedor (Cadastro Push), faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta (no caso e nos subcasos) e se o usuário for responsável ou co-responsável\n",
+                  "description": "Inativa um caso ativo ou reativa um caso inativo (nome do enum).\n\n- Valores permitidos: qualquer valor de `SituacaoDoProcesso` diferente de `EXCLUIDO` (por exemplo `ENCERRADO`, `ARQUIVO_MORTO`, `SUSPENSO` ou `ATIVO`);\n- Só um caso `ATIVO` pode ser inativado;\n- Para reativar, envie `ATIVO` em um caso inativo (um caso já `ATIVO` ou `EXCLUIDO` é recusado). Os dados de encerramento (`closedAt`, `closedBy` e o motivo) são limpos, e `closingReason` não pode ser enviado;\n- `EXCLUIDO` é recusado: para excluir use `DELETE /cases/{id}`;\n- Para `ENCERRADO`, envie também a operação de `closingReason` no mesmo corpo;\n- O caso só é inativado se não tiver vínculo com fornecedor (Cadastro Push), faturamento, planilha de horas não faturada, subcaso ativo nem tarefa aberta (no caso e nos subcasos) e se o usuário for responsável ou co-responsável. Essas regras não valem para a reativação\n",
                   "value": [
                     {
                       "op": "replace",
@@ -724,6 +724,17 @@
                       "op": "replace",
                       "path": "closingReason",
                       "value": "ACORDO"
+                    }
+                  ]
+                },
+                "level": {
+                  "summary": "level",
+                  "description": "Instância do caso, um inteiro.\n\n- Só é gravado quando maior que 0; sem valor positivo, a instância atual é mantida\n",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "level",
+                      "value": 2
                     }
                   ]
                 },
