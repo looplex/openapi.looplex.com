@@ -5041,6 +5041,244 @@
             }
           }
         }
+      },
+      "patch": {
+        "tags": [
+          "Legal service agreement"
+        ],
+        "summary": "/legalServiceAgreements/:id",
+        "description": "**Patch Legal Service Agreement**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
+        "operationId": "legalServiceAgreements-id-patch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "name": {
+                  "summary": "name",
+                  "description": "Título do contrato (obrigatório, máximo de 100 caracteres)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name",
+                      "value": "<titulo>"
+                    }
+                  ]
+                },
+                "summary": {
+                  "summary": "summary",
+                  "description": "Observações do contrato (máximo de 500 caracteres)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "summary",
+                      "value": "<observacoes>"
+                    }
+                  ]
+                },
+                "startDate": {
+                  "summary": "startDate",
+                  "description": "Data inicial (obrigatória), em formato date-time",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "startDate",
+                      "value": "2026-01-01T00:00:00Z"
+                    }
+                  ]
+                },
+                "forecastEndDate": {
+                  "summary": "forecastEndDate",
+                  "description": "Data prevista de encerramento, em formato date-time",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "forecastEndDate",
+                      "value": "2026-12-31T00:00:00Z"
+                    }
+                  ]
+                },
+                "dueDate": {
+                  "summary": "dueDate",
+                  "description": "Data de vencimento, em formato date-time",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "dueDate",
+                      "value": "2026-12-31T00:00:00Z"
+                    }
+                  ]
+                },
+                "isSameReviewerAttorneyFeesAndExpenses": {
+                  "summary": "isSameReviewerAttorneyFeesAndExpenses",
+                  "description": "Valor booleano (obrigatório)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "isSameReviewerAttorneyFeesAndExpenses",
+                      "value": false
+                    }
+                  ]
+                },
+                "isSamePayerAttorneyFeesAndExpenses": {
+                  "summary": "isSamePayerAttorneyFeesAndExpenses",
+                  "description": "Valor booleano (obrigatório)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "isSamePayerAttorneyFeesAndExpenses",
+                      "value": false
+                    }
+                  ]
+                },
+                "kilometersReimbursement": {
+                  "summary": "kilometersReimbursement",
+                  "description": "Valores permitidos: `ESCRITORIO` ou `CONTRATO`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "kilometersReimbursement",
+                      "value": "ESCRITORIO"
+                    }
+                  ]
+                },
+                "expenseRuleLocal": {
+                  "summary": "expenseRuleLocal",
+                  "description": "Valores permitidos: `REGRAESCRITORIO` ou `REGRACLIENTE`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "expenseRuleLocal",
+                      "value": "REGRAESCRITORIO"
+                    }
+                  ]
+                },
+                "billingCompanyId": {
+                  "summary": "billingCompanyId",
+                  "description": "Identificador único da empresa de faturamento (obrigatório)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "billingCompanyId",
+                      "value": "<global_unique_identifier>"
+                    }
+                  ]
+                },
+                "ownerId": {
+                  "summary": "ownerId",
+                  "description": "Identificador único do responsável",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "ownerId",
+                      "value": "<global_unique_identifier>"
+                    }
+                  ]
+                },
+                "isDefault": {
+                  "summary": "isDefault",
+                  "description": "Valor booleano",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "isDefault",
+                      "value": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Legal service agreement"
+        ],
+        "summary": "/legalServiceAgreements/:id",
+        "description": "**Delete a legal service agreement by unique identifier**\n",
+        "operationId": "legalServiceAgreements-id-delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/participants": {
