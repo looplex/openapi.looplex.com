@@ -1,0 +1,9 @@
+title: TaxAssessmentRegime
+type: string
+example: FEDERAL_AND_MUNICIPAL_BY_SIMPLES
+description: |
+  **Tax assessment regime**<br />
+  **Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />
+  FEDERAL_AND_MUNICIPAL_BY_SIMPLES<br />
+  FEDERAL_BY_SIMPLES_AND_MUNICIPAL_OUTSIDE<br />
+  FEDERAL_AND_MUNICIPAL_OUTSIDE<br />

@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.1",
   "info": {
-    "version": "4.0.8",
+    "version": "4.0.9",
     "title": "Looplex Case Management",
     "termsOfService": "https://docs.looplex.com.br/legal/termos-de-uso",
     "contact": {
@@ -4429,6 +4429,152 @@
         }
       }
     },
+    "/entryClassifications": {
+      "get": {
+        "tags": [
+          "Entry"
+        ],
+        "summary": "/entryClassifications",
+        "description": "**Fetch entry classifications paginated**<br />\nLista as classificações aceitas em `classification` de `/entries`.<br />\nFiltros SCIM aceitos: `Id` e `Name`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"classification_name\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "entryClassifications-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EntryClassificationEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/entryTemplates": {
+      "get": {
+        "tags": [
+          "Entry"
+        ],
+        "summary": "/entryTemplates",
+        "description": "**Fetch entry templates paginated**<br />\nLista os modelos de andamento. O `id` do modelo escolhido pode ser enviado em `templateId` de `/entries`.<br />\nFiltros SCIM aceitos: `Id`, `Name` e `CaseType`<br />\n**`CaseType`**: devolve só os modelos do tipo de caso informado, como a tela faz ao listar os modelos do caso aberto. O valor é o nome do tipo de caso, por exemplo `JUDICIAL_ESTADUAL`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"template_name\"</code></td></tr>\n<tr><td><b>Filtro por tipo de caso:</b><br /><code>CaseType eq \"JUDICIAL_ESTADUAL\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "entryTemplates-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EntryTemplateEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/externalServiceProviders": {
       "get": {
         "tags": [
@@ -5845,7 +5991,7 @@
           "Performance"
         ],
         "summary": "/performances",
-        "description": "**Fetch items paginated**<br />\n`O filtro é obrigatório`: a listagem sem filter retorna erro (USP_performance_pquery).<br />\n**Atributos filtráveis:** Id, PaidValue, DiscountedValue, DiscountedPercentage, PaymentDate, Description, Status, CreatedAt, CaseClaimId, CaseGuaranteeId<br />\n**e.g:** CaseClaimId eq \"<case_claim_id>\"\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por data de pagamento:</b><br /><code>PaymentDate gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por descrição:</b><br /><code>Description co \"term\"</code></td></tr>\n<tr><td><b>Filtro por valor pago:</b><br /><code>PaidValue gt \"1000\"</code></td></tr>\n<tr><td><b>Filtro por valor descontado:</b><br /><code>DiscountedValue lt \"5000\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"1\"</code></td></tr>\n<tr><td><b>Filtro por identificador do pedido do caso:</b><br /><code>CaseClaimId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador da garantia do caso:</b><br /><code>CaseGuaranteeId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
+        "description": "**Fetch items paginated**<br />\n`O filtro é obrigatório`: a listagem sem filter retorna erro (USP_performance_pquery).<br />\n**Atributos filtráveis:** Id, PaidValue, DiscountedValue, DiscountedPercentage, PaymentDate, Description, Status, CreatedAt, CaseClaimId, CaseGuaranteeId, CaseId, DecisionId<br />\n**e.g:** CaseClaimId eq \"<case_claim_id>\"\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por data de pagamento:</b><br /><code>PaymentDate gt \"2026-01-01\"</code></td></tr>\n<tr><td><b>Filtro por descrição:</b><br /><code>Description co \"term\"</code></td></tr>\n<tr><td><b>Filtro por valor pago:</b><br /><code>PaidValue gt \"1000\"</code></td></tr>\n<tr><td><b>Filtro por valor descontado:</b><br /><code>DiscountedValue lt \"5000\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"1\"</code></td></tr>\n<tr><td><b>Filtro por identificador do pedido do caso:</b><br /><code>CaseClaimId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador da garantia do caso:</b><br /><code>CaseGuaranteeId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador do caso:</b><br /><code>CaseId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por identificador da decisão do caso:</b><br /><code>DecisionId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "performances-get",
         "parameters": [
           {
@@ -5967,6 +6113,83 @@
         }
       }
     },
+    "/performances/batch": {
+      "post": {
+        "tags": [
+          "Performance"
+        ],
+        "summary": "/performances/batch",
+        "description": "**Cria vários cumprimentos em uma única transação (tudo ou nada)**<br />\nSe um item falhar, nenhum é gravado. A mensagem de erro indica o índice do item inválido (`Performance at index N`).<br />\nO corpo é uma lista de cumprimentos, com as mesmas regras do `POST /performances`; os itens são gravados na ordem enviada.<br />\n**Limite:** 50 itens por chamada.<br />\nA resposta traz um `id` e um `location` por item, na mesma ordem do corpo.\n",
+        "operationId": "performances-batch-post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "$ref": "#/components/schemas/PerformanceEntityWrite"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "location": {
+                        "type": "string",
+                        "example": "/Performances/<resource_uuid>"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request<br />Lista vazia, mais de 50 itens ou item inválido (nenhum item é gravado)"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/performances/{id}": {
       "get": {
         "tags": [
@@ -6026,7 +6249,7 @@
           "Performance"
         ],
         "summary": "/performances/:id",
-        "description": "**Patch performance**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
+        "description": "**Patch performance**<br />\nSomente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.<br />\n**If you want to patch '_customFields_' property see** _<a href=\"/v2_case-management#tag/Custom-Fields\">this link</a>_\n",
         "operationId": "performances-performance_id-patch",
         "parameters": [
           {
@@ -9799,6 +10022,241 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Judgement Content"
+        ],
+        "summary": "/judgementContents",
+        "description": "**Create a judgement content**<br />\nItem created's guid is returned in **Location header**<br />\n`trialTypeId` (an existing trial type) and `name` with `pt-BR` are required. The name cannot repeat (ignoring case) within the same trial type.\n",
+        "operationId": "judgementContents-post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JudgementContentEntityWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/judgementContents/{id}": {
+      "get": {
+        "tags": [
+          "Judgement Content"
+        ],
+        "summary": "/judgementContents/:id",
+        "description": "**Retrieve a judgement content by id**",
+        "operationId": "judgementContents-id-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JudgementContentEntityGet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Judgement Content"
+        ],
+        "summary": "/judgementContents/:id",
+        "description": "**Patch judgement content**<br />\nOnly the properties listed in the request examples can be patched, and only with the `replace` operation. `trialTypeId` cannot be changed after creation. Select the property in the examples list to see the body format.\n",
+        "operationId": "judgementContents-id-patch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "name-pt-BR": {
+                  "summary": "name/pt-BR",
+                  "description": "Name in Portuguese (string, required)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name/pt-BR",
+                      "value": "<nome_pt_br>"
+                    }
+                  ]
+                },
+                "name-en-US": {
+                  "summary": "name/en-US",
+                  "description": "Name in English (string)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name/en-US",
+                      "value": "<name_en_us>"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Judgement Content"
+        ],
+        "summary": "/judgementContents/:id",
+        "description": "**Delete a judgement content by unique identifier**<br />\nA judgement content used by one or more decisions cannot be deleted (returns error). The link with the trial type is removed together\n",
+        "operationId": "judgementContents-id-delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/proceduralMatters": {
@@ -9951,6 +10409,230 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Remedy"
+        ],
+        "summary": "/remedies",
+        "description": "**Create a remedy**<br />\nItem created's guid is returned in **Location header**<br />\n`name` is required (up to 100 characters) and must be unique, ignoring case.\n",
+        "operationId": "remedies-post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemedyEntityWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/remedies/{id}": {
+      "get": {
+        "tags": [
+          "Remedy"
+        ],
+        "summary": "/remedies/:id",
+        "description": "**Retrieve a remedy by id**",
+        "operationId": "remedies-id-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemedyEntityGet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Remedy"
+        ],
+        "summary": "/remedies/:id",
+        "description": "**Patch remedy**<br />\nOnly the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.\n",
+        "operationId": "remedies-id-patch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "name": {
+                  "summary": "name",
+                  "description": "Remedy name (string, required, up to 100 characters). It must be unique, ignoring case; renaming a remedy to its own name is allowed",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name",
+                      "value": "<remedy_name>"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Remedy"
+        ],
+        "summary": "/remedies/:id",
+        "description": "**Delete a remedy by unique identifier**<br />\nA remedy used by one or more decisions cannot be deleted (returns error)\n",
+        "operationId": "remedies-id-delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/applicants": {
@@ -9998,6 +10680,1491 @@
                           "type": "array",
                           "items": {
                             "$ref": "#/components/schemas/ApplicantEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billingCompanies": {
+      "get": {
+        "tags": [
+          "Billing Company"
+        ],
+        "summary": "/billingCompanies",
+        "description": "**Fetch billing companies paginated**<br />\nFixed order by company. Valid filter properties: `Id`, `Name`, `Document`, `Email`, `CountryId`, `ParentCompanyId`, `InvoiceProvider`, `AcceptanceStatus`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name eq \"Empresa X\"</code></td></tr>\n<tr><td><b>Filtro por CNPJ:</b><br /><code>Document eq \"11899538000104\"</code></td></tr>\n<tr><td><b>Filtro por e-mail:</b><br /><code>Email eq \"financeiro@empresa.com\"</code></td></tr>\n<tr><td><b>Filtro por identificador da empresa pai:</b><br /><code>ParentCompanyId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "billingCompanies-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/BillingCompanyEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Billing Company"
+        ],
+        "summary": "/billingCompanies",
+        "description": "**Create a billing company**<br />\nItem created's guid is returned in **Location header**<br />\n`name`, `neighborhood`, `countryId` and `address` are required. An unknown country, an unknown parent company or a `document` already used by another company are rejected.\n",
+        "operationId": "billingCompanies-post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BillingCompanyEntityWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billingCompanies/{id}": {
+      "get": {
+        "tags": [
+          "Billing Company"
+        ],
+        "summary": "/billingCompanies/:id",
+        "description": "**Retrieve a billing company by id**",
+        "operationId": "billingCompanies-id-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingCompanyEntityGet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Billing Company"
+        ],
+        "summary": "/billingCompanies/:id",
+        "description": "**Patch billing company**<br />\nOnly the properties listed in the request examples can be patched, and only with the `replace` operation; a property cannot be sent twice in the same request. Sending `null` clears an optional property. Select the property in the examples list to see the body format.\n",
+        "operationId": "billingCompanies-id-patch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "name": {
+                  "summary": "name",
+                  "description": "Company name (razão social)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name",
+                      "value": "<name>"
+                    }
+                  ]
+                },
+                "document": {
+                  "summary": "document",
+                  "description": "CNPJ (14 numeric or alphanumeric characters)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "document",
+                      "value": "<document>"
+                    }
+                  ]
+                },
+                "email": {
+                  "summary": "email",
+                  "description": "Company e-mail",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "email",
+                      "value": "<email>"
+                    }
+                  ]
+                },
+                "neighborhood": {
+                  "summary": "neighborhood",
+                  "description": "Neighborhood",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "neighborhood",
+                      "value": "<neighborhood>"
+                    }
+                  ]
+                },
+                "countryId": {
+                  "summary": "countryId",
+                  "description": "Country code (integer id of the country table; required, minimum 1)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "countryId",
+                      "value": 1
+                    }
+                  ]
+                },
+                "cityId": {
+                  "summary": "cityId",
+                  "description": "City code, used to issue the NFSe (minimum 1)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "cityId",
+                      "value": 1
+                    }
+                  ]
+                },
+                "municipalRegistration": {
+                  "summary": "municipalRegistration",
+                  "description": "Municipal registration",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "municipalRegistration",
+                      "value": "<municipalRegistration>"
+                    }
+                  ]
+                },
+                "stateRegistration": {
+                  "summary": "stateRegistration",
+                  "description": "State registration",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "stateRegistration",
+                      "value": "<stateRegistration>"
+                    }
+                  ]
+                },
+                "isLawFirm": {
+                  "summary": "isLawFirm",
+                  "description": "Whether the company is a law firm",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "isLawFirm",
+                      "value": true
+                    }
+                  ]
+                },
+                "serviceDescription": {
+                  "summary": "serviceDescription",
+                  "description": "Service description printed on the invoice",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "serviceDescription",
+                      "value": "<serviceDescription>"
+                    }
+                  ]
+                },
+                "issServiceCode": {
+                  "summary": "issServiceCode",
+                  "description": "ISS service code (minimum 0)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "issServiceCode",
+                      "value": 1
+                    }
+                  ]
+                },
+                "taxStatusId": {
+                  "summary": "taxStatusId",
+                  "description": "ISS tax status code, a per-city catalog (minimum 0)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "taxStatusId",
+                      "value": 1
+                    }
+                  ]
+                },
+                "specialTaxRegimeId": {
+                  "summary": "specialTaxRegimeId",
+                  "description": "ISS special tax regime code, a per-city catalog (minimum 0)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "specialTaxRegimeId",
+                      "value": 1
+                    }
+                  ]
+                },
+                "taxBurdenPercentage": {
+                  "summary": "taxBurdenPercentage",
+                  "description": "Tax burden, in percent (0 to 100)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "taxBurdenPercentage",
+                      "value": 1.5
+                    }
+                  ]
+                },
+                "taxBurdenSource": {
+                  "summary": "taxBurdenSource",
+                  "description": "Tax burden source",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "taxBurdenSource",
+                      "value": "<taxBurdenSource>"
+                    }
+                  ]
+                },
+                "benefitCode": {
+                  "summary": "benefitCode",
+                  "description": "Tax benefit code (minimum 0)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "benefitCode",
+                      "value": 1
+                    }
+                  ]
+                },
+                "isSimplesNacionalOptant": {
+                  "summary": "isSimplesNacionalOptant",
+                  "description": "Whether the company opted for Simples Nacional",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "isSimplesNacionalOptant",
+                      "value": true
+                    }
+                  ]
+                },
+                "showInvoiceNotes": {
+                  "summary": "showInvoiceNotes",
+                  "description": "Show the invoice notes on the NFE",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "showInvoiceNotes",
+                      "value": true
+                    }
+                  ]
+                },
+                "showNetValue": {
+                  "summary": "showNetValue",
+                  "description": "Show the net value on the NFE",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "showNetValue",
+                      "value": true
+                    }
+                  ]
+                },
+                "showFixedRules": {
+                  "summary": "showFixedRules",
+                  "description": "Show the fixed rules",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "showFixedRules",
+                      "value": true
+                    }
+                  ]
+                },
+                "taxAssessmentRegime": {
+                  "summary": "taxAssessmentRegime",
+                  "description": "Tax assessment regime: `FEDERAL_AND_MUNICIPAL_BY_SIMPLES`, `FEDERAL_BY_SIMPLES_AND_MUNICIPAL_OUTSIDE`, `FEDERAL_AND_MUNICIPAL_OUTSIDE`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "taxAssessmentRegime",
+                      "value": "FEDERAL_AND_MUNICIPAL_BY_SIMPLES"
+                    }
+                  ]
+                },
+                "pisCofinsCsllWithholding": {
+                  "summary": "pisCofinsCsllWithholding",
+                  "description": "PIS, COFINS and CSLL withholding type: `NONE_WITHHELD`, `ALL_WITHHELD`, `PIS_AND_COFINS_WITHHELD`, `PIS_WITHHELD`, `COFINS_WITHHELD`, `COFINS_AND_CSLL_WITHHELD`, `CSLL_WITHHELD`, `PIS_AND_CSLL_WITHHELD`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "pisCofinsCsllWithholding",
+                      "value": "NONE_WITHHELD"
+                    }
+                  ]
+                },
+                "simplesNacionalOptantType": {
+                  "summary": "simplesNacionalOptantType",
+                  "description": "Simples Nacional optant type: `TRADITIONAL`, `HYBRID`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "simplesNacionalOptantType",
+                      "value": "TRADITIONAL"
+                    }
+                  ]
+                },
+                "pisRate": {
+                  "summary": "pisRate",
+                  "description": "PIS rate, in percent (0 to 100)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "pisRate",
+                      "value": 1.5
+                    }
+                  ]
+                },
+                "cofinsRate": {
+                  "summary": "cofinsRate",
+                  "description": "COFINS rate, in percent (0 to 100)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "cofinsRate",
+                      "value": 1.5
+                    }
+                  ]
+                },
+                "parentCompanyId": {
+                  "summary": "parentCompanyId",
+                  "description": "Parent billing company unique identifier. It cannot be the company itself nor one of its descendants",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "parentCompanyId",
+                      "value": "<parent_company_unique_identifier>"
+                    }
+                  ]
+                },
+                "invoiceProvider": {
+                  "summary": "invoiceProvider",
+                  "description": "NFSe integration provider: `TECNOSPEED_MANAGER_SAAS`, `TECNOSPEED_PLUGNOTAS_NACIONAL`, `TECNOSPEED_PLUGNOTAS_PROPRIO`, `COMPANY_BLOCKED`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "invoiceProvider",
+                      "value": "TECNOSPEED_MANAGER_SAAS"
+                    }
+                  ]
+                },
+                "forcedInvoiceProvider": {
+                  "summary": "forcedInvoiceProvider",
+                  "description": "Forced NFSe provider, which overrides `invoiceProvider`: `TECNOSPEED_MANAGER_SAAS`, `TECNOSPEED_PLUGNOTAS_NACIONAL`, `TECNOSPEED_PLUGNOTAS_PROPRIO`, `COMPANY_BLOCKED`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "forcedInvoiceProvider",
+                      "value": "TECNOSPEED_MANAGER_SAAS"
+                    }
+                  ]
+                },
+                "acceptanceStatus": {
+                  "summary": "acceptanceStatus",
+                  "description": "NFSe integration acceptance status: `NOT_ACCEPTED`, `ACCEPTED`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "acceptanceStatus",
+                      "value": "NOT_ACCEPTED"
+                    }
+                  ]
+                },
+                "invoiceSeries": {
+                  "summary": "invoiceSeries",
+                  "description": "NFSe series",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "invoiceSeries",
+                      "value": "<invoiceSeries>"
+                    }
+                  ]
+                },
+                "federalTaxValue": {
+                  "summary": "federalTaxValue",
+                  "description": "Federal taxes value (minimum 0)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "federalTaxValue",
+                      "value": 1.5
+                    }
+                  ]
+                },
+                "municipalTaxValue": {
+                  "summary": "municipalTaxValue",
+                  "description": "Municipal taxes value (minimum 0)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "municipalTaxValue",
+                      "value": 1.5
+                    }
+                  ]
+                },
+                "stateTaxValue": {
+                  "summary": "stateTaxValue",
+                  "description": "State taxes value (minimum 0)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "stateTaxValue",
+                      "value": 1.5
+                    }
+                  ]
+                },
+                "usesNationalIssuer": {
+                  "summary": "usesNationalIssuer",
+                  "description": "Whether the company uses the national NFSe issuer",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "usesNationalIssuer",
+                      "value": true
+                    }
+                  ]
+                },
+                "ibsCbsTaxClassification": {
+                  "summary": "ibsCbsTaxClassification",
+                  "description": "IBS/CBS tax classification",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "ibsCbsTaxClassification",
+                      "value": "<ibsCbsTaxClassification>"
+                    }
+                  ]
+                },
+                "nbsCode": {
+                  "summary": "nbsCode",
+                  "description": "NBS code",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "nbsCode",
+                      "value": "<nbsCode>"
+                    }
+                  ]
+                },
+                "customFields": {
+                  "summary": "customFields",
+                  "description": "Custom fields for this billing company (up to 2000 characters when serialized)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "customFields",
+                      "value": {
+                        "<key>": "<value>"
+                      }
+                    }
+                  ]
+                },
+                "address": {
+                  "summary": "address",
+                  "description": "Address object. It replaces the whole address: whatever is not sent in the new object is cleared. Same rules as the creation (`type` fixed as `OTHER`)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "address",
+                      "value": {
+                        "streetAddress": "<street>",
+                        "streetAddressNumber": "<number>",
+                        "region": {
+                          "name": "SP"
+                        },
+                        "locality": {
+                          "name": "<city>"
+                        },
+                        "postalCode": "01001000"
+                      }
+                    }
+                  ]
+                },
+                "phone": {
+                  "summary": "phone",
+                  "description": "Phone object, or `null` to clear it. It replaces the whole object: whatever is not sent is cleared. `type` must be `work`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "phone",
+                      "value": {
+                        "type": "work",
+                        "value": "<phone_number>"
+                      }
+                    }
+                  ]
+                },
+                "fax": {
+                  "summary": "fax",
+                  "description": "Fax object, or `null` to clear it. It replaces the whole object: whatever is not sent is cleared. `type` must be `fax`",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "fax",
+                      "value": {
+                        "type": "fax",
+                        "value": "<phone_number>"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Billing Company"
+        ],
+        "summary": "/billingCompanies/:id",
+        "description": "**Delete a billing company by unique identifier**<br />\nThe deletion is physical. A company referenced by other records (any foreign key) cannot be deleted (returns error)\n",
+        "operationId": "billingCompanies-id-delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clientContacts": {
+      "get": {
+        "tags": [
+          "Client contact"
+        ],
+        "summary": "/clientContacts",
+        "description": "**Fetch client contacts paginated**<br />\nRead-only resource. Lists the active client contacts that feed the contract form. Valid filter properties: `Id`, `Name`, `ClientId`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n<tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "clientContacts-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ClientContactEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/languages": {
+      "get": {
+        "tags": [
+          "Language"
+        ],
+        "summary": "/languages",
+        "description": "**Fetch languages paginated**<br />\nRead-only resource. Lists the languages of the contract form. Default order: the default language first, then by name. Valid filter properties: `Id`, `Name`, `IsDefault`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n<tr><td><b>Filtro por idioma padrão:</b><br /><code>IsDefault eq \"true\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "languages-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/LanguageEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feeInvoiceTemplates": {
+      "get": {
+        "tags": [
+          "Fee invoice template"
+        ],
+        "summary": "/feeInvoiceTemplates",
+        "description": "**Fetch fee invoice templates paginated**<br />\nRead-only resource. Lists the invoice templates applicable to fees (honorários). Valid filter properties: `Id`, `Name`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "feeInvoiceTemplates-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/FeeInvoiceTemplateEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/expenseInvoiceTemplates": {
+      "get": {
+        "tags": [
+          "Expense invoice template"
+        ],
+        "summary": "/expenseInvoiceTemplates",
+        "description": "**Fetch expense invoice templates paginated**<br />\nRead-only resource. Lists the invoice templates applicable to expenses (despesas). Valid filter properties: `Id`, `Name`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "expenseInvoiceTemplates-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ExpenseInvoiceTemplateEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/currencies": {
+      "get": {
+        "tags": [
+          "Currency"
+        ],
+        "summary": "/currencies",
+        "description": "**Fetch currencies paginated**<br />\nRead-only resource. Lists the currencies. Valid filter properties: `Id`, `Name`, `Code`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n<tr><td><b>Filtro por sigla:</b><br /><code>Code co \"Teste\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "currencies-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CurrencyEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/taxGroups": {
+      "get": {
+        "tags": [
+          "Tax group"
+        ],
+        "summary": "/taxGroups",
+        "description": "**Fetch tax groups paginated**<br />\nRead-only resource. Lists the tax groups. Valid filter properties: `Id`, `Name`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "taxGroups-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/TaxGroupEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/paymentMethods": {
+      "get": {
+        "tags": [
+          "Payment method"
+        ],
+        "summary": "/paymentMethods",
+        "description": "**Fetch payment methods paginated**<br />\nRead-only resource. Lists the payment methods of the contract form. Valid filter properties: `Id`, `Name`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "paymentMethods-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/PaymentMethodEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/paymentTerms": {
+      "get": {
+        "tags": [
+          "Payment term"
+        ],
+        "summary": "/paymentTerms",
+        "description": "**Fetch payment terms paginated**<br />\nRead-only resource. Lists the payment terms. Valid filter properties: `Id`, `Name`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "paymentTerms-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/PaymentTermEntityGet"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reviewProfiles": {
+      "get": {
+        "tags": [
+          "Review profile"
+        ],
+        "summary": "/reviewProfiles",
+        "description": "**Fetch review profiles paginated**<br />\nRead-only resource. Lists the review profiles. Valid filter properties: `Id`, `Name`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n</table>\n\n</details>\n",
+        "operationId": "reviewProfiles-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/StartIndex"
+          },
+          {
+            "$ref": "#/components/parameters/Count"
+          },
+          {
+            "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ListResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "Resources": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ReviewProfileEntityGet"
                           }
                         }
                       }
@@ -10336,7 +12503,7 @@
               "string",
               "null"
             ],
-            "description": "**Classificação do andamento**",
+            "description": "**Classificação do andamento**<br />A lista de classificações vem de `/entryClassifications`. Nome que não existe na lista não gera erro: o andamento fica sem classificação",
             "example": "<classificacao_do_andamento>"
           },
           "description": {
@@ -10348,6 +12515,15 @@
             "type": "boolean",
             "example": false,
             "description": "**Indica se o andamento é de uso interno**"
+          },
+          "templateId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "example": "<unique_identifier_do_modelo>",
+            "description": "**Identificador do modelo de andamento usado**<br />\nA lista de modelos vem de `/entryTemplates`. Modelo inexistente retorna erro. No `PATCH`, sem esta propriedade o modelo atual é mantido\n"
           },
           "createdBy": {
             "description": "**Autor do andamento**<br />\nSomente `id` é considerado (o `name` é ignorado). Sem `id`, o autor é o funcionário ativo cujo e-mail é o do usuário logado. Funcionário inexistente ou demitido retorna o erro `Author was not found`\n",
@@ -11925,7 +14101,7 @@
                   "string",
                   "null"
                 ],
-                "description": "**Classificação do andamento**",
+                "description": "**Classificação do andamento**<br />A lista de classificações vem de `/entryClassifications`",
                 "example": "<classificacao_do_andamento>"
               },
               "description": {
@@ -11946,6 +14122,24 @@
                 "format": "uuid",
                 "description": "**Identificador da publicação que criou esse andamento (se houver)**",
                 "example": "<unique_identifier_da_publicacao>"
+              },
+              "templateId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "**Identificador do modelo de andamento usado (se houver)**<br />Vem de `/entryTemplates`",
+                "example": "<unique_identifier_do_modelo>"
+              },
+              "isEditable": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "readOnly": true,
+                "description": "**Indica se o usuário autenticado pode editar o andamento**<br />Verdadeiro para o responsável pelo caso, os co-responsáveis e o autor do andamento. Somente leitura",
+                "example": true
               },
               "createdAt": {
                 "type": "string",
@@ -12500,6 +14694,24 @@
                 ],
                 "format": "uuid",
                 "description": "**Garantia que custeou o cumprimento**<br />Vínculo opcional",
+                "example": "<global_unique_identifier>"
+              },
+              "decisionId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "**Decisão do caso à qual o cumprimento está vinculado**<br />Vínculo opcional",
+                "example": "<global_unique_identifier>"
+              },
+              "caseId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "**Caso ao qual o pedido pertence**<br />Somente leitura",
                 "example": "<global_unique_identifier>"
               },
               "customFields": {
@@ -15021,6 +17233,15 @@
             "description": "**Garantia que custeia o cumprimento**<br />Vínculo opcional",
             "example": "<global_unique_identifier>"
           },
+          "decisionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "**Decisão do caso à qual o cumprimento está vinculado**<br />Vínculo opcional; deve ser do mesmo caso do pedido",
+            "example": "<global_unique_identifier>"
+          },
           "customFields": {
             "type": "object",
             "example": {},
@@ -16173,6 +18394,86 @@
           "Status",
           "Gender",
           "Identities"
+        ]
+      },
+      "EntryClassificationEntityGet": {
+        "title": "EntryClassification",
+        "type": "object",
+        "description": "**Classificação de andamento**<br />\nO `name` é o valor aceito em `classification` de `/entries`.\n",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "**Nome da classificação**",
+                "example": "<nome_da_classificacao>"
+              },
+              "order": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "**Posição de exibição da classificação**",
+                "example": 1
+              },
+              "showInReport": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "**Indica se os andamentos com esta classificação aparecem nos relatórios**",
+                "example": true
+              }
+            }
+          }
+        ]
+      },
+      "EntryTemplateEntityGet": {
+        "title": "EntryTemplate",
+        "type": "object",
+        "description": "**Modelo de andamento**<br />\nTexto pronto que pode ser copiado para o `description` de um andamento. O `id` é o valor aceito em `templateId` de `/entries`.\n",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "**Nome do modelo**",
+                "example": "<nome_do_modelo>"
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "**Texto do modelo**",
+                "example": "<texto_do_modelo>"
+              },
+              "caseType": {
+                "description": "**Tipo de caso a que o modelo se aplica**",
+                "$ref": "#/components/schemas/RamosJudicial"
+              },
+              "identities": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LegacyIdentityEntityGet"
+                }
+              }
+            }
+          }
         ]
       },
       "ExternalServiceProviderGet": {
@@ -18110,6 +20411,30 @@
                 "example": "string de exemplo",
                 "description": ""
               },
+              "automaticClassification": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "MOVIMENTACAO_PROCESSUAL",
+                  "PUBLICACAO_PROCESSUAL",
+                  "PUBLICACAO_GERAL",
+                  "NOVA_DISTRIBUICAO",
+                  "CADASTRO_AGENDADO",
+                  "STATUS_PEDIDO",
+                  "MUDANCAS_PROCESSO",
+                  "FALHA_MONITORAMENTO",
+                  "NOVA_CIP_PROCON",
+                  "MUDANCA_CONTEUDO",
+                  "NOVA_INTIMACAO",
+                  "RETORNO_SOLICITACAO",
+                  "RELATORIO_CONCLUIDO",
+                  null
+                ],
+                "example": "NOVA_INTIMACAO",
+                "description": "**Classificação automática atribuída pelo provedor de captura**<br />Define a classificação do andamento criado ao vincular ao caso"
+              },
               "caseInfo": {
                 "oneOf": [
                   {
@@ -18264,6 +20589,30 @@
             "example": "string de exemplo",
             "description": ""
           },
+          "automaticClassification": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "MOVIMENTACAO_PROCESSUAL",
+              "PUBLICACAO_PROCESSUAL",
+              "PUBLICACAO_GERAL",
+              "NOVA_DISTRIBUICAO",
+              "CADASTRO_AGENDADO",
+              "STATUS_PEDIDO",
+              "MUDANCAS_PROCESSO",
+              "FALHA_MONITORAMENTO",
+              "NOVA_CIP_PROCON",
+              "MUDANCA_CONTEUDO",
+              "NOVA_INTIMACAO",
+              "RETORNO_SOLICITACAO",
+              "RELATORIO_CONCLUIDO",
+              null
+            ],
+            "example": "NOVA_INTIMACAO",
+            "description": "**Classificação automática atribuída pelo provedor de captura**<br />Define a classificação do andamento criado ao vincular ao caso"
+          },
           "courtLevel": {
             "oneOf": [
               {
@@ -18393,10 +20742,69 @@
                   "pt-BR": "<nome_pt_br>",
                   "en-US": "<name_en_us>"
                 }
+              },
+              "createdBy": {
+                "description": "**Collaborator who created the record (null when not set)**",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "updatedBy": {
+                "description": "**Collaborator who last updated the record (null when not set)**",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             }
           }
         ]
+      },
+      "JudgementContentEntityWrite": {
+        "title": "JudgementContentEntity",
+        "description": "Judgement content",
+        "type": "object",
+        "required": [
+          "trialTypeId",
+          "name"
+        ],
+        "properties": {
+          "trialTypeId": {
+            "type": "string",
+            "format": "uuid",
+            "example": "<trial_type_uuid>",
+            "description": "**Trial type unique identifier** (required, must exist; cannot be changed after creation)"
+          },
+          "name": {
+            "type": "object",
+            "description": "**Localized name** (`pt-BR` required)",
+            "required": [
+              "pt-BR"
+            ],
+            "properties": {
+              "pt-BR": {
+                "type": "string",
+                "example": "<nome_pt_br>"
+              },
+              "en-US": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<name_en_us>"
+              }
+            }
+          }
+        }
       },
       "ProceduralMatterEntityGet": {
         "title": "Procedural Matter",
@@ -18480,10 +20888,48 @@
                 ],
                 "example": "<remedy_name>",
                 "description": "**Remedy name**<br />Filterable by `Name.pt-BR`"
+              },
+              "createdBy": {
+                "description": "**Collaborator who created the record (null when not set)**",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "updatedBy": {
+                "description": "**Collaborator who last updated the record (null when not set)**",
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SimpleEntityGet"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             }
           }
         ]
+      },
+      "RemedyEntityWrite": {
+        "title": "RemedyEntity",
+        "description": "Remedy",
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "<remedy_name>",
+            "description": "**Remedy name** (required, up to 100 characters, unique ignoring case)"
+          }
+        }
       },
       "ApplicantEntityGet": {
         "title": "Applicant",
@@ -18510,6 +20956,719 @@
                 ],
                 "example": "<email>",
                 "description": "**Applicant's e-mail**"
+              }
+            }
+          }
+        ]
+      },
+      "TaxAssessmentRegime": {
+        "title": "TaxAssessmentRegime",
+        "type": "string",
+        "example": "FEDERAL_AND_MUNICIPAL_BY_SIMPLES",
+        "description": "**Tax assessment regime**<br />\n**Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />\nFEDERAL_AND_MUNICIPAL_BY_SIMPLES<br />\nFEDERAL_BY_SIMPLES_AND_MUNICIPAL_OUTSIDE<br />\nFEDERAL_AND_MUNICIPAL_OUTSIDE<br />\n"
+      },
+      "PisCofinsCsllWithholdingType": {
+        "title": "PisCofinsCsllWithholdingType",
+        "type": "string",
+        "example": "NONE_WITHHELD",
+        "description": "**PIS, COFINS and CSLL withholding type**<br />\n**Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />\nNONE_WITHHELD<br />\nALL_WITHHELD<br />\nPIS_AND_COFINS_WITHHELD<br />\nPIS_WITHHELD<br />\nCOFINS_WITHHELD<br />\nCOFINS_AND_CSLL_WITHHELD<br />\nCSLL_WITHHELD<br />\nPIS_AND_CSLL_WITHHELD<br />\n"
+      },
+      "SimplesNacionalOptantType": {
+        "title": "SimplesNacionalOptantType",
+        "type": "string",
+        "example": "TRADITIONAL",
+        "description": "**Simples Nacional optant type**<br />\n**Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />\nTRADITIONAL<br />\nHYBRID<br />\n"
+      },
+      "InvoiceIntegrationProvider": {
+        "title": "InvoiceIntegrationProvider",
+        "type": "string",
+        "example": "TECNOSPEED_MANAGER_SAAS",
+        "description": "**NFSe integration provider**<br />\n**Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />\nTECNOSPEED_MANAGER_SAAS<br />\nTECNOSPEED_PLUGNOTAS_NACIONAL<br />\nTECNOSPEED_PLUGNOTAS_PROPRIO<br />\nCOMPANY_BLOCKED<br />\n"
+      },
+      "InvoiceAcceptanceStatus": {
+        "title": "InvoiceAcceptanceStatus",
+        "type": "string",
+        "example": "NOT_ACCEPTED",
+        "description": "**NFSe integration acceptance status**<br />\n**Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />\nNOT_ACCEPTED<br />\nACCEPTED<br />\n"
+      },
+      "BillingCompanyEntityGet": {
+        "title": "BillingCompany",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 100,
+                "description": "**Company name (razão social)**"
+              },
+              "document": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 14,
+                "description": "**CNPJ** (14 numeric or alphanumeric characters)"
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 50,
+                "description": "**Company e-mail**"
+              },
+              "neighborhood": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 30,
+                "description": "**Neighborhood**"
+              },
+              "countryId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "**Country code** (integer id of the country table; required, minimum 1)"
+              },
+              "cityId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "**City code**, used to issue the NFSe (minimum 1)"
+              },
+              "municipalRegistration": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 50,
+                "description": "**Municipal registration**"
+              },
+              "stateRegistration": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 50,
+                "description": "**State registration**"
+              },
+              "isLawFirm": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "**Whether the company is a law firm**"
+              },
+              "serviceDescription": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 500,
+                "description": "**Service description printed on the invoice**"
+              },
+              "issServiceCode": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "**ISS service code** (minimum 0)"
+              },
+              "taxStatusId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "**ISS tax status code**, a per-city catalog (minimum 0)"
+              },
+              "specialTaxRegimeId": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "**ISS special tax regime code**, a per-city catalog (minimum 0)"
+              },
+              "taxBurdenPercentage": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "**Tax burden, in percent** (0 to 100)"
+              },
+              "taxBurdenSource": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 10,
+                "description": "**Tax burden source**"
+              },
+              "benefitCode": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "**Tax benefit code** (minimum 0)"
+              },
+              "isSimplesNacionalOptant": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "**Whether the company opted for Simples Nacional**"
+              },
+              "showInvoiceNotes": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "**Show the invoice notes on the NFE**"
+              },
+              "showNetValue": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "**Show the net value on the NFE**"
+              },
+              "showFixedRules": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "**Show the fixed rules**"
+              },
+              "taxAssessmentRegime": {
+                "$ref": "#/components/schemas/TaxAssessmentRegime"
+              },
+              "pisCofinsCsllWithholding": {
+                "$ref": "#/components/schemas/PisCofinsCsllWithholdingType"
+              },
+              "simplesNacionalOptantType": {
+                "$ref": "#/components/schemas/SimplesNacionalOptantType"
+              },
+              "pisRate": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "**PIS rate, in percent** (0 to 100)"
+              },
+              "cofinsRate": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "**COFINS rate, in percent** (0 to 100)"
+              },
+              "parentCompanyId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "**Parent billing company unique identifier**. It cannot be the company itself nor one of its descendants"
+              },
+              "invoiceProvider": {
+                "$ref": "#/components/schemas/InvoiceIntegrationProvider"
+              },
+              "forcedInvoiceProvider": {
+                "$ref": "#/components/schemas/InvoiceIntegrationProvider"
+              },
+              "acceptanceStatus": {
+                "$ref": "#/components/schemas/InvoiceAcceptanceStatus"
+              },
+              "invoiceSeries": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 50,
+                "description": "**NFSe series**"
+              },
+              "federalTaxValue": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "**Federal taxes value** (minimum 0)"
+              },
+              "municipalTaxValue": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "**Municipal taxes value** (minimum 0)"
+              },
+              "stateTaxValue": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "**State taxes value** (minimum 0)"
+              },
+              "usesNationalIssuer": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "**Whether the company uses the national NFSe issuer**"
+              },
+              "ibsCbsTaxClassification": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 20,
+                "description": "**IBS/CBS tax classification**"
+              },
+              "nbsCode": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 20,
+                "description": "**NBS code**"
+              },
+              "customFields": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "example": {},
+                "description": "**Custom fields for this billing company** (up to 2000 characters when serialized)"
+              },
+              "address": {
+                "$ref": "#/components/schemas/AddressEntityGet",
+                "description": "**Company address**<br />`type` is always `OTHER` and `primary` is `true`; the address has no `id`"
+              },
+              "phone": {
+                "$ref": "#/components/schemas/PhoneNumberEntityGet",
+                "description": "**Company phone** (`type` is always `work`)"
+              },
+              "fax": {
+                "$ref": "#/components/schemas/PhoneNumberEntityGet",
+                "description": "**Company fax** (`type` is always `fax`)"
+              }
+            }
+          }
+        ]
+      },
+      "BillingCompanyEntityWrite": {
+        "title": "BillingCompanyEntity",
+        "description": "Billing company",
+        "type": "object",
+        "required": [
+          "address",
+          "name",
+          "neighborhood",
+          "countryId"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "**Company name (razão social)**"
+          },
+          "document": {
+            "type": "string",
+            "maxLength": 14,
+            "description": "**CNPJ** (14 numeric or alphanumeric characters)"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "**Company e-mail**"
+          },
+          "neighborhood": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "**Neighborhood**"
+          },
+          "countryId": {
+            "type": "integer",
+            "description": "**Country code** (integer id of the country table; required, minimum 1)"
+          },
+          "cityId": {
+            "type": "integer",
+            "description": "**City code**, used to issue the NFSe (minimum 1)"
+          },
+          "municipalRegistration": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "**Municipal registration**"
+          },
+          "stateRegistration": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "**State registration**"
+          },
+          "isLawFirm": {
+            "type": "boolean",
+            "description": "**Whether the company is a law firm**"
+          },
+          "serviceDescription": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "**Service description printed on the invoice**"
+          },
+          "issServiceCode": {
+            "type": "integer",
+            "description": "**ISS service code** (minimum 0)"
+          },
+          "taxStatusId": {
+            "type": "integer",
+            "description": "**ISS tax status code**, a per-city catalog (minimum 0)"
+          },
+          "specialTaxRegimeId": {
+            "type": "integer",
+            "description": "**ISS special tax regime code**, a per-city catalog (minimum 0)"
+          },
+          "taxBurdenPercentage": {
+            "type": "number",
+            "description": "**Tax burden, in percent** (0 to 100)"
+          },
+          "taxBurdenSource": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "**Tax burden source**"
+          },
+          "benefitCode": {
+            "type": "integer",
+            "description": "**Tax benefit code** (minimum 0)"
+          },
+          "isSimplesNacionalOptant": {
+            "type": "boolean",
+            "description": "**Whether the company opted for Simples Nacional**"
+          },
+          "showInvoiceNotes": {
+            "type": "boolean",
+            "description": "**Show the invoice notes on the NFE**"
+          },
+          "showNetValue": {
+            "type": "boolean",
+            "description": "**Show the net value on the NFE**"
+          },
+          "showFixedRules": {
+            "type": "boolean",
+            "description": "**Show the fixed rules**"
+          },
+          "taxAssessmentRegime": {
+            "$ref": "#/components/schemas/TaxAssessmentRegime"
+          },
+          "pisCofinsCsllWithholding": {
+            "$ref": "#/components/schemas/PisCofinsCsllWithholdingType"
+          },
+          "simplesNacionalOptantType": {
+            "$ref": "#/components/schemas/SimplesNacionalOptantType"
+          },
+          "pisRate": {
+            "type": "number",
+            "description": "**PIS rate, in percent** (0 to 100)"
+          },
+          "cofinsRate": {
+            "type": "number",
+            "description": "**COFINS rate, in percent** (0 to 100)"
+          },
+          "parentCompanyId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "**Parent billing company unique identifier**. It cannot be the company itself nor one of its descendants"
+          },
+          "invoiceProvider": {
+            "$ref": "#/components/schemas/InvoiceIntegrationProvider"
+          },
+          "forcedInvoiceProvider": {
+            "$ref": "#/components/schemas/InvoiceIntegrationProvider"
+          },
+          "acceptanceStatus": {
+            "$ref": "#/components/schemas/InvoiceAcceptanceStatus"
+          },
+          "invoiceSeries": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "**NFSe series**"
+          },
+          "federalTaxValue": {
+            "type": "number",
+            "description": "**Federal taxes value** (minimum 0)"
+          },
+          "municipalTaxValue": {
+            "type": "number",
+            "description": "**Municipal taxes value** (minimum 0)"
+          },
+          "stateTaxValue": {
+            "type": "number",
+            "description": "**State taxes value** (minimum 0)"
+          },
+          "usesNationalIssuer": {
+            "type": "boolean",
+            "description": "**Whether the company uses the national NFSe issuer**"
+          },
+          "ibsCbsTaxClassification": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "**IBS/CBS tax classification**"
+          },
+          "nbsCode": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "**NBS code**"
+          },
+          "customFields": {
+            "type": "object",
+            "example": {},
+            "description": "**Custom fields for this billing company** (up to 2000 characters when serialized)"
+          },
+          "address": {
+            "$ref": "#/components/schemas/AddressEntityWrite",
+            "description": "**Company address** (required)<br />Street (up to 50 characters), state (`region`, 2 letters), postal code (8 digits) and city (`locality`, up to 30 characters) are required. `type` is fixed as `OTHER`"
+          },
+          "phone": {
+            "$ref": "#/components/schemas/PhoneNumberEntityWrite",
+            "description": "**Company phone**<br />`type`, when sent, must be `work`. Numbers with 10 or more digits carry the area code in the first 2 digits; `extension` has only digits (up to 9)"
+          },
+          "fax": {
+            "$ref": "#/components/schemas/PhoneNumberEntityWrite",
+            "description": "**Company fax**<br />`type`, when sent, must be `fax`. Same number format as `phone`"
+          }
+        }
+      },
+      "ClientContactEntityGet": {
+        "title": "Client contact",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<nome>",
+                "description": "**Contact name**"
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<email>",
+                "description": "**Contact e-mail**"
+              }
+            }
+          }
+        ]
+      },
+      "LanguageEntityGet": {
+        "title": "Language",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<idioma>",
+                "description": "**Language name**"
+              },
+              "isDefault": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "**Whether it is the default language**"
+              }
+            }
+          }
+        ]
+      },
+      "FeeInvoiceTemplateEntityGet": {
+        "title": "Fee invoice template",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<nome>",
+                "description": "**Template name**"
+              }
+            }
+          }
+        ]
+      },
+      "ExpenseInvoiceTemplateEntityGet": {
+        "title": "Expense invoice template",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<nome>",
+                "description": "**Template name**"
+              }
+            }
+          }
+        ]
+      },
+      "CurrencyEntityGet": {
+        "title": "Currency",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<moeda>",
+                "description": "**Currency name**"
+              },
+              "code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<sigla>",
+                "description": "**Currency code (sigla)**"
+              },
+              "symbol": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<simbolo>",
+                "description": "**Currency symbol**"
+              }
+            }
+          }
+        ]
+      },
+      "TaxGroupEntityGet": {
+        "title": "Tax group",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<nome>",
+                "description": "**Tax group name**"
+              }
+            }
+          }
+        ]
+      },
+      "PaymentMethodEntityGet": {
+        "title": "Payment method",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<nome>",
+                "description": "**Payment method name**"
+              }
+            }
+          }
+        ]
+      },
+      "PaymentTermEntityGet": {
+        "title": "Payment term",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<nome>",
+                "description": "**Payment term name**"
+              }
+            }
+          }
+        ]
+      },
+      "ReviewProfileEntityGet": {
+        "title": "Review profile",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResourceGet"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<nome>",
+                "description": "**Review profile name**"
               }
             }
           }

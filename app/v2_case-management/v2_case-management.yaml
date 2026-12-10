@@ -1,7 +1,7 @@
 # https://redocly.com/docs/openapi-visual-reference/info/
 openapi: 3.1.1
 info:
-  version: 4.0.8
+  version: 4.0.9
   title: "Looplex Case Management"
   termsOfService: "https://docs.looplex.com.br/legal/termos-de-uso"
   contact:
@@ -170,6 +170,12 @@ paths:
       $ref: entry\public@entries-get.yaml
     post:
       $ref: entry\public@entries-post.yaml
+  /entryClassifications:
+    get:
+      $ref: entry\public@entryClassifications-get.yaml
+  /entryTemplates:
+    get:
+      $ref: entry\public@entryTemplates-get.yaml
 
   # External service provider
   /externalServiceProviders:
@@ -232,6 +238,9 @@ paths:
       $ref: performance\public@performances-get.yaml
     post:
       $ref: performance\public@performances-post.yaml
+  /performances/batch:
+    post:
+      $ref: performance\public@performances@batch-post.yaml
   /performances/{id}:
     get:
       $ref: performance\public@performances@performance_id-get.yaml
@@ -394,6 +403,15 @@ paths:
   /judgementContents:
     get:
       $ref: judgement_contents\public@judgementContents-get.yaml
+    post:
+      $ref: judgement_contents\public@judgementContents-post.yaml
+  /judgementContents/{id}:
+    get:
+      $ref: judgement_contents\public@judgementContents@id-get.yaml
+    patch:
+      $ref: judgement_contents\public@judgementContents@id-patch.yaml
+    delete:
+      $ref: judgement_contents\public@judgementContents@id-delete.yaml
 
   # Procedural Matters
   /proceduralMatters:
@@ -404,11 +422,63 @@ paths:
   /remedies:
     get:
       $ref: remedies\public@remedies-get.yaml
+    post:
+      $ref: remedies\public@remedies-post.yaml
+  /remedies/{id}:
+    get:
+      $ref: remedies\public@remedies@id-get.yaml
+    patch:
+      $ref: remedies\public@remedies@id-patch.yaml
+    delete:
+      $ref: remedies\public@remedies@id-delete.yaml
 
   # Applicants
   /applicants:
     get:
       $ref: applicants\public@applicants-get.yaml
+
+  # Billing Companies
+  /billingCompanies:
+    get:
+      $ref: billing_companies\public@billingCompanies-get.yaml
+    post:
+      $ref: billing_companies\public@billingCompanies-post.yaml
+  /billingCompanies/{id}:
+    get:
+      $ref: billing_companies\public@billingCompanies@id-get.yaml
+    patch:
+      $ref: billing_companies\public@billingCompanies@id-patch.yaml
+    delete:
+      $ref: billing_companies\public@billingCompanies@id-delete.yaml
+
+  # Contract form lists (read-only)
+  /clientContacts:
+    get:
+      $ref: contract_lists\public@clientContacts-get.yaml
+  /languages:
+    get:
+      $ref: contract_lists\public@languages-get.yaml
+  /feeInvoiceTemplates:
+    get:
+      $ref: contract_lists\public@feeInvoiceTemplates-get.yaml
+  /expenseInvoiceTemplates:
+    get:
+      $ref: contract_lists\public@expenseInvoiceTemplates-get.yaml
+  /currencies:
+    get:
+      $ref: contract_lists\public@currencies-get.yaml
+  /taxGroups:
+    get:
+      $ref: contract_lists\public@taxGroups-get.yaml
+  /paymentMethods:
+    get:
+      $ref: contract_lists\public@paymentMethods-get.yaml
+  /paymentTerms:
+    get:
+      $ref: contract_lists\public@paymentTerms-get.yaml
+  /reviewProfiles:
+    get:
+      $ref: contract_lists\public@reviewProfiles-get.yaml
 
   # Trial Types
   /trialTypes:

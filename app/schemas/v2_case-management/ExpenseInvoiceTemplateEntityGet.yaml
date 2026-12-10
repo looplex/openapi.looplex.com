@@ -1,0 +1,10 @@
+title: Expense invoice template
+type: object
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      name:
+        type: [string, "null"]
+        example: <nome>
+        description: "**Template name**"

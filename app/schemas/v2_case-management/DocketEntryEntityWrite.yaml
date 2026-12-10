@@ -67,6 +67,25 @@ properties:
     maxLength: 255
     example: "string de exemplo"
     description: ""
+  automaticClassification:
+    type: [string, "null"]
+    enum:
+      - MOVIMENTACAO_PROCESSUAL
+      - PUBLICACAO_PROCESSUAL
+      - PUBLICACAO_GERAL
+      - NOVA_DISTRIBUICAO
+      - CADASTRO_AGENDADO
+      - STATUS_PEDIDO
+      - MUDANCAS_PROCESSO
+      - FALHA_MONITORAMENTO
+      - NOVA_CIP_PROCON
+      - MUDANCA_CONTEUDO
+      - NOVA_INTIMACAO
+      - RETORNO_SOLICITACAO
+      - RELATORIO_CONCLUIDO
+      - null
+    example: NOVA_INTIMACAO
+    description: "**Classificação automática atribuída pelo provedor de captura**<br />Define a classificação do andamento criado ao vincular ao caso"
   courtLevel:
     oneOf:
       - $ref: ../../enums/v2_case-management/Instance.yaml

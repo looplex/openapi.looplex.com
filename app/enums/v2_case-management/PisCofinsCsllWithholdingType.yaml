@@ -1,0 +1,14 @@
+title: PisCofinsCsllWithholdingType
+type: string
+example: NONE_WITHHELD
+description: |
+  **PIS, COFINS and CSLL withholding type**<br />
+  **Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />
+  NONE_WITHHELD<br />
+  ALL_WITHHELD<br />
+  PIS_AND_COFINS_WITHHELD<br />
+  PIS_WITHHELD<br />
+  COFINS_WITHHELD<br />
+  COFINS_AND_CSLL_WITHHELD<br />
+  CSLL_WITHHELD<br />
+  PIS_AND_CSLL_WITHHELD<br />

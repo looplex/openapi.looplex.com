@@ -1,0 +1,8 @@
+title: SimplesNacionalOptantType
+type: string
+example: TRADITIONAL
+description: |
+  **Simples Nacional optant type**<br />
+  **Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />
+  TRADITIONAL<br />
+  HYBRID<br />

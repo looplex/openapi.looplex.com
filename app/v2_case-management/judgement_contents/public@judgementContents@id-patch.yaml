@@ -1,0 +1,50 @@
+tags:
+  - Judgement Content
+summary: "/judgementContents/:id"
+description: |
+  **Patch judgement content**<br />
+  Only the properties listed in the request examples can be patched, and only with the `replace` operation. `trialTypeId` cannot be changed after creation. Select the property in the examples list to see the body format.
+
+operationId: judgementContents-id-patch
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+requestBody:
+  content:
+    application/json:
+      schema:
+        type: array
+        items:
+          $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        name-pt-BR:
+          summary: "name/pt-BR"
+          description: "Name in Portuguese (string, required)"
+          value:
+            - op: replace
+              path: "name/pt-BR"
+              value: "<nome_pt_br>"
+        name-en-US:
+          summary: "name/en-US"
+          description: "Name in English (string)"
+          value:
+            - op: replace
+              path: "name/en-US"
+              value: "<name_en_us>"
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

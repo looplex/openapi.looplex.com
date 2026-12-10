@@ -1,0 +1,24 @@
+title: JudgementContentEntity
+description: Judgement content
+type: object
+required:
+  - trialTypeId
+  - name
+properties:
+  trialTypeId:
+    type: string
+    format: uuid
+    example: <trial_type_uuid>
+    description: "**Trial type unique identifier** (required, must exist; cannot be changed after creation)"
+  name:
+    type: object
+    description: "**Localized name** (`pt-BR` required)"
+    required:
+      - pt-BR
+    properties:
+      pt-BR:
+        type: string
+        example: <nome_pt_br>
+      en-US:
+        type: [string, "null"]
+        example: <name_en_us>

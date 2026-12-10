@@ -1,0 +1,18 @@
+title: Currency
+type: object
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      name:
+        type: [string, "null"]
+        example: <moeda>
+        description: "**Currency name**"
+      code:
+        type: [string, "null"]
+        example: <sigla>
+        description: "**Currency code (sigla)**"
+      symbol:
+        type: [string, "null"]
+        example: <simbolo>
+        description: "**Currency symbol**"

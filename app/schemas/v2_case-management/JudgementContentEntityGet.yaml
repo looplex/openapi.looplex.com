@@ -20,3 +20,13 @@ allOf:
         example:
           pt-BR: <nome_pt_br>
           en-US: <name_en_us>
+      createdBy:
+        description: "**Collaborator who created the record (null when not set)**"
+        oneOf:
+          - $ref: ../common/SimpleEntityGet.yaml
+          - type: "null"
+      updatedBy:
+        description: "**Collaborator who last updated the record (null when not set)**"
+        oneOf:
+          - $ref: ../common/SimpleEntityGet.yaml
+          - type: "null"

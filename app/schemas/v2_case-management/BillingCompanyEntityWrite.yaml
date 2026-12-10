@@ -1,0 +1,136 @@
+title: BillingCompanyEntity
+description: Billing company
+type: object
+required:
+  - address
+  - name
+  - neighborhood
+  - countryId
+properties:
+  name:
+    type: string
+    maxLength: 100
+    description: "**Company name (razão social)**"
+  document:
+    type: string
+    maxLength: 14
+    description: "**CNPJ** (14 numeric or alphanumeric characters)"
+  email:
+    type: string
+    maxLength: 50
+    description: "**Company e-mail**"
+  neighborhood:
+    type: string
+    maxLength: 30
+    description: "**Neighborhood**"
+  countryId:
+    type: integer
+    description: "**Country code** (integer id of the country table; required, minimum 1)"
+  cityId:
+    type: integer
+    description: "**City code**, used to issue the NFSe (minimum 1)"
+  municipalRegistration:
+    type: string
+    maxLength: 50
+    description: "**Municipal registration**"
+  stateRegistration:
+    type: string
+    maxLength: 50
+    description: "**State registration**"
+  isLawFirm:
+    type: boolean
+    description: "**Whether the company is a law firm**"
+  serviceDescription:
+    type: string
+    maxLength: 500
+    description: "**Service description printed on the invoice**"
+  issServiceCode:
+    type: integer
+    description: "**ISS service code** (minimum 0)"
+  taxStatusId:
+    type: integer
+    description: "**ISS tax status code**, a per-city catalog (minimum 0)"
+  specialTaxRegimeId:
+    type: integer
+    description: "**ISS special tax regime code**, a per-city catalog (minimum 0)"
+  taxBurdenPercentage:
+    type: number
+    description: "**Tax burden, in percent** (0 to 100)"
+  taxBurdenSource:
+    type: string
+    maxLength: 10
+    description: "**Tax burden source**"
+  benefitCode:
+    type: integer
+    description: "**Tax benefit code** (minimum 0)"
+  isSimplesNacionalOptant:
+    type: boolean
+    description: "**Whether the company opted for Simples Nacional**"
+  showInvoiceNotes:
+    type: boolean
+    description: "**Show the invoice notes on the NFE**"
+  showNetValue:
+    type: boolean
+    description: "**Show the net value on the NFE**"
+  showFixedRules:
+    type: boolean
+    description: "**Show the fixed rules**"
+  taxAssessmentRegime:
+    $ref: ../../enums/v2_case-management/TaxAssessmentRegime.yaml
+  pisCofinsCsllWithholding:
+    $ref: ../../enums/v2_case-management/PisCofinsCsllWithholdingType.yaml
+  simplesNacionalOptantType:
+    $ref: ../../enums/v2_case-management/SimplesNacionalOptantType.yaml
+  pisRate:
+    type: number
+    description: "**PIS rate, in percent** (0 to 100)"
+  cofinsRate:
+    type: number
+    description: "**COFINS rate, in percent** (0 to 100)"
+  parentCompanyId:
+    type: string
+    format: uuid
+    description: "**Parent billing company unique identifier**. It cannot be the company itself nor one of its descendants"
+  invoiceProvider:
+    $ref: ../../enums/v2_case-management/InvoiceIntegrationProvider.yaml
+  forcedInvoiceProvider:
+    $ref: ../../enums/v2_case-management/InvoiceIntegrationProvider.yaml
+  acceptanceStatus:
+    $ref: ../../enums/v2_case-management/InvoiceAcceptanceStatus.yaml
+  invoiceSeries:
+    type: string
+    maxLength: 50
+    description: "**NFSe series**"
+  federalTaxValue:
+    type: number
+    description: "**Federal taxes value** (minimum 0)"
+  municipalTaxValue:
+    type: number
+    description: "**Municipal taxes value** (minimum 0)"
+  stateTaxValue:
+    type: number
+    description: "**State taxes value** (minimum 0)"
+  usesNationalIssuer:
+    type: boolean
+    description: "**Whether the company uses the national NFSe issuer**"
+  ibsCbsTaxClassification:
+    type: string
+    maxLength: 20
+    description: "**IBS/CBS tax classification**"
+  nbsCode:
+    type: string
+    maxLength: 20
+    description: "**NBS code**"
+  customFields:
+    type: object
+    example: {}
+    description: "**Custom fields for this billing company** (up to 2000 characters when serialized)"
+  address:
+    $ref: AddressEntityWrite.yaml
+    description: "**Company address** (required)<br />Street (up to 50 characters), state (`region`, 2 letters), postal code (8 digits) and city (`locality`, up to 30 characters) are required. `type` is fixed as `OTHER`"
+  phone:
+    $ref: PhoneNumberEntityWrite.yaml
+    description: "**Company phone**<br />`type`, when sent, must be `work`. Numbers with 10 or more digits carry the area code in the first 2 digits; `extension` has only digits (up to 9)"
+  fax:
+    $ref: PhoneNumberEntityWrite.yaml
+    description: "**Company fax**<br />`type`, when sent, must be `fax`. Same number format as `phone`"

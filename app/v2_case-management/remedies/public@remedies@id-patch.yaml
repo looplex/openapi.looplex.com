@@ -1,0 +1,43 @@
+tags:
+  - Remedy
+summary: "/remedies/:id"
+description: |
+  **Patch remedy**<br />
+  Only the properties listed in the request examples can be patched, and only with the `replace` operation. Select the property in the examples list to see the body format.
+
+operationId: remedies-id-patch
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+requestBody:
+  content:
+    application/json:
+      schema:
+        type: array
+        items:
+          $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        name:
+          summary: "name"
+          description: "Remedy name (string, required, up to 100 characters). It must be unique, ignoring case; renaming a remedy to its own name is allowed"
+          value:
+            - op: replace
+              path: "name"
+              value: "<remedy_name>"
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

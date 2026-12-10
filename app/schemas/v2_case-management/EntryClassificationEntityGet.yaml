@@ -1,0 +1,21 @@
+title: EntryClassification
+type: object
+description: |
+  **Classificação de andamento**<br />
+  O `name` é o valor aceito em `classification` de `/entries`.
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      name:
+        type: [string, "null"]
+        description: "**Nome da classificação**"
+        example: <nome_da_classificacao>
+      order:
+        type: [integer, "null"]
+        description: "**Posição de exibição da classificação**"
+        example: 1
+      showInReport:
+        type: [boolean, "null"]
+        description: "**Indica se os andamentos com esta classificação aparecem nos relatórios**"
+        example: true

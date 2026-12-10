@@ -1,0 +1,24 @@
+title: EntryTemplate
+type: object
+description: |
+  **Modelo de andamento**<br />
+  Texto pronto que pode ser copiado para o `description` de um andamento. O `id` é o valor aceito em `templateId` de `/entries`.
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      name:
+        type: [string, "null"]
+        description: "**Nome do modelo**"
+        example: <nome_do_modelo>
+      text:
+        type: [string, "null"]
+        description: "**Texto do modelo**"
+        example: <texto_do_modelo>
+      caseType:
+        description: "**Tipo de caso a que o modelo se aplica**"
+        $ref: ../../enums/common/RamosJudicial.yaml
+      identities:
+        type: array
+        items:
+          $ref: ../common/LegacyIdentityEntityGet.yaml

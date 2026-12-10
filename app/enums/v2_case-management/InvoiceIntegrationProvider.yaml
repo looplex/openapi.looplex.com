@@ -1,0 +1,10 @@
+title: InvoiceIntegrationProvider
+type: string
+example: TECNOSPEED_MANAGER_SAAS
+description: |
+  **NFSe integration provider**<br />
+  **Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />
+  TECNOSPEED_MANAGER_SAAS<br />
+  TECNOSPEED_PLUGNOTAS_NACIONAL<br />
+  TECNOSPEED_PLUGNOTAS_PROPRIO<br />
+  COMPANY_BLOCKED<br />

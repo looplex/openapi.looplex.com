@@ -1,0 +1,27 @@
+tags:
+  - Judgement Content
+summary: "/judgementContents/:id"
+description: |
+  **Delete a judgement content by unique identifier**<br />
+  A judgement content used by one or more decisions cannot be deleted (returns error). The link with the trial type is removed together
+operationId: judgementContents-id-delete
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

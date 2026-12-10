@@ -35,6 +35,11 @@ properties:
     format: uuid
     description: "**Garantia que custeia o cumprimento**<br />Vínculo opcional"
     example: <global_unique_identifier>
+  decisionId:
+    type: [string, "null"]
+    format: uuid
+    description: "**Decisão do caso à qual o cumprimento está vinculado**<br />Vínculo opcional; deve ser do mesmo caso do pedido"
+    example: <global_unique_identifier>
   customFields:
     type: object
     example: {}

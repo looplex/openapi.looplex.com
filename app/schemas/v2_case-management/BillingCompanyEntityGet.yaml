@@ -1,0 +1,133 @@
+title: BillingCompany
+type: object
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      name:
+        type: [string, "null"]
+        maxLength: 100
+        description: "**Company name (razão social)**"
+      document:
+        type: [string, "null"]
+        maxLength: 14
+        description: "**CNPJ** (14 numeric or alphanumeric characters)"
+      email:
+        type: [string, "null"]
+        maxLength: 50
+        description: "**Company e-mail**"
+      neighborhood:
+        type: [string, "null"]
+        maxLength: 30
+        description: "**Neighborhood**"
+      countryId:
+        type: [integer, "null"]
+        description: "**Country code** (integer id of the country table; required, minimum 1)"
+      cityId:
+        type: [integer, "null"]
+        description: "**City code**, used to issue the NFSe (minimum 1)"
+      municipalRegistration:
+        type: [string, "null"]
+        maxLength: 50
+        description: "**Municipal registration**"
+      stateRegistration:
+        type: [string, "null"]
+        maxLength: 50
+        description: "**State registration**"
+      isLawFirm:
+        type: [boolean, "null"]
+        description: "**Whether the company is a law firm**"
+      serviceDescription:
+        type: [string, "null"]
+        maxLength: 500
+        description: "**Service description printed on the invoice**"
+      issServiceCode:
+        type: [integer, "null"]
+        description: "**ISS service code** (minimum 0)"
+      taxStatusId:
+        type: [integer, "null"]
+        description: "**ISS tax status code**, a per-city catalog (minimum 0)"
+      specialTaxRegimeId:
+        type: [integer, "null"]
+        description: "**ISS special tax regime code**, a per-city catalog (minimum 0)"
+      taxBurdenPercentage:
+        type: [number, "null"]
+        description: "**Tax burden, in percent** (0 to 100)"
+      taxBurdenSource:
+        type: [string, "null"]
+        maxLength: 10
+        description: "**Tax burden source**"
+      benefitCode:
+        type: [integer, "null"]
+        description: "**Tax benefit code** (minimum 0)"
+      isSimplesNacionalOptant:
+        type: [boolean, "null"]
+        description: "**Whether the company opted for Simples Nacional**"
+      showInvoiceNotes:
+        type: [boolean, "null"]
+        description: "**Show the invoice notes on the NFE**"
+      showNetValue:
+        type: [boolean, "null"]
+        description: "**Show the net value on the NFE**"
+      showFixedRules:
+        type: [boolean, "null"]
+        description: "**Show the fixed rules**"
+      taxAssessmentRegime:
+        $ref: ../../enums/v2_case-management/TaxAssessmentRegime.yaml
+      pisCofinsCsllWithholding:
+        $ref: ../../enums/v2_case-management/PisCofinsCsllWithholdingType.yaml
+      simplesNacionalOptantType:
+        $ref: ../../enums/v2_case-management/SimplesNacionalOptantType.yaml
+      pisRate:
+        type: [number, "null"]
+        description: "**PIS rate, in percent** (0 to 100)"
+      cofinsRate:
+        type: [number, "null"]
+        description: "**COFINS rate, in percent** (0 to 100)"
+      parentCompanyId:
+        type: [string, "null"]
+        format: uuid
+        description: "**Parent billing company unique identifier**. It cannot be the company itself nor one of its descendants"
+      invoiceProvider:
+        $ref: ../../enums/v2_case-management/InvoiceIntegrationProvider.yaml
+      forcedInvoiceProvider:
+        $ref: ../../enums/v2_case-management/InvoiceIntegrationProvider.yaml
+      acceptanceStatus:
+        $ref: ../../enums/v2_case-management/InvoiceAcceptanceStatus.yaml
+      invoiceSeries:
+        type: [string, "null"]
+        maxLength: 50
+        description: "**NFSe series**"
+      federalTaxValue:
+        type: [number, "null"]
+        description: "**Federal taxes value** (minimum 0)"
+      municipalTaxValue:
+        type: [number, "null"]
+        description: "**Municipal taxes value** (minimum 0)"
+      stateTaxValue:
+        type: [number, "null"]
+        description: "**State taxes value** (minimum 0)"
+      usesNationalIssuer:
+        type: [boolean, "null"]
+        description: "**Whether the company uses the national NFSe issuer**"
+      ibsCbsTaxClassification:
+        type: [string, "null"]
+        maxLength: 20
+        description: "**IBS/CBS tax classification**"
+      nbsCode:
+        type: [string, "null"]
+        maxLength: 20
+        description: "**NBS code**"
+      customFields:
+        type: [object, "null"]
+        example: {}
+        description: "**Custom fields for this billing company** (up to 2000 characters when serialized)"
+      address:
+        $ref: AddressEntityGet.yaml
+        description: "**Company address**<br />`type` is always `OTHER` and `primary` is `true`; the address has no `id`"
+      phone:
+        $ref: PhoneNumberEntityGet.yaml
+        description: "**Company phone** (`type` is always `work`)"
+      fax:
+        $ref: PhoneNumberEntityGet.yaml
+        description: "**Company fax** (`type` is always `fax`)"

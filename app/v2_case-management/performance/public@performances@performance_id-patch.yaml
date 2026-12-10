@@ -3,7 +3,8 @@ tags:
 summary: "/performances/:id"
 description: |
   **Patch performance**<br />
-  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
+  Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, e somente com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.<br />
+  **If you want to patch '_customFields_' property see** _<a href="/v2_case-management#tag/Custom-Fields">this link</a>_
 
 operationId: performances-performance_id-patch
 parameters:

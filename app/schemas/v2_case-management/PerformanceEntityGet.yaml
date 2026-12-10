@@ -43,6 +43,16 @@ allOf:
         format: uuid
         description: "**Garantia que custeou o cumprimento**<br />Vínculo opcional"
         example: <global_unique_identifier>
+      decisionId:
+        type: [string, "null"]
+        format: uuid
+        description: "**Decisão do caso à qual o cumprimento está vinculado**<br />Vínculo opcional"
+        example: <global_unique_identifier>
+      caseId:
+        type: [string, "null"]
+        format: uuid
+        description: "**Caso ao qual o pedido pertence**<br />Somente leitura"
+        example: <global_unique_identifier>
       customFields:
         type: object
         example: {}

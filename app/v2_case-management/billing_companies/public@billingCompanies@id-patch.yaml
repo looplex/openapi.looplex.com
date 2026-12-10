@@ -1,0 +1,316 @@
+tags:
+  - Billing Company
+summary: "/billingCompanies/:id"
+description: |
+  **Patch billing company**<br />
+  Only the properties listed in the request examples can be patched, and only with the `replace` operation; a property cannot be sent twice in the same request. Sending `null` clears an optional property. Select the property in the examples list to see the body format.
+
+operationId: billingCompanies-id-patch
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+requestBody:
+  content:
+    application/json:
+      schema:
+        type: array
+        items:
+          $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        name:
+          summary: "name"
+          description: "Company name (razão social)"
+          value:
+            - op: replace
+              path: "name"
+              value: "<name>"
+        document:
+          summary: "document"
+          description: "CNPJ (14 numeric or alphanumeric characters)"
+          value:
+            - op: replace
+              path: "document"
+              value: "<document>"
+        email:
+          summary: "email"
+          description: "Company e-mail"
+          value:
+            - op: replace
+              path: "email"
+              value: "<email>"
+        neighborhood:
+          summary: "neighborhood"
+          description: "Neighborhood"
+          value:
+            - op: replace
+              path: "neighborhood"
+              value: "<neighborhood>"
+        countryId:
+          summary: "countryId"
+          description: "Country code (integer id of the country table; required, minimum 1)"
+          value:
+            - op: replace
+              path: "countryId"
+              value: 1
+        cityId:
+          summary: "cityId"
+          description: "City code, used to issue the NFSe (minimum 1)"
+          value:
+            - op: replace
+              path: "cityId"
+              value: 1
+        municipalRegistration:
+          summary: "municipalRegistration"
+          description: "Municipal registration"
+          value:
+            - op: replace
+              path: "municipalRegistration"
+              value: "<municipalRegistration>"
+        stateRegistration:
+          summary: "stateRegistration"
+          description: "State registration"
+          value:
+            - op: replace
+              path: "stateRegistration"
+              value: "<stateRegistration>"
+        isLawFirm:
+          summary: "isLawFirm"
+          description: "Whether the company is a law firm"
+          value:
+            - op: replace
+              path: "isLawFirm"
+              value: true
+        serviceDescription:
+          summary: "serviceDescription"
+          description: "Service description printed on the invoice"
+          value:
+            - op: replace
+              path: "serviceDescription"
+              value: "<serviceDescription>"
+        issServiceCode:
+          summary: "issServiceCode"
+          description: "ISS service code (minimum 0)"
+          value:
+            - op: replace
+              path: "issServiceCode"
+              value: 1
+        taxStatusId:
+          summary: "taxStatusId"
+          description: "ISS tax status code, a per-city catalog (minimum 0)"
+          value:
+            - op: replace
+              path: "taxStatusId"
+              value: 1
+        specialTaxRegimeId:
+          summary: "specialTaxRegimeId"
+          description: "ISS special tax regime code, a per-city catalog (minimum 0)"
+          value:
+            - op: replace
+              path: "specialTaxRegimeId"
+              value: 1
+        taxBurdenPercentage:
+          summary: "taxBurdenPercentage"
+          description: "Tax burden, in percent (0 to 100)"
+          value:
+            - op: replace
+              path: "taxBurdenPercentage"
+              value: 1.5
+        taxBurdenSource:
+          summary: "taxBurdenSource"
+          description: "Tax burden source"
+          value:
+            - op: replace
+              path: "taxBurdenSource"
+              value: "<taxBurdenSource>"
+        benefitCode:
+          summary: "benefitCode"
+          description: "Tax benefit code (minimum 0)"
+          value:
+            - op: replace
+              path: "benefitCode"
+              value: 1
+        isSimplesNacionalOptant:
+          summary: "isSimplesNacionalOptant"
+          description: "Whether the company opted for Simples Nacional"
+          value:
+            - op: replace
+              path: "isSimplesNacionalOptant"
+              value: true
+        showInvoiceNotes:
+          summary: "showInvoiceNotes"
+          description: "Show the invoice notes on the NFE"
+          value:
+            - op: replace
+              path: "showInvoiceNotes"
+              value: true
+        showNetValue:
+          summary: "showNetValue"
+          description: "Show the net value on the NFE"
+          value:
+            - op: replace
+              path: "showNetValue"
+              value: true
+        showFixedRules:
+          summary: "showFixedRules"
+          description: "Show the fixed rules"
+          value:
+            - op: replace
+              path: "showFixedRules"
+              value: true
+        taxAssessmentRegime:
+          summary: "taxAssessmentRegime"
+          description: "Tax assessment regime: `FEDERAL_AND_MUNICIPAL_BY_SIMPLES`, `FEDERAL_BY_SIMPLES_AND_MUNICIPAL_OUTSIDE`, `FEDERAL_AND_MUNICIPAL_OUTSIDE`"
+          value:
+            - op: replace
+              path: "taxAssessmentRegime"
+              value: "FEDERAL_AND_MUNICIPAL_BY_SIMPLES"
+        pisCofinsCsllWithholding:
+          summary: "pisCofinsCsllWithholding"
+          description: "PIS, COFINS and CSLL withholding type: `NONE_WITHHELD`, `ALL_WITHHELD`, `PIS_AND_COFINS_WITHHELD`, `PIS_WITHHELD`, `COFINS_WITHHELD`, `COFINS_AND_CSLL_WITHHELD`, `CSLL_WITHHELD`, `PIS_AND_CSLL_WITHHELD`"
+          value:
+            - op: replace
+              path: "pisCofinsCsllWithholding"
+              value: "NONE_WITHHELD"
+        simplesNacionalOptantType:
+          summary: "simplesNacionalOptantType"
+          description: "Simples Nacional optant type: `TRADITIONAL`, `HYBRID`"
+          value:
+            - op: replace
+              path: "simplesNacionalOptantType"
+              value: "TRADITIONAL"
+        pisRate:
+          summary: "pisRate"
+          description: "PIS rate, in percent (0 to 100)"
+          value:
+            - op: replace
+              path: "pisRate"
+              value: 1.5
+        cofinsRate:
+          summary: "cofinsRate"
+          description: "COFINS rate, in percent (0 to 100)"
+          value:
+            - op: replace
+              path: "cofinsRate"
+              value: 1.5
+        parentCompanyId:
+          summary: "parentCompanyId"
+          description: "Parent billing company unique identifier. It cannot be the company itself nor one of its descendants"
+          value:
+            - op: replace
+              path: "parentCompanyId"
+              value: "<parent_company_unique_identifier>"
+        invoiceProvider:
+          summary: "invoiceProvider"
+          description: "NFSe integration provider: `TECNOSPEED_MANAGER_SAAS`, `TECNOSPEED_PLUGNOTAS_NACIONAL`, `TECNOSPEED_PLUGNOTAS_PROPRIO`, `COMPANY_BLOCKED`"
+          value:
+            - op: replace
+              path: "invoiceProvider"
+              value: "TECNOSPEED_MANAGER_SAAS"
+        forcedInvoiceProvider:
+          summary: "forcedInvoiceProvider"
+          description: "Forced NFSe provider, which overrides `invoiceProvider`: `TECNOSPEED_MANAGER_SAAS`, `TECNOSPEED_PLUGNOTAS_NACIONAL`, `TECNOSPEED_PLUGNOTAS_PROPRIO`, `COMPANY_BLOCKED`"
+          value:
+            - op: replace
+              path: "forcedInvoiceProvider"
+              value: "TECNOSPEED_MANAGER_SAAS"
+        acceptanceStatus:
+          summary: "acceptanceStatus"
+          description: "NFSe integration acceptance status: `NOT_ACCEPTED`, `ACCEPTED`"
+          value:
+            - op: replace
+              path: "acceptanceStatus"
+              value: "NOT_ACCEPTED"
+        invoiceSeries:
+          summary: "invoiceSeries"
+          description: "NFSe series"
+          value:
+            - op: replace
+              path: "invoiceSeries"
+              value: "<invoiceSeries>"
+        federalTaxValue:
+          summary: "federalTaxValue"
+          description: "Federal taxes value (minimum 0)"
+          value:
+            - op: replace
+              path: "federalTaxValue"
+              value: 1.5
+        municipalTaxValue:
+          summary: "municipalTaxValue"
+          description: "Municipal taxes value (minimum 0)"
+          value:
+            - op: replace
+              path: "municipalTaxValue"
+              value: 1.5
+        stateTaxValue:
+          summary: "stateTaxValue"
+          description: "State taxes value (minimum 0)"
+          value:
+            - op: replace
+              path: "stateTaxValue"
+              value: 1.5
+        usesNationalIssuer:
+          summary: "usesNationalIssuer"
+          description: "Whether the company uses the national NFSe issuer"
+          value:
+            - op: replace
+              path: "usesNationalIssuer"
+              value: true
+        ibsCbsTaxClassification:
+          summary: "ibsCbsTaxClassification"
+          description: "IBS/CBS tax classification"
+          value:
+            - op: replace
+              path: "ibsCbsTaxClassification"
+              value: "<ibsCbsTaxClassification>"
+        nbsCode:
+          summary: "nbsCode"
+          description: "NBS code"
+          value:
+            - op: replace
+              path: "nbsCode"
+              value: "<nbsCode>"
+        customFields:
+          summary: "customFields"
+          description: "Custom fields for this billing company (up to 2000 characters when serialized)"
+          value:
+            - op: replace
+              path: "customFields"
+              value: {"<key>":"<value>"}
+        address:
+          summary: "address"
+          description: "Address object. It replaces the whole address: whatever is not sent in the new object is cleared. Same rules as the creation (`type` fixed as `OTHER`)"
+          value:
+            - op: replace
+              path: "address"
+              value: {"streetAddress":"<street>","streetAddressNumber":"<number>","region":{"name":"SP"},"locality":{"name":"<city>"},"postalCode":"01001000"}
+        phone:
+          summary: "phone"
+          description: "Phone object, or `null` to clear it. It replaces the whole object: whatever is not sent is cleared. `type` must be `work`"
+          value:
+            - op: replace
+              path: "phone"
+              value: {"type":"work","value":"<phone_number>"}
+        fax:
+          summary: "fax"
+          description: "Fax object, or `null` to clear it. It replaces the whole object: whatever is not sent is cleared. `type` must be `fax`"
+          value:
+            - op: replace
+              path: "fax"
+              value: {"type":"fax","value":"<phone_number>"}
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

@@ -8,7 +8,7 @@ properties:
     description: "**Data do andamento**"
   classification:
     type: [string, "null"]
-    description: "**Classificação do andamento**"
+    description: "**Classificação do andamento**<br />A lista de classificações vem de `/entryClassifications`. Nome que não existe na lista não gera erro: o andamento fica sem classificação"
     example: <classificacao_do_andamento>
   description:
     type: string
@@ -18,6 +18,13 @@ properties:
     type: boolean
     example: false
     description: "**Indica se o andamento é de uso interno**"
+  templateId:
+    type: [string, "null"]
+    format: uuid
+    example: <unique_identifier_do_modelo>
+    description: |
+      **Identificador do modelo de andamento usado**<br />
+      A lista de modelos vem de `/entryTemplates`. Modelo inexistente retorna erro. No `PATCH`, sem esta propriedade o modelo atual é mantido
   createdBy:
     description: |
       **Autor do andamento**<br />

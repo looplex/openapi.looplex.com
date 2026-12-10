@@ -1,0 +1,13 @@
+title: Language
+type: object
+allOf:
+  - $ref: ../../scim/ResourceGet.yaml
+  - type: object
+    properties:
+      name:
+        type: [string, "null"]
+        example: <idioma>
+        description: "**Language name**"
+      isDefault:
+        type: [boolean, "null"]
+        description: "**Whether it is the default language**"

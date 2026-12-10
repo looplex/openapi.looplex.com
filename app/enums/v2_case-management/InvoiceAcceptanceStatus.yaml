@@ -1,0 +1,8 @@
+title: InvoiceAcceptanceStatus
+type: string
+example: NOT_ACCEPTED
+description: |
+  **NFSe integration acceptance status**<br />
+  **Valores permitidos (somente o nome, sem diferenciar maiúsculas de minúsculas):**<br />
+  NOT_ACCEPTED<br />
+  ACCEPTED<br />

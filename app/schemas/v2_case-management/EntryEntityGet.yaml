@@ -11,7 +11,7 @@ allOf:
         description: "**Data do andamento**"
       classification:
         type: [string, "null"]
-        description: "**Classificação do andamento**"
+        description: "**Classificação do andamento**<br />A lista de classificações vem de `/entryClassifications`"
         example: <classificacao_do_andamento>
       description:
         type: string
@@ -26,6 +26,16 @@ allOf:
         format: uuid
         description: "**Identificador da publicação que criou esse andamento (se houver)**"
         example: <unique_identifier_da_publicacao>
+      templateId:
+        type: [string, "null"]
+        format: uuid
+        description: "**Identificador do modelo de andamento usado (se houver)**<br />Vem de `/entryTemplates`"
+        example: <unique_identifier_do_modelo>
+      isEditable:
+        type: [boolean, "null"]
+        readOnly: true
+        description: "**Indica se o usuário autenticado pode editar o andamento**<br />Verdadeiro para o responsável pelo caso, os co-responsáveis e o autor do andamento. Somente leitura"
+        example: true
       createdAt:
         type: string
         format: date-time

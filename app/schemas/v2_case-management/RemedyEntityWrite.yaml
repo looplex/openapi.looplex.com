@@ -1,0 +1,11 @@
+title: RemedyEntity
+description: Remedy
+type: object
+required:
+  - name
+properties:
+  name:
+    type: string
+    maxLength: 100
+    example: "<remedy_name>"
+    description: "**Remedy name** (required, up to 100 characters, unique ignoring case)"
