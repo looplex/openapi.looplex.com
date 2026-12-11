@@ -49,9 +49,11 @@ allOf:
         $ref: ../common/SimpleEntityGet.yaml
         description: "**Conteúdo do Julgamento**"
       proceduralMatter:
+        deprecated: true
         $ref: ../common/SimpleEntityGet.yaml
         description: |
-          **Questão processual**<br />
+          **Questão processual (obsoleto)**<br />
+          Use `proceduralMatters`. Sempre nulo na leitura; na escrita ainda é aceito como atalho para uma única questão acolhida.<br />
           `Required quando TrialType for 'Decisão sobre outras questões processuais' ou quando DecisionType for 'Decisão Interlocutória' e TrialType for 'Embargos de declaração'`
       claims:
         type: array
@@ -99,8 +101,9 @@ allOf:
         type: [boolean, "null"]
         description: "**Decisão sobre requerimentos das partes**"
       periodForFilingResponse:
-        type: [boolean, "null"]
-        description: "**Abertura de prazo para manifestação**"
+        type: [string, "null"]
+        description: "**Prazo indicado para manifestação** (Decision.2.0: metadata.periodForFilingResponse)<br />Fragmento de texto que indica o prazo determinado pelo juízo para que a parte se manifeste"
+        example: <prazo_para_manifestacao>
       provisionalMeasuresObservation:
         type: [string, "null"]
         description: "**Observação da tutela de urgência e cautelar**"
@@ -114,32 +117,90 @@ allOf:
         type: [number, "null"]
         description: "**Valor Deferido**"
       finePlaintiff:
+        deprecated: true
+        description: "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção."
         oneOf:
           - type: array
             items:
               $ref: ./FineDefeatCostGet.yaml
           - type: "null"
       fineDefendant:
+        deprecated: true
+        description: "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção."
         oneOf:
           - type: array
             items:
               $ref: ./FineDefeatCostGet.yaml
           - type: "null"
       fineThirdParties:
+        deprecated: true
+        description: "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção."
         oneOf:
           - type: array
             items:
               $ref: ./FineDefeatCostGet.yaml
           - type: "null"
       defeatCostPlaintiff:
+        deprecated: true
+        description: "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção."
         oneOf:
           - type: array
             items:
               $ref: ./FineDefeatCostGet.yaml
           - type: "null"
       defeatCostDefendant:
+        deprecated: true
+        description: "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção."
         oneOf:
           - type: array
             items:
               $ref: ./FineDefeatCostGet.yaml
           - type: "null"
+      decisionDate:
+        type: string
+        format: date-time
+        description: "**Data da Decisão** (Decision.2.0: metadata.decisionDate)<br />Mesmo valor de `date`; um valor nulo na escrita é ignorado"
+        example: <data_da_decisao>
+      summary:
+        type: [string, "null"]
+        description: "**Resumo da Decisão** (Decision.2.0: metadata.summary)<br />Mesmo valor de `resolutionContent`; um valor nulo na escrita é ignorado"
+        example: <resumo_da_decisao>
+      resolutionType:
+        $ref: ../../enums/v2_case-management/TipoDeResolucao.yaml
+      reportingJudge:
+        type: [string, "null"]
+        maxLength: 255
+        description: "**Juiz ou Relator** (Decision.2.0: metadata.reportingJudge)<br />Julgador que subscreve o pronunciamento decisório"
+        example: <juiz_ou_relator>
+      summaryOfDecisionProfile:
+        type: [string, "null"]
+        description: "**Resumo da Classificação Resolutiva da Decisão** (Decision.2.0: decisionProfile.summaryOfDecisionProfile)"
+        example: <resumo_do_perfil_da_decisao>
+      summaryOfDecisionContent:
+        type: [string, "null"]
+        description: "**Resumo do Conteúdo Resolutivo da Decisão** (Decision.2.0: decisionContent.summaryOfDecisionContent)"
+        example: <resumo_do_conteudo_resolutivo>
+      url:
+        type: [array, "null"]
+        description: "**Documentos vinculados à decisão** (Decision.2.0: metadata.url)"
+        items:
+          $ref: ./DecisionUrlEntity.yaml
+      findings:
+        type: [array, "null"]
+        description: "**Achados da decisão** (Decision.2.0: decisionFindings.findings)"
+        items:
+          $ref: ./DecisionFindingEntity.yaml
+      proceduralMatters:
+        type: [array, "null"]
+        description: "**Questões processuais da decisão**<br />Cada uma acolhida ou rejeitada"
+        items:
+          $ref: ./DecisionProceduralMatterEntityGet.yaml
+      documentType:
+        $ref: ../../enums/v2_case-management/TipoDeDocumento.yaml
+      decisionProfileCategory:
+        $ref: ../../enums/v2_case-management/CategoriaDoPerfilDaDecisao.yaml
+      decisionProfileType:
+        type: array
+        description: "**Tipo do perfil da decisão** (Decision.2.0: decisionProfile.decisionProfileType)<br />Somente leitura, derivado do conteúdo do julgamento e do motivo da extinção"
+        items:
+          $ref: ../../enums/v2_case-management/TipoDoPerfilDaDecisao.yaml

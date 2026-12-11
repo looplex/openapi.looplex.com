@@ -1,0 +1,11 @@
+title: ResultadoDaAlegacao
+type: [string, "null"]
+example: <resultado_da_alegacao>
+description: |
+  **Resultado da alegação**<br />
+  Resultado da questão processual. Somente leitura, derivado de `accepted`: `true` é `ACOLHIDA` e `false` é `REJEITADA`.<br />
+  **Valores permitidos:**<br />
+  ACOLHIDA<br/>
+  PARCIALMENTE_ACOLHIDA<br/>
+  REJEITADA<br/>
+  NAO_APRECIADA

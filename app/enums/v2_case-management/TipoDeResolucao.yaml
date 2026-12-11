@@ -1,0 +1,12 @@
+title: TipoDeResolucao
+type: [string, "null"]
+example: <tipo_de_resolucao>
+description: |
+  **Tipo de decisão**<br />
+  Natureza do órgão e da instância que proferiu a decisão.<br />
+  **Valores permitidos:**<br />
+  DECISAO_JUDICIAL_EM_PRIMEIRA_INSTANCIA<br/>
+  DECISAO_JUDICIAL_EM_SEGUNDA_INSTANCIA<br/>
+  DECISAO_JUDICIAL_EM_INSTANCIA_SUPERIOR<br/>
+  DECISAO_ADMINISTRATIVA<br/>
+  DECISAO_ARBITRAL

@@ -3427,6 +3427,133 @@
                     }
                   ]
                 },
+                "decisionDate": {
+                  "summary": "decisionDate",
+                  "description": "Decision date, in date-time format. Same value as `date`; `null` is ignored",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "decisionDate",
+                      "value": "2025-01-01T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "summary": {
+                  "summary": "summary",
+                  "description": "Decision summary, as text. Same value as `resolutionContent`; `null` is ignored",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "summary",
+                      "value": "<summary>"
+                    }
+                  ]
+                },
+                "resolutionType": {
+                  "summary": "resolutionType",
+                  "description": "Allowed values: `DECISAO_JUDICIAL_EM_PRIMEIRA_INSTANCIA`, `DECISAO_JUDICIAL_EM_SEGUNDA_INSTANCIA`, `DECISAO_JUDICIAL_EM_INSTANCIA_SUPERIOR`, `DECISAO_ADMINISTRATIVA` or `DECISAO_ARBITRAL` (enum name)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "resolutionType",
+                      "value": "DECISAO_ARBITRAL"
+                    }
+                  ]
+                },
+                "reportingJudge": {
+                  "summary": "reportingJudge",
+                  "description": "Judge or reporting judge, as text (up to 255 characters)",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "reportingJudge",
+                      "value": "<reporting_judge>"
+                    }
+                  ]
+                },
+                "periodForFilingResponse": {
+                  "summary": "periodForFilingResponse",
+                  "description": "Period set by the court for the party to respond, as text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "periodForFilingResponse",
+                      "value": "<period_for_filing_response>"
+                    }
+                  ]
+                },
+                "summaryOfDecisionProfile": {
+                  "summary": "summaryOfDecisionProfile",
+                  "description": "Summary of the decision profile, as text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "summaryOfDecisionProfile",
+                      "value": "<summary_of_decision_profile>"
+                    }
+                  ]
+                },
+                "summaryOfDecisionContent": {
+                  "summary": "summaryOfDecisionContent",
+                  "description": "Summary of the decision content, as text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "summaryOfDecisionContent",
+                      "value": "<summary_of_decision_content>"
+                    }
+                  ]
+                },
+                "url": {
+                  "summary": "url",
+                  "description": "Documents linked to the decision. List of objects with `rel` and `href` (absolute URI). Replaces only this property; `findings` is not changed",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "url",
+                      "value": [
+                        {
+                          "rel": "<relationship>",
+                          "href": "https://example.com/document.pdf"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "findings": {
+                  "summary": "findings",
+                  "description": "Decision findings. Replaces only this property; `url` is not changed.\n\n- Each item has `legalIssues` and `rulings`;\n- `legalIssues[].holdings[].outcome`: `ACEITO`, `PARCIALMENTE_ACEITO`, `REJEITADO` or `PREJUDICADO_OU_NAO_JULGADO`;\n- `rulings[].disposition.bias`: `PLAINTIFF_FRIENDLY`, `DEFENDANT_FRIENDLY` or `NOT_APPLICABLE`\n",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "findings",
+                      "value": [
+                        {
+                          "legalIssues": [
+                            {
+                              "legalIssuesStatement": "<legal_issues_statement>",
+                              "holdings": [
+                                {
+                                  "holdingStatement": "<holding_statement>",
+                                  "outcome": "ACEITO"
+                                }
+                              ]
+                            }
+                          ],
+                          "rulings": [
+                            {
+                              "ruleStatement": "<rule_statement>",
+                              "disposition": {
+                                "dispositionStatement": "<disposition_statement>",
+                                "bias": "NOT_APPLICABLE"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
                 "remedyType": {
                   "summary": "remedyType",
                   "description": "Id (uuid) of the decision remedy, sent as a string",
@@ -3482,6 +3609,24 @@
                     }
                   ]
                 },
+                "proceduralMatters": {
+                  "summary": "proceduralMatters",
+                  "description": "Procedural matters of the decision, replacing the whole list. List of objects with `proceduralMatter` (object with `id`) and `accepted` (`true` or `false`, default `true`). An empty list or `null` removes them",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "proceduralMatters",
+                      "value": [
+                        {
+                          "proceduralMatter": {
+                            "id": "<procedural_matter_uuid>"
+                          },
+                          "accepted": true
+                        }
+                      ]
+                    }
+                  ]
+                },
                 "motivationForInvoluntaryDismissal": {
                   "summary": "motivationForInvoluntaryDismissal",
                   "description": "Allowed values: `INCOMPETENCIA_DE_JUIZO`, `AUSENCIA_DE_LEGITIMIDADE_OU_DE_INTERESSE_PROCESSUAL`, `INCAPACIDADE_DA_PARTE_DEFEITO_DE_REPRESENTACAO_OU_FALTA_DE_AUTORIZACAO`, `FALTA_DE_CAUCAO_OU_DE_OUTRA_PRESTACAO`, `LITISCONSORCIO_NECESSARIO`, `INEPCIA_DE_PETICAO_INICIAL` or `ABANDONO_OU_PARALISACAO_DA_CAUSA` (enum name)",
@@ -3495,12 +3640,23 @@
                 },
                 "result": {
                   "summary": "result",
-                  "description": "Allowed values: `PROVAVEL`, `POSSIVEL` or `REMOTO` (enum name)",
+                  "description": "Allowed values: `IMPROCEDENCIA`, `PROCEDENCIA`, `PROCEDENCIA_EM_PARTE`, `PREJUDICADO`, `ACORDO` or `NAO_JULGADO` (enum name)",
                   "value": [
                     {
                       "op": "replace",
                       "path": "result",
-                      "value": "PROVAVEL"
+                      "value": "PROCEDENCIA"
+                    }
+                  ]
+                },
+                "provisionalMeasuresObservation": {
+                  "summary": "provisionalMeasuresObservation",
+                  "description": "Observation about the provisional relief, as text",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "provisionalMeasuresObservation",
+                      "value": "<provisional_measures_observation>"
                     }
                   ]
                 },
@@ -14183,6 +14339,15 @@
         "example": "<situacao_julgamento>",
         "description": "**Situação do julgamento**<br />\n**Valores permitidos:**<br />\nIMPROCEDENCIA<br/>\nPROCEDENCIA<br/>\nPROCEDENCIA_EM_PARTE<br/>\nPREJUDICADO<br/>\nACORDO<br/>\nNAO_JULGADO\n"
       },
+      "ResultadoDoPedido": {
+        "title": "ResultadoDoPedido",
+        "type": [
+          "string",
+          "null"
+        ],
+        "example": "<resultado_do_pedido>",
+        "description": "**Resultado do pedido**<br />\nDerivado de `judgementResult`. Somente leitura. `ACORDO` não tem equivalente e fica nulo.<br />\n**Valores permitidos:**<br />\nPROCEDENTE<br/>\nPARCIALMENTE_PROCEDENTE<br/>\nIMPROCEDENTE<br/>\nPREJUDICADO_OU_NAO_JULGADO\n"
+      },
       "DecisionClaimEntityGet": {
         "title": "DecisionClaim",
         "type": "object",
@@ -14237,6 +14402,17 @@
             ],
             "description": "**Justificativa do pedido (dsJustificativaPedido)**",
             "example": "<justificativa_do_pedido>"
+          },
+          "reasoning": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "**Fundamentação do pedido** (Decision.2.0: claimsAndEnforcementRequests[].reasoning)<br />Mesmo valor de `justification`",
+            "example": "<fundamentacao_do_pedido>"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/ResultadoDoPedido"
           },
           "situation": {
             "type": [
@@ -14304,6 +14480,250 @@
             "description": ""
           }
         }
+      },
+      "TipoDeResolucao": {
+        "title": "TipoDeResolucao",
+        "type": [
+          "string",
+          "null"
+        ],
+        "example": "<tipo_de_resolucao>",
+        "description": "**Tipo de decisão**<br />\nNatureza do órgão e da instância que proferiu a decisão.<br />\n**Valores permitidos:**<br />\nDECISAO_JUDICIAL_EM_PRIMEIRA_INSTANCIA<br/>\nDECISAO_JUDICIAL_EM_SEGUNDA_INSTANCIA<br/>\nDECISAO_JUDICIAL_EM_INSTANCIA_SUPERIOR<br/>\nDECISAO_ADMINISTRATIVA<br/>\nDECISAO_ARBITRAL\n"
+      },
+      "DecisionUrlEntity": {
+        "title": "DecisionUrl",
+        "type": "object",
+        "properties": {
+          "rel": {
+            "type": "string",
+            "description": "**Relacionamento entre a decisão e o documento**<br />Ex.: Document Type, Document Class",
+            "example": "<relacionamento>"
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "description": "**Localização do documento vinculado**<br />URI absoluta",
+            "example": "https://example.com/documento.pdf"
+          }
+        },
+        "required": [
+          "rel",
+          "href"
+        ]
+      },
+      "ResultadoDoEntendimento": {
+        "title": "ResultadoDoEntendimento",
+        "type": [
+          "string",
+          "null"
+        ],
+        "example": "<resultado_do_entendimento>",
+        "description": "**Resultado do entendimento**<br />\nResultado atribuído ao entendimento (holding).<br />\n**Valores permitidos:**<br />\nACEITO<br/>\nPARCIALMENTE_ACEITO<br/>\nREJEITADO<br/>\nPREJUDICADO_OU_NAO_JULGADO\n"
+      },
+      "ViesDaDisposicao": {
+        "title": "ViesDaDisposicao",
+        "type": [
+          "string",
+          "null"
+        ],
+        "example": "<vies_da_disposicao>",
+        "description": "**Viés da disposição**<br />\nParte favorecida pela disposição.<br />\n**Valores permitidos:**<br />\nPLAINTIFF_FRIENDLY<br/>\nDEFENDANT_FRIENDLY<br/>\nNOT_APPLICABLE\n"
+      },
+      "DecisionFindingEntity": {
+        "title": "DecisionFinding",
+        "type": "object",
+        "properties": {
+          "legalIssues": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "**Questões jurídicas resolvidas**",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subjectMatters": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "legalIssuesStatement": {
+                  "type": "string",
+                  "description": "**Enunciado da questão jurídica**",
+                  "example": "<enunciado_da_questao_juridica>"
+                },
+                "holdings": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "description": "**Entendimentos**",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "holdingStatement": {
+                        "type": "string",
+                        "description": "**Enunciado do entendimento**",
+                        "example": "<enunciado_do_entendimento>"
+                      },
+                      "outcome": {
+                        "$ref": "#/components/schemas/ResultadoDoEntendimento"
+                      }
+                    },
+                    "required": [
+                      "holdingStatement",
+                      "outcome"
+                    ]
+                  }
+                },
+                "materialFacts": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "proceduralFacts": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "applicableLaw": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "citedAuthorities": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "legalIssuesStatement"
+              ]
+            }
+          },
+          "rulings": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "**Decisões sobre as questões**",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subjectMatters": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ruleStatement": {
+                  "type": "string",
+                  "description": "**Enunciado da regra**",
+                  "example": "<enunciado_da_regra>"
+                },
+                "disposition": {
+                  "type": "object",
+                  "properties": {
+                    "dispositionStatement": {
+                      "type": "string",
+                      "description": "**Enunciado da disposição**",
+                      "example": "<enunciado_da_disposicao>"
+                    },
+                    "bias": {
+                      "$ref": "#/components/schemas/ViesDaDisposicao"
+                    }
+                  },
+                  "required": [
+                    "dispositionStatement",
+                    "bias"
+                  ]
+                }
+              },
+              "required": [
+                "ruleStatement",
+                "disposition"
+              ]
+            }
+          }
+        }
+      },
+      "ResultadoDaAlegacao": {
+        "title": "ResultadoDaAlegacao",
+        "type": [
+          "string",
+          "null"
+        ],
+        "example": "<resultado_da_alegacao>",
+        "description": "**Resultado da alegação**<br />\nResultado da questão processual. Somente leitura, derivado de `accepted`: `true` é `ACOLHIDA` e `false` é `REJEITADA`.<br />\n**Valores permitidos:**<br />\nACOLHIDA<br/>\nPARCIALMENTE_ACOLHIDA<br/>\nREJEITADA<br/>\nNAO_APRECIADA\n"
+      },
+      "DecisionProceduralMatterEntityGet": {
+        "title": "DecisionProceduralMatter",
+        "type": "object",
+        "properties": {
+          "proceduralMatter": {
+            "$ref": "#/components/schemas/SimpleEntityGet",
+            "description": "**Questão processual**"
+          },
+          "accepted": {
+            "type": "boolean",
+            "default": true,
+            "description": "**Questão acolhida (true) ou rejeitada (false)**"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/ResultadoDaAlegacao"
+          }
+        }
+      },
+      "TipoDeDocumento": {
+        "title": "TipoDeDocumento",
+        "type": [
+          "string",
+          "null"
+        ],
+        "example": "<tipo_de_documento>",
+        "description": "**Tipo de documento**<br />\nDerivado do tipo da decisão. Somente leitura.<br />\n**Valores permitidos:**<br />\nDESPACHO<br/>\nDECISAO_INTERLOCUTORIA<br/>\nSENTENCA<br/>\nDECISAO_MONOCRATICA<br/>\nACORDAO\n"
+      },
+      "CategoriaDoPerfilDaDecisao": {
+        "title": "CategoriaDoPerfilDaDecisao",
+        "type": [
+          "string",
+          "null"
+        ],
+        "example": "<categoria_do_perfil_da_decisao>",
+        "description": "**Categoria do perfil da decisão**<br />\nDerivada do tipo de julgamento. Somente leitura.<br />\n**Valores permitidos:**<br />\nJULGAMENTO_ORIGINARIO_DA_CAUSA<br/>\nJULGAMENTO_DE_RECURSO_CONHECIDO<br/>\nJULGAMENTO_DE_RECURSO_PARCIALMENTE_CONHECIDO<br/>\nJULGAMENTO_DE_RECURSO_NAO_CONHECIDO<br/>\nJULGAMENTO_DE_EMBARGOS_DE_DECLARACAO\n"
+      },
+      "TipoDoPerfilDaDecisao": {
+        "title": "TipoDoPerfilDaDecisao",
+        "type": [
+          "string",
+          "null"
+        ],
+        "example": "<tipo_do_perfil_da_decisao>",
+        "description": "**Tipo do perfil da decisão**<br />\nDerivado do conteúdo do julgamento e do motivo da extinção. Somente leitura.<br />\n**Valores permitidos:**<br />\nJULGAMENTO_DE_MERITO_DA_CONTROVERSIA<br/>\nPRESCRICAO_OU_DECADENCIA_DECLARADA<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO<br/>\nHOMOLOGACAO_DE_TRANSACAO<br/>\nHOMOLOGACAO_DE_RECONHECIMENTO_DA_PROCEDENCIA<br/>\nHOMOLOGACAO_DE_RENUNCIA_A_PRETENSAO<br/>\nANULACAO_COM_RETORNO_A_ORIGEM<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_INDEFERIMENTO_DA_PETICAO_INICIAL<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_PARALISACAO_OU_ABANDONO_DA_CAUSA<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_AUSENCIA_DE_PRESSUPOSTO_PROCESSUAL<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_INCAPACIDADE_REPRESENTACAO_OU_AUTORIZACAO_IRREGULAR<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_NAO_INTEGRACAO_DE_LITISCONSORTE_NECESSARIO<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_PEREMPCAO<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_LITISPENDENCIA<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_COISA_JULGADA<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_AUSENCIA_DE_LEGITIMIDADE<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_AUSENCIA_DE_INTERESSE_PROCESSUAL_OU_INADEQUACAO_DA_VIA<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_PERDA_SUPERVENIENTE_DO_OBJETO_OU_INTERESSE<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_ACOLHIMENTO_DE_CONVENCAO_DE_ARBITRAGEM<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_HOMOLOGACAO_DE_DESISTENCIA_DA_ACAO<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_ACAO_INTRANSMISSIVEL<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_FALTA_DE_CAUCAO_OU_PRESTACAO_PROCESSUAL_OBRIGATORIA<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_INCOMPETENCIA_SEM_REMESSA_AO_JUIZO_COMPETENTE<br/>\nEXTINCAO_SEM_RESOLUCAO_DE_MERITO_OUTRA_HIPOTESE_LEGAL<br/>\nINADMISSIBILIDADE_DE_RECURSO_EXCEPCIONAL_OU_DE_REVISTA<br/>\nAUSENCIA_DE_LEGITIMIDADE_OU_INTERESSE_RECURSAL<br/>\nOBICE_PROCESSUAL_AO_CONHECIMENTO_DO_RECURSO<br/>\nINTEMPESTIVIDADE_RECURSAL<br/>\nDESERCAO_RECURSAL<br/>\nAUSENCIA_DE_IMPUGNACAO_ESPECIFICA<br/>\nPERDA_SUPERVENIENTE_DO_OBJETO_RECURSAL<br/>\nINADEQUACAO_DA_VIA_RECURSAL<br/>\nEMBARGOS_DE_DECLARACAO_ACOLHIDOS_COM_MODIFICACAO_DA_DECISAO<br/>\nEMBARGOS_DE_DECLARACAO_ACOLHIDOS_SEM_MODIFICACAO_DA_DECISAO<br/>\nEMBARGOS_DE_DECLARACAO_REJEITADOS<br/>\nEMBARGOS_DE_DECLARACAO_NAO_CONHECIDOS\n"
       },
       "DecisionEntityGet": {
         "title": "Decision",
@@ -14384,8 +14804,9 @@
                 "description": "**Conteúdo do Julgamento**"
               },
               "proceduralMatter": {
+                "deprecated": true,
                 "$ref": "#/components/schemas/SimpleEntityGet",
-                "description": "**Questão processual**<br />\n`Required quando TrialType for 'Decisão sobre outras questões processuais' ou quando DecisionType for 'Decisão Interlocutória' e TrialType for 'Embargos de declaração'`\n"
+                "description": "**Questão processual (obsoleto)**<br />\nUse `proceduralMatters`. Sempre nulo na leitura; na escrita ainda é aceito como atalho para uma única questão acolhida.<br />\n`Required quando TrialType for 'Decisão sobre outras questões processuais' ou quando DecisionType for 'Decisão Interlocutória' e TrialType for 'Embargos de declaração'`\n"
               },
               "claims": {
                 "type": "array",
@@ -14466,10 +14887,11 @@
               },
               "periodForFilingResponse": {
                 "type": [
-                  "boolean",
+                  "string",
                   "null"
                 ],
-                "description": "**Abertura de prazo para manifestação**"
+                "description": "**Prazo indicado para manifestação** (Decision.2.0: metadata.periodForFilingResponse)<br />Fragmento de texto que indica o prazo determinado pelo juízo para que a parte se manifeste",
+                "example": "<prazo_para_manifestacao>"
               },
               "provisionalMeasuresObservation": {
                 "type": [
@@ -14497,6 +14919,8 @@
                 "description": "**Valor Deferido**"
               },
               "finePlaintiff": {
+                "deprecated": true,
+                "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
                 "oneOf": [
                   {
                     "type": "array",
@@ -14510,6 +14934,8 @@
                 ]
               },
               "fineDefendant": {
+                "deprecated": true,
+                "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
                 "oneOf": [
                   {
                     "type": "array",
@@ -14523,6 +14949,8 @@
                 ]
               },
               "fineThirdParties": {
+                "deprecated": true,
+                "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
                 "oneOf": [
                   {
                     "type": "array",
@@ -14536,6 +14964,8 @@
                 ]
               },
               "defeatCostPlaintiff": {
+                "deprecated": true,
+                "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
                 "oneOf": [
                   {
                     "type": "array",
@@ -14549,6 +14979,8 @@
                 ]
               },
               "defeatCostDefendant": {
+                "deprecated": true,
+                "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
                 "oneOf": [
                   {
                     "type": "array",
@@ -14560,6 +14992,91 @@
                     "type": "null"
                   }
                 ]
+              },
+              "decisionDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "**Data da Decisão** (Decision.2.0: metadata.decisionDate)<br />Mesmo valor de `date`; um valor nulo na escrita é ignorado",
+                "example": "<data_da_decisao>"
+              },
+              "summary": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "**Resumo da Decisão** (Decision.2.0: metadata.summary)<br />Mesmo valor de `resolutionContent`; um valor nulo na escrita é ignorado",
+                "example": "<resumo_da_decisao>"
+              },
+              "resolutionType": {
+                "$ref": "#/components/schemas/TipoDeResolucao"
+              },
+              "reportingJudge": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 255,
+                "description": "**Juiz ou Relator** (Decision.2.0: metadata.reportingJudge)<br />Julgador que subscreve o pronunciamento decisório",
+                "example": "<juiz_ou_relator>"
+              },
+              "summaryOfDecisionProfile": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "**Resumo da Classificação Resolutiva da Decisão** (Decision.2.0: decisionProfile.summaryOfDecisionProfile)",
+                "example": "<resumo_do_perfil_da_decisao>"
+              },
+              "summaryOfDecisionContent": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "**Resumo do Conteúdo Resolutivo da Decisão** (Decision.2.0: decisionContent.summaryOfDecisionContent)",
+                "example": "<resumo_do_conteudo_resolutivo>"
+              },
+              "url": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "description": "**Documentos vinculados à decisão** (Decision.2.0: metadata.url)",
+                "items": {
+                  "$ref": "#/components/schemas/DecisionUrlEntity"
+                }
+              },
+              "findings": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "description": "**Achados da decisão** (Decision.2.0: decisionFindings.findings)",
+                "items": {
+                  "$ref": "#/components/schemas/DecisionFindingEntity"
+                }
+              },
+              "proceduralMatters": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "description": "**Questões processuais da decisão**<br />Cada uma acolhida ou rejeitada",
+                "items": {
+                  "$ref": "#/components/schemas/DecisionProceduralMatterEntityGet"
+                }
+              },
+              "documentType": {
+                "$ref": "#/components/schemas/TipoDeDocumento"
+              },
+              "decisionProfileCategory": {
+                "$ref": "#/components/schemas/CategoriaDoPerfilDaDecisao"
+              },
+              "decisionProfileType": {
+                "type": "array",
+                "description": "**Tipo do perfil da decisão** (Decision.2.0: decisionProfile.decisionProfileType)<br />Somente leitura, derivado do conteúdo do julgamento e do motivo da extinção",
+                "items": {
+                  "$ref": "#/components/schemas/TipoDoPerfilDaDecisao"
+                }
               }
             }
           }
@@ -16818,6 +17335,14 @@
             "description": "**Justificativa do pedido (dsJustificativaPedido)**",
             "example": "<justificativa_do_pedido>"
           },
+          "reasoning": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "**Fundamentação do pedido** (Decision.2.0: claimsAndEnforcementRequests[].reasoning)<br />Mesmo valor de `justification`; um valor nulo na escrita é ignorado",
+            "example": "<fundamentacao_do_pedido>"
+          },
           "situation": {
             "type": [
               "number",
@@ -16880,6 +17405,24 @@
             "description": "**O valor absoluto ou percentual**"
           }
         }
+      },
+      "DecisionProceduralMatterEntityWrite": {
+        "title": "DecisionProceduralMatter",
+        "type": "object",
+        "properties": {
+          "proceduralMatter": {
+            "$ref": "#/components/schemas/SimpleObjectIdWrite",
+            "description": "**Questão processual**"
+          },
+          "accepted": {
+            "type": "boolean",
+            "default": true,
+            "description": "**Questão acolhida (true) ou rejeitada (false)**"
+          }
+        },
+        "required": [
+          "proceduralMatter"
+        ]
       },
       "DecisionEntityWrite": {
         "title": "Decision",
@@ -16955,8 +17498,9 @@
             "description": "**Conteúdo do Julgamento**"
           },
           "proceduralMatter": {
+            "deprecated": true,
             "$ref": "#/components/schemas/SimpleObjectIdWrite",
-            "description": "**Questão processual**<br />\n`Required quando TrialType for 'Decisão sobre outras questões processuais' ou quando DecisionType for 'Decisão Interlocutória' e TrialType for 'Embargos de declaração'`\n"
+            "description": "**Questão processual (obsoleto)**<br />\nUse `proceduralMatters`. Sempre nulo na leitura; na escrita ainda é aceito como atalho para uma única questão acolhida.<br />\n`Required quando TrialType for 'Decisão sobre outras questões processuais' ou quando DecisionType for 'Decisão Interlocutória' e TrialType for 'Embargos de declaração'`\n"
           },
           "claims": {
             "type": "array",
@@ -17042,11 +17586,11 @@
           },
           "periodForFilingResponse": {
             "type": [
-              "boolean",
+              "string",
               "null"
             ],
-            "description": "**Abertura de prazo para manifestação**",
-            "example": false
+            "description": "**Prazo indicado para manifestação** (Decision.2.0: metadata.periodForFilingResponse)<br />Fragmento de texto que indica o prazo determinado pelo juízo para que a parte se manifeste",
+            "example": "<prazo_para_manifestacao>"
           },
           "provisionalMeasuresObservation": {
             "type": [
@@ -17075,6 +17619,8 @@
             "description": "**Valor Deferido**"
           },
           "finePlaintiff": {
+            "deprecated": true,
+            "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
             "type": [
               "array",
               "null"
@@ -17084,6 +17630,8 @@
             }
           },
           "fineDefendant": {
+            "deprecated": true,
+            "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
             "type": [
               "array",
               "null"
@@ -17093,6 +17641,8 @@
             }
           },
           "fineThirdParties": {
+            "deprecated": true,
+            "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
             "type": [
               "array",
               "null"
@@ -17102,6 +17652,8 @@
             }
           },
           "defeatCostPlaintiff": {
+            "deprecated": true,
+            "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
             "type": [
               "array",
               "null"
@@ -17111,12 +17663,86 @@
             }
           },
           "defeatCostDefendant": {
+            "deprecated": true,
+            "description": "**Obsoleto**<br />Multa e sucumbência são informadas nos pedidos (`/claims`). Sempre nulo na leitura; aceito e ignorado na escrita. Pendente de remoção.",
             "type": [
               "array",
               "null"
             ],
             "items": {
               "$ref": "#/components/schemas/FineDefeatCostWrite"
+            }
+          },
+          "decisionDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "**Data da Decisão** (Decision.2.0: metadata.decisionDate)<br />Mesmo valor de `date`; um valor nulo na escrita é ignorado",
+            "example": "<data_da_decisao>"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "**Resumo da Decisão** (Decision.2.0: metadata.summary)<br />Mesmo valor de `resolutionContent`; um valor nulo na escrita é ignorado",
+            "example": "<resumo_da_decisao>"
+          },
+          "resolutionType": {
+            "$ref": "#/components/schemas/TipoDeResolucao"
+          },
+          "reportingJudge": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 255,
+            "description": "**Juiz ou Relator** (Decision.2.0: metadata.reportingJudge)<br />Julgador que subscreve o pronunciamento decisório",
+            "example": "<juiz_ou_relator>"
+          },
+          "summaryOfDecisionProfile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "**Resumo da Classificação Resolutiva da Decisão** (Decision.2.0: decisionProfile.summaryOfDecisionProfile)",
+            "example": "<resumo_do_perfil_da_decisao>"
+          },
+          "summaryOfDecisionContent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "**Resumo do Conteúdo Resolutivo da Decisão** (Decision.2.0: decisionContent.summaryOfDecisionContent)",
+            "example": "<resumo_do_conteudo_resolutivo>"
+          },
+          "url": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "**Documentos vinculados à decisão** (Decision.2.0: metadata.url)",
+            "items": {
+              "$ref": "#/components/schemas/DecisionUrlEntity"
+            }
+          },
+          "findings": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "**Achados da decisão** (Decision.2.0: decisionFindings.findings)",
+            "items": {
+              "$ref": "#/components/schemas/DecisionFindingEntity"
+            }
+          },
+          "proceduralMatters": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "**Questões processuais da decisão**<br />Cada uma acolhida ou rejeitada",
+            "items": {
+              "$ref": "#/components/schemas/DecisionProceduralMatterEntityWrite"
             }
           }
         },

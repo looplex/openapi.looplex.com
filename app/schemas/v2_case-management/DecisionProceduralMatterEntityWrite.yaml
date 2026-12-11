@@ -1,0 +1,12 @@
+title: DecisionProceduralMatter
+type: object
+properties:
+  proceduralMatter:
+    $ref: ../../schemas/common/SimpleObjectIdWrite.yaml
+    description: "**Questão processual**"
+  accepted:
+    type: boolean
+    default: true
+    description: "**Questão acolhida (true) ou rejeitada (false)**"
+required:
+  - proceduralMatter

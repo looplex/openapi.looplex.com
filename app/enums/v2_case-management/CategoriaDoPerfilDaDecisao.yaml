@@ -1,0 +1,12 @@
+title: CategoriaDoPerfilDaDecisao
+type: [string, "null"]
+example: <categoria_do_perfil_da_decisao>
+description: |
+  **Categoria do perfil da decisão**<br />
+  Derivada do tipo de julgamento. Somente leitura.<br />
+  **Valores permitidos:**<br />
+  JULGAMENTO_ORIGINARIO_DA_CAUSA<br/>
+  JULGAMENTO_DE_RECURSO_CONHECIDO<br/>
+  JULGAMENTO_DE_RECURSO_PARCIALMENTE_CONHECIDO<br/>
+  JULGAMENTO_DE_RECURSO_NAO_CONHECIDO<br/>
+  JULGAMENTO_DE_EMBARGOS_DE_DECLARACAO

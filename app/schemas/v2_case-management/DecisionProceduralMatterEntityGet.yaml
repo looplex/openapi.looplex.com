@@ -1,0 +1,12 @@
+title: DecisionProceduralMatter
+type: object
+properties:
+  proceduralMatter:
+    $ref: ../common/SimpleEntityGet.yaml
+    description: "**Questão processual**"
+  accepted:
+    type: boolean
+    default: true
+    description: "**Questão acolhida (true) ou rejeitada (false)**"
+  outcome:
+    $ref: ../../enums/v2_case-management/ResultadoDaAlegacao.yaml

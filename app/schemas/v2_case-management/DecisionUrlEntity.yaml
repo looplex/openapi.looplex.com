@@ -1,0 +1,15 @@
+title: DecisionUrl
+type: object
+properties:
+  rel:
+    type: string
+    description: "**Relacionamento entre a decisão e o documento**<br />Ex.: Document Type, Document Class"
+    example: <relacionamento>
+  href:
+    type: string
+    format: uri
+    description: "**Localização do documento vinculado**<br />URI absoluta"
+    example: https://example.com/documento.pdf
+required:
+  - rel
+  - href

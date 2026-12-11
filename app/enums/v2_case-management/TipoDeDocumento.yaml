@@ -1,0 +1,12 @@
+title: TipoDeDocumento
+type: [string, "null"]
+example: <tipo_de_documento>
+description: |
+  **Tipo de documento**<br />
+  Derivado do tipo da decisão. Somente leitura.<br />
+  **Valores permitidos:**<br />
+  DESPACHO<br/>
+  DECISAO_INTERLOCUTORIA<br/>
+  SENTENCA<br/>
+  DECISAO_MONOCRATICA<br/>
+  ACORDAO

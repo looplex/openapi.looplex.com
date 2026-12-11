@@ -1,0 +1,11 @@
+title: ResultadoDoPedido
+type: [string, "null"]
+example: <resultado_do_pedido>
+description: |
+  **Resultado do pedido**<br />
+  Derivado de `judgementResult`. Somente leitura. `ACORDO` não tem equivalente e fica nulo.<br />
+  **Valores permitidos:**<br />
+  PROCEDENTE<br/>
+  PARCIALMENTE_PROCEDENTE<br/>
+  IMPROCEDENTE<br/>
+  PREJUDICADO_OU_NAO_JULGADO

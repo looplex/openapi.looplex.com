@@ -1,0 +1,11 @@
+title: ResultadoDoEntendimento
+type: [string, "null"]
+example: <resultado_do_entendimento>
+description: |
+  **Resultado do entendimento**<br />
+  Resultado atribuído ao entendimento (holding).<br />
+  **Valores permitidos:**<br />
+  ACEITO<br/>
+  PARCIALMENTE_ACEITO<br/>
+  REJEITADO<br/>
+  PREJUDICADO_OU_NAO_JULGADO

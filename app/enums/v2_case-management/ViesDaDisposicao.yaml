@@ -1,0 +1,10 @@
+title: ViesDaDisposicao
+type: [string, "null"]
+example: <vies_da_disposicao>
+description: |
+  **Viés da disposição**<br />
+  Parte favorecida pela disposição.<br />
+  **Valores permitidos:**<br />
+  PLAINTIFF_FRIENDLY<br/>
+  DEFENDANT_FRIENDLY<br/>
+  NOT_APPLICABLE

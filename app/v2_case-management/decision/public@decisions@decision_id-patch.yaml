@@ -54,6 +54,86 @@ requestBody:
             - op: replace
               path: "summaryOfFindings"
               value: "<summary_of_findings>"
+        decisionDate:
+          summary: "decisionDate"
+          description: "Decision date, in date-time format. Same value as `date`; `null` is ignored"
+          value:
+            - op: replace
+              path: "decisionDate"
+              value: "2025-01-01T12:00:00.000Z"
+        summary:
+          summary: "summary"
+          description: "Decision summary, as text. Same value as `resolutionContent`; `null` is ignored"
+          value:
+            - op: replace
+              path: "summary"
+              value: "<summary>"
+        resolutionType:
+          summary: "resolutionType"
+          description: "Allowed values: `DECISAO_JUDICIAL_EM_PRIMEIRA_INSTANCIA`, `DECISAO_JUDICIAL_EM_SEGUNDA_INSTANCIA`, `DECISAO_JUDICIAL_EM_INSTANCIA_SUPERIOR`, `DECISAO_ADMINISTRATIVA` or `DECISAO_ARBITRAL` (enum name)"
+          value:
+            - op: replace
+              path: "resolutionType"
+              value: "DECISAO_ARBITRAL"
+        reportingJudge:
+          summary: "reportingJudge"
+          description: "Judge or reporting judge, as text (up to 255 characters)"
+          value:
+            - op: replace
+              path: "reportingJudge"
+              value: "<reporting_judge>"
+        periodForFilingResponse:
+          summary: "periodForFilingResponse"
+          description: "Period set by the court for the party to respond, as text"
+          value:
+            - op: replace
+              path: "periodForFilingResponse"
+              value: "<period_for_filing_response>"
+        summaryOfDecisionProfile:
+          summary: "summaryOfDecisionProfile"
+          description: "Summary of the decision profile, as text"
+          value:
+            - op: replace
+              path: "summaryOfDecisionProfile"
+              value: "<summary_of_decision_profile>"
+        summaryOfDecisionContent:
+          summary: "summaryOfDecisionContent"
+          description: "Summary of the decision content, as text"
+          value:
+            - op: replace
+              path: "summaryOfDecisionContent"
+              value: "<summary_of_decision_content>"
+        url:
+          summary: "url"
+          description: "Documents linked to the decision. List of objects with `rel` and `href` (absolute URI). Replaces only this property; `findings` is not changed"
+          value:
+            - op: replace
+              path: "url"
+              value:
+                - rel: "<relationship>"
+                  href: "https://example.com/document.pdf"
+        findings:
+          summary: "findings"
+          description: |
+            Decision findings. Replaces only this property; `url` is not changed.
+
+            - Each item has `legalIssues` and `rulings`;
+            - `legalIssues[].holdings[].outcome`: `ACEITO`, `PARCIALMENTE_ACEITO`, `REJEITADO` or `PREJUDICADO_OU_NAO_JULGADO`;
+            - `rulings[].disposition.bias`: `PLAINTIFF_FRIENDLY`, `DEFENDANT_FRIENDLY` or `NOT_APPLICABLE`
+          value:
+            - op: replace
+              path: "findings"
+              value:
+                - legalIssues:
+                    - legalIssuesStatement: "<legal_issues_statement>"
+                      holdings:
+                        - holdingStatement: "<holding_statement>"
+                          outcome: "ACEITO"
+                  rulings:
+                    - ruleStatement: "<rule_statement>"
+                      disposition:
+                        dispositionStatement: "<disposition_statement>"
+                        bias: "NOT_APPLICABLE"
         remedyType:
           summary: "remedyType"
           description: "Id (uuid) of the decision remedy, sent as a string"
@@ -89,6 +169,16 @@ requestBody:
             - op: replace
               path: "judgementContent"
               value: "<judgement_content_uuid>"
+        proceduralMatters:
+          summary: "proceduralMatters"
+          description: "Procedural matters of the decision, replacing the whole list. List of objects with `proceduralMatter` (object with `id`) and `accepted` (`true` or `false`, default `true`). An empty list or `null` removes them"
+          value:
+            - op: replace
+              path: "proceduralMatters"
+              value:
+                - proceduralMatter:
+                    id: "<procedural_matter_uuid>"
+                  accepted: true
         motivationForInvoluntaryDismissal:
           summary: "motivationForInvoluntaryDismissal"
           description: "Allowed values: `INCOMPETENCIA_DE_JUIZO`, `AUSENCIA_DE_LEGITIMIDADE_OU_DE_INTERESSE_PROCESSUAL`, `INCAPACIDADE_DA_PARTE_DEFEITO_DE_REPRESENTACAO_OU_FALTA_DE_AUTORIZACAO`, `FALTA_DE_CAUCAO_OU_DE_OUTRA_PRESTACAO`, `LITISCONSORCIO_NECESSARIO`, `INEPCIA_DE_PETICAO_INICIAL` or `ABANDONO_OU_PARALISACAO_DA_CAUSA` (enum name)"
@@ -98,11 +188,18 @@ requestBody:
               value: "INCOMPETENCIA_DE_JUIZO"
         result:
           summary: "result"
-          description: "Allowed values: `PROVAVEL`, `POSSIVEL` or `REMOTO` (enum name)"
+          description: "Allowed values: `IMPROCEDENCIA`, `PROCEDENCIA`, `PROCEDENCIA_EM_PARTE`, `PREJUDICADO`, `ACORDO` or `NAO_JULGADO` (enum name)"
           value:
             - op: replace
               path: "result"
-              value: "PROVAVEL"
+              value: "PROCEDENCIA"
+        provisionalMeasuresObservation:
+          summary: "provisionalMeasuresObservation"
+          description: "Observation about the provisional relief, as text"
+          value:
+            - op: replace
+              path: "provisionalMeasuresObservation"
+              value: "<provisional_measures_observation>"
         isClosing:
           summary: "isClosing"
           description: "Whether the decision is a closing decision. Allowed values: `true` or `false`"

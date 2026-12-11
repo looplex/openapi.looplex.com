@@ -1,0 +1,79 @@
+title: DecisionFinding
+type: object
+properties:
+  legalIssues:
+    type: [array, "null"]
+    description: "**Questões jurídicas resolvidas**"
+    items:
+      type: object
+      properties:
+        subjectMatters:
+          type: [array, "null"]
+          items:
+            type: string
+        legalIssuesStatement:
+          type: string
+          description: "**Enunciado da questão jurídica**"
+          example: <enunciado_da_questao_juridica>
+        holdings:
+          type: [array, "null"]
+          description: "**Entendimentos**"
+          items:
+            type: object
+            properties:
+              holdingStatement:
+                type: string
+                description: "**Enunciado do entendimento**"
+                example: <enunciado_do_entendimento>
+              outcome:
+                $ref: ../../enums/v2_case-management/ResultadoDoEntendimento.yaml
+            required:
+              - holdingStatement
+              - outcome
+        materialFacts:
+          type: [array, "null"]
+          items:
+            type: string
+        proceduralFacts:
+          type: [array, "null"]
+          items:
+            type: string
+        applicableLaw:
+          type: [array, "null"]
+          items:
+            type: string
+        citedAuthorities:
+          type: [array, "null"]
+          items:
+            type: string
+      required:
+        - legalIssuesStatement
+  rulings:
+    type: [array, "null"]
+    description: "**Decisões sobre as questões**"
+    items:
+      type: object
+      properties:
+        subjectMatters:
+          type: [array, "null"]
+          items:
+            type: string
+        ruleStatement:
+          type: string
+          description: "**Enunciado da regra**"
+          example: <enunciado_da_regra>
+        disposition:
+          type: object
+          properties:
+            dispositionStatement:
+              type: string
+              description: "**Enunciado da disposição**"
+              example: <enunciado_da_disposicao>
+            bias:
+              $ref: ../../enums/v2_case-management/ViesDaDisposicao.yaml
+          required:
+            - dispositionStatement
+            - bias
+      required:
+        - ruleStatement
+        - disposition

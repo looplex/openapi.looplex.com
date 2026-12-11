@@ -32,6 +32,12 @@ properties:
     type: [string, "null"]
     description: "**Justificativa do pedido (dsJustificativaPedido)**"
     example: <justificativa_do_pedido>
+  reasoning:
+    type: [string, "null"]
+    description: "**Fundamentação do pedido** (Decision.2.0: claimsAndEnforcementRequests[].reasoning)<br />Mesmo valor de `justification`"
+    example: <fundamentacao_do_pedido>
+  outcome:
+    $ref: ../../enums/v2_case-management/ResultadoDoPedido.yaml
   situation:
     type: [number, "null"]
     description: "**Situação (nrSituacao)**"
