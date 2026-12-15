@@ -1,0 +1,29 @@
+tags:
+  - Client contact
+summary: "/clientContacts/:id"
+description: "**Retrieve a client contact by id**<br />Same criteria and same response as `GET /clientContacts`: only active contacts linked to a client are found (a contact created by `POST /clientContacts` is always linked, so it is found)"
+operationId: clientContacts-id-get
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+responses:
+  "200":
+    description: "OK"
+    content:
+      application/json:
+        schema:
+          $ref: ../../schemas/v2_case-management/ClientContactEntityGet.yaml
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

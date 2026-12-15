@@ -1,0 +1,28 @@
+tags:
+  - Client contact
+summary: "/clientContacts/:id"
+description: |
+  **Exclusão física do contato, como no LawOffice-PRO**<br />
+  Apaga o contato e seus vínculos, telefones, endereços e destinatários. Só vale para contato ativo ligado a algum cliente (o mesmo critério do GET)<br />
+  É recusada (400) quando o contato é parte de um caso, é solicitante de lançamento de horas ou é contato do pagador de algum contrato
+operationId: clientContacts-id-delete
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - $ref: ../../parameters/common/Id.yaml
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

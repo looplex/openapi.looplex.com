@@ -3,7 +3,7 @@ tags:
 summary: "/clients/:id"
 description: |
   **Patch Client**<br />
-  Aplica operações de patch (RFC 6902) em um cliente. Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.
+  Aplica operações de patch (RFC 6902) em um cliente. Somente as propriedades listadas nos exemplos da requisição podem ser alteradas. Os campos simples usam `replace`; as listas (`areas`, `responsibles`, `contacts`, `addresses`, `phoneNumbers` e `identities`) aceitam `add` (acrescenta itens), `replace` (troca a lista inteira) e `remove` (tira o item do path `<lista>/<id>`; em `identities`, `identities/<IdentityProviderType>`). Selecione a propriedade na lista de exemplos para ver o formato do corpo.
 
 operationId: clients-patch
 parameters:
@@ -41,7 +41,7 @@ requestBody:
               value: "<apelido>"
         status:
           summary: "status"
-          description: "Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum). Cliente inativo só aceita patch se o mesmo patch o reativar (`ACTIVE`)"
+          description: "Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum). Cliente inativo só aceita patch se o mesmo patch o reativar (`ACTIVE`). Inativar encerra os contratos ativos do cliente (data de encerramento = hoje) e envia os casos ativos para o arquivo morto (regra do LawOffice-PRO); reativar o cliente não os reabre"
           value:
             - op: replace
               path: "status"
@@ -90,7 +90,7 @@ requestBody:
               value: "SOLTEIRO"
         identities:
           summary: "identities"
-          description: "Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace`"
+          description: "Troca a lista de documentos: array de objetos com `IdentityProviderType` e `Value`"
           value:
             - op: replace
               path: "identities"
@@ -102,6 +102,204 @@ requestBody:
             - op: replace
               path: "/customFields/<campo>"
               value: "<valor>"
+        nationality:
+          summary: "nationality"
+          description: "Nacionalidade (PF e PJ). `value` = objeto com `id` e `name` (até 30 caracteres); `null` limpa o campo"
+          value:
+            - op: replace
+              path: "nationality"
+              value:
+                id: "<global_unique_identifier>"
+                name: "<nome>"
+        primaryOccupation:
+          summary: "primaryOccupation"
+          description: "Somente NATURAL_PERSON. `value` = objeto com `id` e `name`; `null` limpa o campo"
+          value:
+            - op: replace
+              path: "primaryOccupation"
+              value:
+                id: "<global_unique_identifier>"
+                name: "<nome>"
+        secondaryOccupation:
+          summary: "secondaryOccupation"
+          description: "Somente NATURAL_PERSON. `value` = objeto com `id` e `name`; `null` limpa o campo"
+          value:
+            - op: replace
+              path: "secondaryOccupation"
+              value:
+                id: "<global_unique_identifier>"
+                name: "<nome>"
+        primaryCnae:
+          summary: "primaryCnae"
+          description: "Somente LEGAL_PERSON. `value` = objeto com `id` e `name`; `null` limpa o campo"
+          value:
+            - op: replace
+              path: "primaryCnae"
+              value:
+                id: "<global_unique_identifier>"
+                name: "<nome>"
+        secondaryCnae:
+          summary: "secondaryCnae"
+          description: "Somente LEGAL_PERSON. `value` = objeto com `id` e `name`; `null` limpa o campo"
+          value:
+            - op: replace
+              path: "secondaryCnae"
+              value:
+                id: "<global_unique_identifier>"
+                name: "<nome>"
+        areas:
+          summary: "areas"
+          description: "Substitui a lista de áreas (só `id` vale); `[]` ou `null` remove todas"
+          value:
+            - op: replace
+              path: "areas"
+              value:
+                - id: "<global_unique_identifier>"
+        responsibles:
+          summary: "responsibles"
+          description: "Substitui a lista de colaboradores responsáveis (só `id` vale); `[]` ou `null` remove todos"
+          value:
+            - op: replace
+              path: "responsibles"
+              value:
+                - id: "<global_unique_identifier>"
+        contacts:
+          summary: "contacts"
+          description: "Substitui a lista de contatos envolvidos (só `contact.id` vale; `jobTitle` só em PJ, `relationship` só em PF); `[]` ou `null` remove todos"
+          value:
+            - op: replace
+              path: "contacts"
+              value:
+                - contact:
+                    id: "<global_unique_identifier>"
+                  jobTitle: "<cargo>"
+        areasAdd:
+          summary: "areas (add)"
+          description: "Acrescenta itens à lista de áreas; item com o mesmo id já existente é substituído"
+          value:
+            - op: add
+              path: "areas"
+              value:
+                - id: "<global_unique_identifier>"
+        areasRemove:
+          summary: "areas (remove)"
+          description: "Remove da lista de áreas o item cujo id está no path (`areas/<id>`)"
+          value:
+            - op: remove
+              path: "areas/<global_unique_identifier>"
+        responsiblesAdd:
+          summary: "responsibles (add)"
+          description: "Acrescenta itens à lista de colaboradores responsáveis; item com o mesmo id já existente é substituído"
+          value:
+            - op: add
+              path: "responsibles"
+              value:
+                - id: "<global_unique_identifier>"
+        responsiblesRemove:
+          summary: "responsibles (remove)"
+          description: "Remove da lista de colaboradores responsáveis o item cujo id está no path (`responsibles/<id>`)"
+          value:
+            - op: remove
+              path: "responsibles/<global_unique_identifier>"
+        contactsAdd:
+          summary: "contacts (add)"
+          description: "Acrescenta itens à lista de contatos envolvidos (o id do path é o do contato); item com o mesmo id já existente é substituído"
+          value:
+            - op: add
+              path: "contacts"
+              value:
+                - contact:
+                    id: "<global_unique_identifier>"
+                  jobTitle: "<cargo>"
+        contactsAddNaturalPerson:
+          summary: "contacts (add, NATURAL_PERSON)"
+          description: "Em pessoa física o vínculo leva `relationship` (e não `jobTitle`)"
+          value:
+            - op: add
+              path: "contacts"
+              value:
+                - contact:
+                    id: "<global_unique_identifier>"
+                  relationship: "<relacao>"
+        contactsRemove:
+          summary: "contacts (remove)"
+          description: "Remove da lista de contatos envolvidos (o id do path é o do contato) o item cujo id está no path (`contacts/<id>`)"
+          value:
+            - op: remove
+              path: "contacts/<global_unique_identifier>"
+        addresses:
+          summary: "addresses (replace)"
+          description: "Troca a lista de endereços: item com `id` é atualizado, item sem `id` é criado e o que não vier na lista é excluído; `[]` exclui todos"
+          value:
+            - op: replace
+              path: "addresses"
+              value:
+                - id: "<global_unique_identifier>"
+                  type: "HOME"
+                  streetAddress: "<logradouro>"
+                  streetAddressNumber: "<numero>"
+                  postalCode: "<cep>"
+                  country: { id: "<global_unique_identifier>", name: "BR" }
+                  region: { id: "<global_unique_identifier>", name: "SP" }
+                  locality: { id: "<global_unique_identifier>", name: "<cidade>" }
+                - type: "WORK"
+                  streetAddress: "<logradouro>"
+        addressesAdd:
+          summary: "addresses (add)"
+          description: "Acrescenta endereços ao cliente (item sem id é criado; com id de endereço existente, é atualizado)"
+          value:
+            - op: add
+              path: "addresses"
+              value:
+                - type: "HOME"
+                  streetAddress: "<logradouro>"
+                  postalCode: "<cep>"
+        addressesRemove:
+          summary: "addresses (remove)"
+          description: "Exclui o endereço cujo id está no path (`addresses/<id>`). `replace` troca a lista: o que não vier no value é excluído"
+          value:
+            - op: remove
+              path: "addresses/<global_unique_identifier>"
+        phoneNumbers:
+          summary: "phoneNumbers (replace)"
+          description: "Troca a lista de telefones: item com `id` é atualizado, item sem `id` é criado e o que não vier na lista é excluído; `[]` exclui todos"
+          value:
+            - op: replace
+              path: "phoneNumbers"
+              value:
+                - id: "<global_unique_identifier>"
+                  type: "mobile"
+                  value: "<numero>"
+                - type: "home"
+                  value: "<numero>"
+        phoneNumbersAdd:
+          summary: "phoneNumbers (add)"
+          description: "Acrescenta telefones ao cliente (item sem id é criado; com id de telefone existente, é atualizado)"
+          value:
+            - op: add
+              path: "phoneNumbers"
+              value:
+                - type: "mobile"
+                  value: "<numero>"
+        phoneNumbersRemove:
+          summary: "phoneNumbers (remove)"
+          description: "Exclui o telefone cujo id está no path (`phoneNumbers/<id>`). `replace` troca a lista: o que não vier no value é excluído"
+          value:
+            - op: remove
+              path: "phoneNumbers/<global_unique_identifier>"
+        identitiesAdd:
+          summary: "identities (add)"
+          description: "Acrescenta documentos; documento do mesmo tipo é substituído"
+          value:
+            - op: add
+              path: "identities"
+              value: [{"IdentityProviderType":"Passport","Value":"<passaporte>"}]
+        identitiesRemove:
+          summary: "identities (remove)"
+          description: "Remove um documento pelo tipo no path (`identities/<IdentityProviderType>`): `CPF`, `CNPJ`, `RG`, `Inscrição municipal`, `Inscrição estadual`, `Passport` ou `ID`"
+          value:
+            - op: remove
+              path: "identities/Passport"
 responses:
   "204":
     description: "No Content"

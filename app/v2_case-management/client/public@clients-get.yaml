@@ -4,6 +4,12 @@ summary: "/clients"
 description: |
   **Fetch clients paginated**
 
+  Cada cliente traz as áreas (`areas`), os responsáveis (`responsibles`) e os contatos envolvidos (`contacts`).
+
+  Propriedades de lista aceitas no filtro com a sintaxe de colchetes: `Areas`, `Responsibles` e `Contacts`; também podem ser usadas em `sortBy`.
+
+  Documento: CPF ou CNPJ (somente números e letras, sem máscara); cliente sem CPF/CNPJ usa o passaporte ou o ID. Também vale para ordenação (`sortBy=Document`).
+
   <details><summary><b>Exemplos de filtros disponíveis</b></summary>
 
   <table>
@@ -14,6 +20,10 @@ description: |
   <tr><td><b>Filtro por tipo:</b><br /><code>Type eq "NATURAL_PERSON"</code></td></tr>
   <tr><td><b>Filtro por gênero:</b><br /><code>Gender eq "MALE"</code></td></tr>
   <tr><td><b>Filtro por estado civil:</b><br /><code>MaritalStatus eq "SOLTEIRO"</code></td></tr>
+  <tr><td><b>Filtro por documento (CPF, CNPJ, passaporte ou ID):</b><br /><code>Document eq "12345678901"</code><br /><code>Document co "12345"</code></td></tr>
+  <tr><td><b>Filtros por nacionalidade, ocupação e CNAE:</b><br /><code>Nationality.Name co "Bra"</code><br /><code>PrimaryOccupation.Name co "Advog"</code><br /><code>SecondaryOccupation.Id eq "00000000-0000-0000-0000-000000000000"</code><br /><code>PrimaryCnae.Name co "6911"</code><br /><code>SecondaryCnae.Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
+  <tr><td><b>Filtros por área, responsável e contato (cliente com pelo menos um item que atenda):</b><br /><code>Areas[Id eq "00000000-0000-0000-0000-000000000000"]</code><br /><code>Areas[Name co "Cível"]</code><br /><code>Responsibles[Id eq "00000000-0000-0000-0000-000000000000"]</code><br /><code>Responsibles[Name co "Maria"]</code><br /><code>Contacts[Contact.Id eq "00000000-0000-0000-0000-000000000000"]</code><br /><code>Contacts[Contact.Name co "Silva"]</code><br /><code>Contacts[JobTitle co "Diretor"]</code><br /><code>Contacts[Relationship eq "Conjuge"]</code></td></tr>
+  <tr><td><b>Ordenação por área, responsável ou contato:</b><br /><code>sortBy=Areas</code>, <code>sortBy=Responsibles</code> e <code>sortBy=Contacts</code> ordenam pelo primeiro nome em ordem alfabética de cada cliente</td></tr>
   </table>
 
   </details>
@@ -25,6 +35,8 @@ parameters:
   - $ref: ../../parameters/scim/StartIndex.yaml
   - $ref: ../../parameters/scim/Count.yaml
   - $ref: ../../parameters/scim/Filter.yaml
+  - $ref: ../../parameters/common/SortBy.yaml
+  - $ref: ../../parameters/common/SortOrder.yaml
 responses:
   "200":
     description: "OK"

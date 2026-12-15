@@ -1,0 +1,27 @@
+title: Client contact
+type: object
+properties:
+  name:
+    type: string
+    maxLength: 100
+    example: <nome>
+    description: "**Contact name**"
+  email:
+    type: [string, "null"]
+    maxLength: 80
+    example: <email>
+    description: "**Contact e-mail**"
+  jobTitle:
+    type: [string, "null"]
+    maxLength: 200
+    example: <cargo>
+    description: "**Contact job title (registration of the contact).** The title and the relationship of the contact with a specific client are sent in `contacts` of `/clients`"
+  clients:
+    type: array
+    minItems: 1
+    description: "**Clients the contact is linked to (one or more, required on creation).** Only `id` matters (client guid); nonexistent guid returns error. Not returned by reads; afterwards the links are changed in `contacts` of `/clients`"
+    items:
+      $ref: ../common/SimpleEntityWrite.yaml
+required:
+  - name
+  - clients

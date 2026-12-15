@@ -5,3 +5,5 @@ description: |
   **The identity provider**<br/>
   CPF<br/>
   RG<br/>
+  Passport (cliente estrangeiro, até 64 caracteres; CPF deixa de ser obrigatório)<br/>
+  ID (cliente estrangeiro, até 64 caracteres; CPF deixa de ser obrigatório)<br/>

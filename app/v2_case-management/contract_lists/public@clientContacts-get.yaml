@@ -3,7 +3,7 @@ tags:
 summary: "/clientContacts"
 description: |
   **Fetch client contacts paginated**<br />
-  Read-only resource. Lists the active client contacts that feed the contract form. Valid filter properties: `Id`, `Name`, `ClientId`<br />
+  Lists the active client contacts that are linked to a client (a contact created by `POST /clientContacts` is already linked to at least one client). Valid filter properties: `Id`, `Name`, `ClientId`, `JobTitle`<br />
   Sortable with `sortBy` and `sortOrder`
 
   <details><summary><b>Exemplos de filtros disponíveis</b></summary>
@@ -11,6 +11,7 @@ description: |
   <table>
   <tr><td><b>Filtro por identificador:</b><br /><code>Id eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
   <tr><td><b>Filtro por nome:</b><br /><code>Name co "Teste"</code></td></tr>
+  <tr><td><b>Filtro por cargo:</b><br /><code>JobTitle co "Diretor"</code></td></tr>
   <tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq "00000000-0000-0000-0000-000000000000"</code></td></tr>
   </table>
 

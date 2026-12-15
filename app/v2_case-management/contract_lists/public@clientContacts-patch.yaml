@@ -1,0 +1,59 @@
+tags:
+  - Client contact
+summary: "/clientContacts/:id"
+description: |
+  **Patch client contact**<br />
+  Aplica operações de patch (RFC 6902) em um contato. Somente `name`, `email` e `jobTitle` podem ser alterados, com a operação `replace`. `name` não pode ser limpo; `email` e `jobTitle` aceitam `null`. O contato precisa estar ativo e vinculado a um cliente (mesmo critério de `GET /clientContacts/:id`); caso contrário retorna 404
+operationId: clientContacts-patch
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - $ref: ../../parameters/common/Tenant.yaml
+  - $ref: ../../parameters/common/BearerToken.yaml
+  - name: id
+    in: path
+    required: true
+    description: "**The item's unique identifier**"
+    schema:
+      type: string
+      format: uuid
+requestBody:
+  content:
+    application/json:
+      schema:
+        type: array
+        items:
+          $ref: ../../schemas/common/PatchEntity.yaml
+      examples:
+        name:
+          summary: "name"
+          value:
+            - op: replace
+              path: "name"
+              value: "<nome>"
+        email:
+          summary: "email"
+          value:
+            - op: replace
+              path: "email"
+              value: "<email>"
+        jobTitle:
+          summary: "jobTitle"
+          value:
+            - op: replace
+              path: "jobTitle"
+              value: "<cargo>"
+responses:
+  "204":
+    description: "No Content"
+  "400":
+    description: "Bad Request"
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found"
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

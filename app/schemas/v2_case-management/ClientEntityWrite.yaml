@@ -51,6 +51,47 @@ properties:
     type: array
     items:
       $ref: ./AddressEntityWrite.yaml
+  nationality:
+    $ref: ../common/SimpleEntityWrite.yaml
+    description: "**Nacionalidade (PF e PJ).** `id` e `name` obrigatórios; `name` até 30 caracteres. Não validada na API de Standards"
+  primaryOccupation:
+    $ref: ../common/SimpleEntityWrite.yaml
+    description: "**Ocupação principal (somente NATURAL_PERSON).** `id` e `name` obrigatórios, `name` até 255 caracteres. Não validada na API de Standards"
+  secondaryOccupation:
+    $ref: ../common/SimpleEntityWrite.yaml
+    description: "**Ocupação secundária (somente NATURAL_PERSON).** Mesmas regras da ocupação principal"
+  primaryCnae:
+    $ref: ../common/SimpleEntityWrite.yaml
+    description: "**CNAE principal (somente LEGAL_PERSON).** `id` e `name` obrigatórios, `name` até 255 caracteres. Não validado na API de Standards"
+  secondaryCnae:
+    $ref: ../common/SimpleEntityWrite.yaml
+    description: "**CNAE secundário (somente LEGAL_PERSON).** Mesmas regras do CNAE principal"
+  areas:
+    type: array
+    description: "**Áreas do cliente (uma ou mais).** Na escrita só `id` vale (guid da área); `name` é ignorado. Guid inexistente retorna erro"
+    items:
+      $ref: ../common/SimpleEntityWrite.yaml
+  responsibles:
+    type: array
+    description: "**Colaboradores responsáveis pelo cliente (um ou mais).** Na escrita só `id` vale (guid do colaborador); `name` é ignorado. Guid inexistente retorna erro"
+    items:
+      $ref: ../common/SimpleEntityWrite.yaml
+  contacts:
+    type: array
+    description: "**Contatos envolvidos do cliente (zero ou mais).** São contatos já existentes (`/ClientContacts`) vinculados ao cliente; na escrita só `contact.id` vale (guid do contato); `contact.name` é ignorado. Contato inexistente retorna erro"
+    items:
+      type: object
+      properties:
+        contact:
+          $ref: ../common/SimpleEntityWrite.yaml
+        jobTitle:
+          type: string
+          maxLength: 200
+          description: "**Cargo do contato no cliente.** Só para pessoa jurídica (`LEGAL_PERSON`)"
+        relationship:
+          type: string
+          maxLength: 200
+          description: "**Relação do contato com o cliente.** Só para pessoa física (`NATURAL_PERSON`)"
   customFields:
     type: object
     description: "**Client's custom fields**"

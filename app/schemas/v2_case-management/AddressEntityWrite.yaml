@@ -24,7 +24,7 @@ properties:
   postalCode:
     type: [string, "null"]
     example: <cep>
-    description: "**Postal code**"
+    description: "**Postal code**<br />Brasil: 8 dígitos (CEP). Outro país: texto livre de até 10 caracteres"
   streetAddress:
     type: string
     example: <logradouro>

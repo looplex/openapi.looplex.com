@@ -5,7 +5,7 @@ properties:
     type: string
     description: |
       **Phone number**<br />
-      Normalizado antes da validação (sem máscara e sem zero à esquerda do DDD). Tamanho (com DDD): `home`, `work` e `fax` de 8 a 10 dígitos; `mobile` e `pager` de 9 a 11 dígitos; `other` sem validação de tamanho
+      Normalizado antes da validação (sem máscara e sem zero à esquerda do DDD). Tamanho (com DDD): `home`, `work` e `fax` de 8 a 10 dígitos; `mobile` e `pager` de 9 a 11 dígitos; `other` sem validação de tamanho. Com `countryCode` diferente de 55 (telefone internacional), sem faixa por tipo: o limite é o da coluna do número (até 2147483647 depois de separar o DDD)
     example: <numero_do_telefone>
   type:
     $ref: ../../enums/v2_case-management/TipoDeTelefone.yaml
@@ -34,7 +34,7 @@ properties:
     example: <extensao>
   countryCode:
     type: integer
-    description: "**Phone's country code**"
+    description: "**Phone's country code (DDI)**<br />Ausente ou 55 = Brasil. Outro valor ativa a validação de telefone internacional. A lista de DDI vem de `CountryCode` em `/Countries`"
     example: <codigo_do_pais>
   customFields:
     type: object

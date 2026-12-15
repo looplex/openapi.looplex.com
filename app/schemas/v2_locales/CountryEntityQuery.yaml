@@ -20,6 +20,9 @@ allOf:
         type: string
       NumericCode:
         type: integer
+      CountryCode:
+        type: string
+        description: DDI (código de discagem internacional) do país
       EnUsDemonym:
         type: string
       FrFrDemonym:

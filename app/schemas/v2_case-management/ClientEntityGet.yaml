@@ -63,6 +63,47 @@ properties:
     type: array
     items:
       $ref: ./AddressEntityGet.yaml
+  nationality:
+    $ref: ../common/SimpleEntityGet.yaml
+    description: "**Nacionalidade (PF e PJ).** `id` e `name` obrigatórios; `name` até 30 caracteres. Não validada na API de Standards"
+  primaryOccupation:
+    $ref: ../common/SimpleEntityGet.yaml
+    description: "**Ocupação principal (somente NATURAL_PERSON).** `id` e `name` obrigatórios, `name` até 255 caracteres. Não validada na API de Standards"
+  secondaryOccupation:
+    $ref: ../common/SimpleEntityGet.yaml
+    description: "**Ocupação secundária (somente NATURAL_PERSON).** Mesmas regras da ocupação principal"
+  primaryCnae:
+    $ref: ../common/SimpleEntityGet.yaml
+    description: "**CNAE principal (somente LEGAL_PERSON).** `id` e `name` obrigatórios, `name` até 255 caracteres. Não validado na API de Standards"
+  secondaryCnae:
+    $ref: ../common/SimpleEntityGet.yaml
+    description: "**CNAE secundário (somente LEGAL_PERSON).** Mesmas regras do CNAE principal"
+  areas:
+    type: array
+    description: "**Áreas do cliente (uma ou mais).** Guid inexistente retorna erro"
+    items:
+      $ref: ../common/SimpleEntityGet.yaml
+  responsibles:
+    type: array
+    description: "**Colaboradores responsáveis pelo cliente (um ou mais).** Guid inexistente retorna erro"
+    items:
+      $ref: ../common/SimpleEntityGet.yaml
+  contacts:
+    type: array
+    description: "**Contatos envolvidos do cliente (zero ou mais).** São contatos já existentes (`/ClientContacts`) vinculados ao cliente; `contact.name` vem do cadastro do contato. Em vínculos antigos sem cargo, `jobTitle` traz o cargo do cadastro do contato"
+    items:
+      type: object
+      properties:
+        contact:
+          $ref: ../common/SimpleEntityGet.yaml
+        jobTitle:
+          type: string
+          maxLength: 200
+          description: "**Cargo do contato no cliente.** Só para pessoa jurídica (`LEGAL_PERSON`)"
+        relationship:
+          type: string
+          maxLength: 200
+          description: "**Relação do contato com o cliente.** Só para pessoa física (`NATURAL_PERSON`)"
   customFields:
     type: object
     description: "**Client's custom fields**"

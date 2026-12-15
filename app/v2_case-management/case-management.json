@@ -1965,7 +1965,7 @@
           "Client"
         ],
         "summary": "/clients",
-        "description": "**Fetch clients paginated**\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtros por nome:</b><br /><code>Name co \"Fab\"</code><br /><code>Name eq \"Fabio\"</code></td></tr>\n<tr><td><b>Filtros por apelido:</b><br /><code>NickName co \"Fab\"</code><br /><code>NickName eq \"Fabio\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"ACTIVE\"</code></td></tr>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por tipo:</b><br /><code>Type eq \"NATURAL_PERSON\"</code></td></tr>\n<tr><td><b>Filtro por gênero:</b><br /><code>Gender eq \"MALE\"</code></td></tr>\n<tr><td><b>Filtro por estado civil:</b><br /><code>MaritalStatus eq \"SOLTEIRO\"</code></td></tr>\n</table>\n\n</details>\n",
+        "description": "**Fetch clients paginated**\n\nCada cliente traz as áreas (`areas`), os responsáveis (`responsibles`) e os contatos envolvidos (`contacts`).\n\nPropriedades de lista aceitas no filtro com a sintaxe de colchetes: `Areas`, `Responsibles` e `Contacts`; também podem ser usadas em `sortBy`.\n\nDocumento: CPF ou CNPJ (somente números e letras, sem máscara); cliente sem CPF/CNPJ usa o passaporte ou o ID. Também vale para ordenação (`sortBy=Document`).\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtros por nome:</b><br /><code>Name co \"Fab\"</code><br /><code>Name eq \"Fabio\"</code></td></tr>\n<tr><td><b>Filtros por apelido:</b><br /><code>NickName co \"Fab\"</code><br /><code>NickName eq \"Fabio\"</code></td></tr>\n<tr><td><b>Filtro por situação:</b><br /><code>Status eq \"ACTIVE\"</code></td></tr>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por tipo:</b><br /><code>Type eq \"NATURAL_PERSON\"</code></td></tr>\n<tr><td><b>Filtro por gênero:</b><br /><code>Gender eq \"MALE\"</code></td></tr>\n<tr><td><b>Filtro por estado civil:</b><br /><code>MaritalStatus eq \"SOLTEIRO\"</code></td></tr>\n<tr><td><b>Filtro por documento (CPF, CNPJ, passaporte ou ID):</b><br /><code>Document eq \"12345678901\"</code><br /><code>Document co \"12345\"</code></td></tr>\n<tr><td><b>Filtros por nacionalidade, ocupação e CNAE:</b><br /><code>Nationality.Name co \"Bra\"</code><br /><code>PrimaryOccupation.Name co \"Advog\"</code><br /><code>SecondaryOccupation.Id eq \"00000000-0000-0000-0000-000000000000\"</code><br /><code>PrimaryCnae.Name co \"6911\"</code><br /><code>SecondaryCnae.Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtros por área, responsável e contato (cliente com pelo menos um item que atenda):</b><br /><code>Areas[Id eq \"00000000-0000-0000-0000-000000000000\"]</code><br /><code>Areas[Name co \"Cível\"]</code><br /><code>Responsibles[Id eq \"00000000-0000-0000-0000-000000000000\"]</code><br /><code>Responsibles[Name co \"Maria\"]</code><br /><code>Contacts[Contact.Id eq \"00000000-0000-0000-0000-000000000000\"]</code><br /><code>Contacts[Contact.Name co \"Silva\"]</code><br /><code>Contacts[JobTitle co \"Diretor\"]</code><br /><code>Contacts[Relationship eq \"Conjuge\"]</code></td></tr>\n<tr><td><b>Ordenação por área, responsável ou contato:</b><br /><code>sortBy=Areas</code>, <code>sortBy=Responsibles</code> e <code>sortBy=Contacts</code> ordenam pelo primeiro nome em ordem alfabética de cada cliente</td></tr>\n</table>\n\n</details>\n",
         "operationId": "clients-get",
         "parameters": [
           {
@@ -1985,6 +1985,12 @@
           },
           {
             "$ref": "#/components/parameters/Filter"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
           }
         ],
         "responses": {
@@ -2146,7 +2152,7 @@
           "Client"
         ],
         "summary": "/clients/:id",
-        "description": "**Patch Client**<br />\nAplica operações de patch (RFC 6902) em um cliente. Somente as propriedades listadas nos exemplos da requisição podem ser alteradas, com a operação `replace`. Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
+        "description": "**Patch Client**<br />\nAplica operações de patch (RFC 6902) em um cliente. Somente as propriedades listadas nos exemplos da requisição podem ser alteradas. Os campos simples usam `replace`; as listas (`areas`, `responsibles`, `contacts`, `addresses`, `phoneNumbers` e `identities`) aceitam `add` (acrescenta itens), `replace` (troca a lista inteira) e `remove` (tira o item do path `<lista>/<id>`; em `identities`, `identities/<IdentityProviderType>`). Selecione a propriedade na lista de exemplos para ver o formato do corpo.\n",
         "operationId": "clients-patch",
         "parameters": [
           {
@@ -2203,7 +2209,7 @@
                 },
                 "status": {
                   "summary": "status",
-                  "description": "Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum). Cliente inativo só aceita patch se o mesmo patch o reativar (`ACTIVE`)",
+                  "description": "Valores permitidos: `ACTIVE` ou `INACTIVE` (nome do enum). Cliente inativo só aceita patch se o mesmo patch o reativar (`ACTIVE`). Inativar encerra os contratos ativos do cliente (data de encerramento = hoje) e envia os casos ativos para o arquivo morto (regra do LawOffice-PRO); reativar o cliente não os reabre",
                   "value": [
                     {
                       "op": "replace",
@@ -2280,7 +2286,7 @@
                 },
                 "identities": {
                   "summary": "identities",
-                  "description": "Array de objetos com `IdentityProviderType` e `Value`. Operação: `replace`",
+                  "description": "Troca a lista de documentos: array de objetos com `IdentityProviderType` e `Value`",
                   "value": [
                     {
                       "op": "replace",
@@ -2302,6 +2308,355 @@
                       "op": "replace",
                       "path": "/customFields/<campo>",
                       "value": "<valor>"
+                    }
+                  ]
+                },
+                "nationality": {
+                  "summary": "nationality",
+                  "description": "Nacionalidade (PF e PJ). `value` = objeto com `id` e `name` (até 30 caracteres); `null` limpa o campo",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "nationality",
+                      "value": {
+                        "id": "<global_unique_identifier>",
+                        "name": "<nome>"
+                      }
+                    }
+                  ]
+                },
+                "primaryOccupation": {
+                  "summary": "primaryOccupation",
+                  "description": "Somente NATURAL_PERSON. `value` = objeto com `id` e `name`; `null` limpa o campo",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "primaryOccupation",
+                      "value": {
+                        "id": "<global_unique_identifier>",
+                        "name": "<nome>"
+                      }
+                    }
+                  ]
+                },
+                "secondaryOccupation": {
+                  "summary": "secondaryOccupation",
+                  "description": "Somente NATURAL_PERSON. `value` = objeto com `id` e `name`; `null` limpa o campo",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "secondaryOccupation",
+                      "value": {
+                        "id": "<global_unique_identifier>",
+                        "name": "<nome>"
+                      }
+                    }
+                  ]
+                },
+                "primaryCnae": {
+                  "summary": "primaryCnae",
+                  "description": "Somente LEGAL_PERSON. `value` = objeto com `id` e `name`; `null` limpa o campo",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "primaryCnae",
+                      "value": {
+                        "id": "<global_unique_identifier>",
+                        "name": "<nome>"
+                      }
+                    }
+                  ]
+                },
+                "secondaryCnae": {
+                  "summary": "secondaryCnae",
+                  "description": "Somente LEGAL_PERSON. `value` = objeto com `id` e `name`; `null` limpa o campo",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "secondaryCnae",
+                      "value": {
+                        "id": "<global_unique_identifier>",
+                        "name": "<nome>"
+                      }
+                    }
+                  ]
+                },
+                "areas": {
+                  "summary": "areas",
+                  "description": "Substitui a lista de áreas (só `id` vale); `[]` ou `null` remove todas",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "areas",
+                      "value": [
+                        {
+                          "id": "<global_unique_identifier>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "responsibles": {
+                  "summary": "responsibles",
+                  "description": "Substitui a lista de colaboradores responsáveis (só `id` vale); `[]` ou `null` remove todos",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "responsibles",
+                      "value": [
+                        {
+                          "id": "<global_unique_identifier>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "contacts": {
+                  "summary": "contacts",
+                  "description": "Substitui a lista de contatos envolvidos (só `contact.id` vale; `jobTitle` só em PJ, `relationship` só em PF); `[]` ou `null` remove todos",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "contacts",
+                      "value": [
+                        {
+                          "contact": {
+                            "id": "<global_unique_identifier>"
+                          },
+                          "jobTitle": "<cargo>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "areasAdd": {
+                  "summary": "areas (add)",
+                  "description": "Acrescenta itens à lista de áreas; item com o mesmo id já existente é substituído",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "areas",
+                      "value": [
+                        {
+                          "id": "<global_unique_identifier>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "areasRemove": {
+                  "summary": "areas (remove)",
+                  "description": "Remove da lista de áreas o item cujo id está no path (`areas/<id>`)",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "areas/<global_unique_identifier>"
+                    }
+                  ]
+                },
+                "responsiblesAdd": {
+                  "summary": "responsibles (add)",
+                  "description": "Acrescenta itens à lista de colaboradores responsáveis; item com o mesmo id já existente é substituído",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "responsibles",
+                      "value": [
+                        {
+                          "id": "<global_unique_identifier>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "responsiblesRemove": {
+                  "summary": "responsibles (remove)",
+                  "description": "Remove da lista de colaboradores responsáveis o item cujo id está no path (`responsibles/<id>`)",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "responsibles/<global_unique_identifier>"
+                    }
+                  ]
+                },
+                "contactsAdd": {
+                  "summary": "contacts (add)",
+                  "description": "Acrescenta itens à lista de contatos envolvidos (o id do path é o do contato); item com o mesmo id já existente é substituído",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "contacts",
+                      "value": [
+                        {
+                          "contact": {
+                            "id": "<global_unique_identifier>"
+                          },
+                          "jobTitle": "<cargo>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "contactsAddNaturalPerson": {
+                  "summary": "contacts (add, NATURAL_PERSON)",
+                  "description": "Em pessoa física o vínculo leva `relationship` (e não `jobTitle`)",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "contacts",
+                      "value": [
+                        {
+                          "contact": {
+                            "id": "<global_unique_identifier>"
+                          },
+                          "relationship": "<relacao>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "contactsRemove": {
+                  "summary": "contacts (remove)",
+                  "description": "Remove da lista de contatos envolvidos (o id do path é o do contato) o item cujo id está no path (`contacts/<id>`)",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "contacts/<global_unique_identifier>"
+                    }
+                  ]
+                },
+                "addresses": {
+                  "summary": "addresses (replace)",
+                  "description": "Troca a lista de endereços: item com `id` é atualizado, item sem `id` é criado e o que não vier na lista é excluído; `[]` exclui todos",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "addresses",
+                      "value": [
+                        {
+                          "id": "<global_unique_identifier>",
+                          "type": "HOME",
+                          "streetAddress": "<logradouro>",
+                          "streetAddressNumber": "<numero>",
+                          "postalCode": "<cep>",
+                          "country": {
+                            "id": "<global_unique_identifier>",
+                            "name": "BR"
+                          },
+                          "region": {
+                            "id": "<global_unique_identifier>",
+                            "name": "SP"
+                          },
+                          "locality": {
+                            "id": "<global_unique_identifier>",
+                            "name": "<cidade>"
+                          }
+                        },
+                        {
+                          "type": "WORK",
+                          "streetAddress": "<logradouro>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "addressesAdd": {
+                  "summary": "addresses (add)",
+                  "description": "Acrescenta endereços ao cliente (item sem id é criado; com id de endereço existente, é atualizado)",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "addresses",
+                      "value": [
+                        {
+                          "type": "HOME",
+                          "streetAddress": "<logradouro>",
+                          "postalCode": "<cep>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "addressesRemove": {
+                  "summary": "addresses (remove)",
+                  "description": "Exclui o endereço cujo id está no path (`addresses/<id>`). `replace` troca a lista: o que não vier no value é excluído",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "addresses/<global_unique_identifier>"
+                    }
+                  ]
+                },
+                "phoneNumbers": {
+                  "summary": "phoneNumbers (replace)",
+                  "description": "Troca a lista de telefones: item com `id` é atualizado, item sem `id` é criado e o que não vier na lista é excluído; `[]` exclui todos",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "phoneNumbers",
+                      "value": [
+                        {
+                          "id": "<global_unique_identifier>",
+                          "type": "mobile",
+                          "value": "<numero>"
+                        },
+                        {
+                          "type": "home",
+                          "value": "<numero>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "phoneNumbersAdd": {
+                  "summary": "phoneNumbers (add)",
+                  "description": "Acrescenta telefones ao cliente (item sem id é criado; com id de telefone existente, é atualizado)",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "phoneNumbers",
+                      "value": [
+                        {
+                          "type": "mobile",
+                          "value": "<numero>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "phoneNumbersRemove": {
+                  "summary": "phoneNumbers (remove)",
+                  "description": "Exclui o telefone cujo id está no path (`phoneNumbers/<id>`). `replace` troca a lista: o que não vier no value é excluído",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "phoneNumbers/<global_unique_identifier>"
+                    }
+                  ]
+                },
+                "identitiesAdd": {
+                  "summary": "identities (add)",
+                  "description": "Acrescenta documentos; documento do mesmo tipo é substituído",
+                  "value": [
+                    {
+                      "op": "add",
+                      "path": "identities",
+                      "value": [
+                        {
+                          "IdentityProviderType": "Passport",
+                          "Value": "<passaporte>"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "identitiesRemove": {
+                  "summary": "identities (remove)",
+                  "description": "Remove um documento pelo tipo no path (`identities/<IdentityProviderType>`): `CPF`, `CNPJ`, `RG`, `Inscrição municipal`, `Inscrição estadual`, `Passport` ou `ID`",
+                  "value": [
+                    {
+                      "op": "remove",
+                      "path": "identities/Passport"
                     }
                   ]
                 }
@@ -11620,7 +11975,7 @@
           "Client contact"
         ],
         "summary": "/clientContacts",
-        "description": "**Fetch client contacts paginated**<br />\nRead-only resource. Lists the active client contacts that feed the contract form. Valid filter properties: `Id`, `Name`, `ClientId`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n<tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
+        "description": "**Fetch client contacts paginated**<br />\nLists the active client contacts that are linked to a client (a contact created by `POST /clientContacts` is already linked to at least one client). Valid filter properties: `Id`, `Name`, `ClientId`, `JobTitle`<br />\nSortable with `sortBy` and `sortOrder`\n\n<details><summary><b>Exemplos de filtros disponíveis</b></summary>\n\n<table>\n<tr><td><b>Filtro por identificador:</b><br /><code>Id eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n<tr><td><b>Filtro por nome:</b><br /><code>Name co \"Teste\"</code></td></tr>\n<tr><td><b>Filtro por cargo:</b><br /><code>JobTitle co \"Diretor\"</code></td></tr>\n<tr><td><b>Filtro por identificador do cliente:</b><br /><code>ClientId eq \"00000000-0000-0000-0000-000000000000\"</code></td></tr>\n</table>\n\n</details>\n",
         "operationId": "clientContacts-get",
         "parameters": [
           {
@@ -11673,6 +12028,253 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Client contact"
+        ],
+        "summary": "/clientContacts",
+        "description": "**Create a client contact**<br />\nItem created's guid is returned in **Location header**. The contact is created already linked to the clients sent in `clients` (at least one, required). Later link changes are made in `contacts` of `POST /clients` or `PATCH /clients/:id`\n",
+        "operationId": "clientContacts-post",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientContactEntityWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clientContacts/{id}": {
+      "get": {
+        "tags": [
+          "Client contact"
+        ],
+        "summary": "/clientContacts/:id",
+        "description": "**Retrieve a client contact by id**<br />Same criteria and same response as `GET /clientContacts`: only active contacts linked to a client are found (a contact created by `POST /clientContacts` is always linked, so it is found)",
+        "operationId": "clientContacts-id-get",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientContactEntityGet"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Client contact"
+        ],
+        "summary": "/clientContacts/:id",
+        "description": "**Patch client contact**<br />\nAplica operações de patch (RFC 6902) em um contato. Somente `name`, `email` e `jobTitle` podem ser alterados, com a operação `replace`. `name` não pode ser limpo; `email` e `jobTitle` aceitam `null`. O contato precisa estar ativo e vinculado a um cliente (mesmo critério de `GET /clientContacts/:id`); caso contrário retorna 404\n",
+        "operationId": "clientContacts-patch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "**The item's unique identifier**",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PatchEntity"
+                }
+              },
+              "examples": {
+                "name": {
+                  "summary": "name",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "name",
+                      "value": "<nome>"
+                    }
+                  ]
+                },
+                "email": {
+                  "summary": "email",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "email",
+                      "value": "<email>"
+                    }
+                  ]
+                },
+                "jobTitle": {
+                  "summary": "jobTitle",
+                  "value": [
+                    {
+                      "op": "replace",
+                      "path": "jobTitle",
+                      "value": "<cargo>"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SCIMError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Client contact"
+        ],
+        "summary": "/clientContacts/:id",
+        "description": "**Exclusão física do contato, como no LawOffice-PRO**<br />\nApaga o contato e seus vínculos, telefones, endereços e destinatários. Só vale para contato ativo ligado a algum cliente (o mesmo critério do GET)<br />\nÉ recusada (400) quando o contato é parte de um caso, é solicitante de lançamento de horas ou é contato do pagador de algum contrato\n",
+        "operationId": "clientContacts-id-delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OcpApimSubscriptionKey"
+          },
+          {
+            "$ref": "#/components/parameters/Tenant"
+          },
+          {
+            "$ref": "#/components/parameters/BearerToken"
+          },
+          {
+            "$ref": "#/components/parameters/Id"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
           },
           "400": {
             "description": "Bad Request"
@@ -13206,7 +13808,7 @@
         "title": "IdentityProviderType",
         "type": "string",
         "example": "<provider_type>",
-        "description": "**The identity provider**<br/>\nCPF<br/>\nRG<br/>\n"
+        "description": "**The identity provider**<br/>\nCPF<br/>\nRG<br/>\nPassport (cliente estrangeiro, até 64 caracteres; CPF deixa de ser obrigatório)<br/>\nID (cliente estrangeiro, até 64 caracteres; CPF deixa de ser obrigatório)<br/>\n"
       },
       "NaturalPersonIdentityEntityGet": {
         "title": "Identidade (NATURAL_PERSON)",
@@ -13326,7 +13928,7 @@
                   "null"
                 ],
                 "example": "<cep>",
-                "description": "**Postal code**"
+                "description": "**Postal code**<br />Brasil: 8 dígitos (CEP). Outro país: texto livre de até 10 caracteres"
               },
               "streetAddress": {
                 "type": "string",
@@ -13424,7 +14026,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "**Phone number**<br />\nNormalizado antes da validação (sem máscara e sem zero à esquerda do DDD). Tamanho (com DDD): `home`, `work` e `fax` de 8 a 10 dígitos; `mobile` e `pager` de 9 a 11 dígitos; `other` sem validação de tamanho\n",
+            "description": "**Phone number**<br />\nNormalizado antes da validação (sem máscara e sem zero à esquerda do DDD). Tamanho (com DDD): `home`, `work` e `fax` de 8 a 10 dígitos; `mobile` e `pager` de 9 a 11 dígitos; `other` sem validação de tamanho. Com `countryCode` diferente de 55 (telefone internacional), sem faixa por tipo: o limite é o da coluna do número (até 2147483647 depois de separar o DDD)\n",
             "example": "<numero_do_telefone>"
           },
           "type": {
@@ -13464,7 +14066,7 @@
           },
           "countryCode": {
             "type": "integer",
-            "description": "**Phone's country code**",
+            "description": "**Phone's country code (DDI)**<br />Ausente ou 55 = Brasil. Outro valor ativa a validação de telefone internacional. A lista de DDI vem de `CountryCode` em `/Countries`",
             "example": "<codigo_do_pais>"
           },
           "customFields": {
@@ -16222,6 +16824,62 @@
               "$ref": "#/components/schemas/AddressEntityGet"
             }
           },
+          "nationality": {
+            "$ref": "#/components/schemas/SimpleEntityGet",
+            "description": "**Nacionalidade (PF e PJ).** `id` e `name` obrigatórios; `name` até 30 caracteres. Não validada na API de Standards"
+          },
+          "primaryOccupation": {
+            "$ref": "#/components/schemas/SimpleEntityGet",
+            "description": "**Ocupação principal (somente NATURAL_PERSON).** `id` e `name` obrigatórios, `name` até 255 caracteres. Não validada na API de Standards"
+          },
+          "secondaryOccupation": {
+            "$ref": "#/components/schemas/SimpleEntityGet",
+            "description": "**Ocupação secundária (somente NATURAL_PERSON).** Mesmas regras da ocupação principal"
+          },
+          "primaryCnae": {
+            "$ref": "#/components/schemas/SimpleEntityGet",
+            "description": "**CNAE principal (somente LEGAL_PERSON).** `id` e `name` obrigatórios, `name` até 255 caracteres. Não validado na API de Standards"
+          },
+          "secondaryCnae": {
+            "$ref": "#/components/schemas/SimpleEntityGet",
+            "description": "**CNAE secundário (somente LEGAL_PERSON).** Mesmas regras do CNAE principal"
+          },
+          "areas": {
+            "type": "array",
+            "description": "**Áreas do cliente (uma ou mais).** Guid inexistente retorna erro",
+            "items": {
+              "$ref": "#/components/schemas/SimpleEntityGet"
+            }
+          },
+          "responsibles": {
+            "type": "array",
+            "description": "**Colaboradores responsáveis pelo cliente (um ou mais).** Guid inexistente retorna erro",
+            "items": {
+              "$ref": "#/components/schemas/SimpleEntityGet"
+            }
+          },
+          "contacts": {
+            "type": "array",
+            "description": "**Contatos envolvidos do cliente (zero ou mais).** São contatos já existentes (`/ClientContacts`) vinculados ao cliente; `contact.name` vem do cadastro do contato. Em vínculos antigos sem cargo, `jobTitle` traz o cargo do cadastro do contato",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contact": {
+                  "$ref": "#/components/schemas/SimpleEntityGet"
+                },
+                "jobTitle": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "description": "**Cargo do contato no cliente.** Só para pessoa jurídica (`LEGAL_PERSON`)"
+                },
+                "relationship": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "description": "**Relação do contato com o cliente.** Só para pessoa física (`NATURAL_PERSON`)"
+                }
+              }
+            }
+          },
           "customFields": {
             "type": "object",
             "description": "**Client's custom fields**"
@@ -16519,7 +17177,7 @@
               "null"
             ],
             "example": "<cep>",
-            "description": "**Postal code**"
+            "description": "**Postal code**<br />Brasil: 8 dígitos (CEP). Outro país: texto livre de até 10 caracteres"
           },
           "streetAddress": {
             "type": "string",
@@ -16665,7 +17323,7 @@
         "properties": {
           "value": {
             "type": "string",
-            "description": "**Phone number**<br />\nNormalizado antes da validação (sem máscara e sem zero à esquerda do DDD). Tamanho (com DDD): `home`, `work` e `fax` de 8 a 10 dígitos; `mobile` e `pager` de 9 a 11 dígitos; `other` sem validação de tamanho\n",
+            "description": "**Phone number**<br />\nNormalizado antes da validação (sem máscara e sem zero à esquerda do DDD). Tamanho (com DDD): `home`, `work` e `fax` de 8 a 10 dígitos; `mobile` e `pager` de 9 a 11 dígitos; `other` sem validação de tamanho. Com `countryCode` diferente de 55 (telefone internacional), sem faixa por tipo: o limite é o da coluna do número (até 2147483647 depois de separar o DDD)\n",
             "example": "<numero_do_telefone>"
           },
           "type": {
@@ -16688,7 +17346,7 @@
           },
           "countryCode": {
             "type": "integer",
-            "description": "**Phone's country code**",
+            "description": "**Phone's country code (DDI)**<br />Ausente ou 55 = Brasil. Outro valor ativa a validação de telefone internacional. A lista de DDI vem de `CountryCode` em `/Countries`",
             "example": "<codigo_do_pais>"
           },
           "customFields": {
@@ -18508,6 +19166,62 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AddressEntityWrite"
+            }
+          },
+          "nationality": {
+            "$ref": "#/components/schemas/SimpleEntityWrite",
+            "description": "**Nacionalidade (PF e PJ).** `id` e `name` obrigatórios; `name` até 30 caracteres. Não validada na API de Standards"
+          },
+          "primaryOccupation": {
+            "$ref": "#/components/schemas/SimpleEntityWrite",
+            "description": "**Ocupação principal (somente NATURAL_PERSON).** `id` e `name` obrigatórios, `name` até 255 caracteres. Não validada na API de Standards"
+          },
+          "secondaryOccupation": {
+            "$ref": "#/components/schemas/SimpleEntityWrite",
+            "description": "**Ocupação secundária (somente NATURAL_PERSON).** Mesmas regras da ocupação principal"
+          },
+          "primaryCnae": {
+            "$ref": "#/components/schemas/SimpleEntityWrite",
+            "description": "**CNAE principal (somente LEGAL_PERSON).** `id` e `name` obrigatórios, `name` até 255 caracteres. Não validado na API de Standards"
+          },
+          "secondaryCnae": {
+            "$ref": "#/components/schemas/SimpleEntityWrite",
+            "description": "**CNAE secundário (somente LEGAL_PERSON).** Mesmas regras do CNAE principal"
+          },
+          "areas": {
+            "type": "array",
+            "description": "**Áreas do cliente (uma ou mais).** Na escrita só `id` vale (guid da área); `name` é ignorado. Guid inexistente retorna erro",
+            "items": {
+              "$ref": "#/components/schemas/SimpleEntityWrite"
+            }
+          },
+          "responsibles": {
+            "type": "array",
+            "description": "**Colaboradores responsáveis pelo cliente (um ou mais).** Na escrita só `id` vale (guid do colaborador); `name` é ignorado. Guid inexistente retorna erro",
+            "items": {
+              "$ref": "#/components/schemas/SimpleEntityWrite"
+            }
+          },
+          "contacts": {
+            "type": "array",
+            "description": "**Contatos envolvidos do cliente (zero ou mais).** São contatos já existentes (`/ClientContacts`) vinculados ao cliente; na escrita só `contact.id` vale (guid do contato); `contact.name` é ignorado. Contato inexistente retorna erro",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contact": {
+                  "$ref": "#/components/schemas/SimpleEntityWrite"
+                },
+                "jobTitle": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "description": "**Cargo do contato no cliente.** Só para pessoa jurídica (`LEGAL_PERSON`)"
+                },
+                "relationship": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "description": "**Relação do contato com o cliente.** Só para pessoa física (`NATURAL_PERSON`)"
+                }
+              }
             }
           },
           "customFields": {
@@ -22096,9 +22810,59 @@
                 ],
                 "example": "<email>",
                 "description": "**Contact e-mail**"
+              },
+              "jobTitle": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "example": "<cargo>",
+                "description": "**Contact job title (registration of the contact)**"
               }
             }
           }
+        ]
+      },
+      "ClientContactEntityWrite": {
+        "title": "Client contact",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "<nome>",
+            "description": "**Contact name**"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80,
+            "example": "<email>",
+            "description": "**Contact e-mail**"
+          },
+          "jobTitle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "example": "<cargo>",
+            "description": "**Contact job title (registration of the contact).** The title and the relationship of the contact with a specific client are sent in `contacts` of `/clients`"
+          },
+          "clients": {
+            "type": "array",
+            "minItems": 1,
+            "description": "**Clients the contact is linked to (one or more, required on creation).** Only `id` matters (client guid); nonexistent guid returns error. Not returned by reads; afterwards the links are changed in `contacts` of `/clients`",
+            "items": {
+              "$ref": "#/components/schemas/SimpleEntityWrite"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "clients"
         ]
       },
       "LanguageEntityGet": {

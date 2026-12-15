@@ -451,10 +451,21 @@ paths:
     delete:
       $ref: billing_companies\public@billingCompanies@id-delete.yaml
 
-  # Contract form lists (read-only)
+  # Client contacts
   /clientContacts:
     get:
       $ref: contract_lists\public@clientContacts-get.yaml
+    post:
+      $ref: contract_lists\public@clientContacts-post.yaml
+  /clientContacts/{id}:
+    get:
+      $ref: contract_lists\public@clientContacts@id-get.yaml
+    patch:
+      $ref: contract_lists\public@clientContacts-patch.yaml
+    delete:
+      $ref: contract_lists\public@clientContacts@id-delete.yaml
+
+  # Contract form lists (read-only)
   /languages:
     get:
       $ref: contract_lists\public@languages-get.yaml

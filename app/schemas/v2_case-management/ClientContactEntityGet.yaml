@@ -12,3 +12,7 @@ allOf:
         type: [string, "null"]
         example: <email>
         description: "**Contact e-mail**"
+      jobTitle:
+        type: [string, "null"]
+        example: <cargo>
+        description: "**Contact job title (registration of the contact)**"
