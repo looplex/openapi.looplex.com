@@ -3,7 +3,7 @@ tags:
 summary: "/additionalInformations"
 description: |
   **Fetch items paginated**<br />
-  Filtros SCIM aceitos: `Id`, `Name`, `FieldType`, `Status`, `IsMandatory`, `LinkType`
+  O parâmetro `filter` aceita a sintaxe SCIM. Os filtros abaixo podem ser combinados com `and`, `or` e parênteses.
 
   <details><summary><b>Exemplos de filtros disponíveis</b></summary>
 
