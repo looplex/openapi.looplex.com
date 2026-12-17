@@ -106,6 +106,8 @@ export default function Home() {
 
   const arrStandardsOccupationsKeywords = ['standards', 'occupations', 'ocupação', 'ocupações']
 
+  const arrStandardsEconomicActivitiesKeywords = ['standards', 'economic', 'activities', 'cnae', 'atividades', 'econômicas']
+
   const arrStandardsLegalPersonClassificationKeywords = [
     'v3', 'standards', 'legal', 'person', 'classification', 'órgão', 'deliberativo', 'societário'
   ]
@@ -136,6 +138,7 @@ export default function Home() {
     isVisibleStandardsPracticeArea: true,
     isVisibleStandardsLocale: true,
     isVisibleStandardsOccupation: true,
+    isVisibleStandardsEconomicActivities: true,
     isVisibleStardardsDeadlineCalculator: true
   })
 
@@ -157,6 +160,7 @@ export default function Home() {
       isVisibleStandardsCodes: (search === '') || arrStandardsCodesKeywords.some(i => i.includes(search)),
       isVisibleStandardsLocale: (search === '') || arrStandardsLocaleKeywords.some(i => i.includes(search)),
       isVisibleStandardsOccupation: (search === '') || arrStandardsOccupationsKeywords.some(i => i.includes(search)),
+      isVisibleStandardsEconomicActivities: (search === '') || arrStandardsEconomicActivitiesKeywords.some(i => i.includes(search)),
       isVisibleStandardsPracticeArea: (search === '') || arrStandardsPracticeAreasKeywords.some(i => i.includes(search)),
       isVisibleStardardsDeadlineCalculator: (search === '') || arrStardardsDeadlineCalculatorKeywords.some(i => i.includes(search))
     })
@@ -543,6 +547,7 @@ export default function Home() {
               cards.isVisibleStandardsCodes ||
               cards.isVisibleStandardsLocale ||
               cards.isVisibleStandardsOccupation ||
+              cards.isVisibleStandardsEconomicActivities ||
               cards.isVisibleStandardsPracticeArea
             ) &&
             (
@@ -696,6 +701,7 @@ export default function Home() {
                 cards.isVisibleStandardsCodes ||
                 cards.isVisibleStandardsLocale ||
                 cards.isVisibleStandardsOccupation ||
+                cards.isVisibleStandardsEconomicActivities ||
                 cards.isVisibleStandardsPracticeArea ||
                 cards.isVisibleStardardsDeadlineCalculator
               ) &&
@@ -747,6 +753,16 @@ export default function Home() {
                       <BorderedLink
                         link='/v2_occupations'
                         text='Occupations'
+                      />
+                    )
+                  }
+
+                  {
+                    cards.isVisibleStandardsEconomicActivities &&
+                    (
+                      <BorderedLink
+                        link='/v2_economic_activities'
+                        text='Economic Activities'
                       />
                     )
                   }

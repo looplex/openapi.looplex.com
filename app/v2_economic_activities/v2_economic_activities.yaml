@@ -1,0 +1,34 @@
+# API 'EconomicActivities.yaml'
+openapi: 3.1.1
+security: []
+info:
+  version: 1.0.0
+  title: Looplex Economic Activities
+  termsOfService: "https://docs.looplex.com.br/legal/termos-de-uso"
+  contact:
+    name: Developers Looplex
+    email: developer@looplex.com.br
+    url: "https://www.looplex.com.br"
+  license:
+    name: Apache 2.0
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+  x-logo:
+    url: "https://www.looplex.com.br/img/logo-default.png"
+    href: "/"
+  description: >
+     APIs de Economic Activities (CNAE)
+externalDocs:
+  description: Find out how to create a GitHub repo for your OpenAPI definition.
+  url: "https://github.com/Rebilly/generator-openapi-repo"
+servers:
+  - url: "https://apim.looplex.com/standards/v1"
+    description: "Economic Activities Server"
+paths:
+
+# Endpoints dessa API
+  /EconomicActivities:
+    get:
+      $ref: economic-activities/public@EconomicActivities-get.yaml
+  /EconomicActivities/HierarchicalSearch:
+    get:
+      $ref: economic-activities/public@EconomicActivities@HierarchicalSearch-get.yaml

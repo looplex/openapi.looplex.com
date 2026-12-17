@@ -665,6 +665,25 @@
             }
         },
         {
+            "label": "Economic Activities (Standards)",
+            "option": {
+                "build_command": "npx @redocly/cli bundle app/v2_economic_activities/v2_economic_activities.yaml -o app/v2_economic_activities/v2_economic_activities --ext json",
+                "folder_name": "/app/v2_economic_activities",
+                "path_components": "/app/schemas/v2_economic_activities",
+                "path_parameters": "/app/parameters/common",
+                "path_routes": "/app/v2_economic_activities",
+                "path_http_responses": "/app/http_responses",
+                "tags": [
+                    {
+                        "option": 1,
+                        "label": "Economic Activities",
+                        "detail": "Endpoints de Economic Activities",
+                        "folder": "economic-activities"
+                    }
+                ]
+            }
+        },
+        {
             "label": "Contract Classification v3",
             "option": {
                 "build_command": "npx @redocly/cli bundle app/v3_contract_classification/v3_contract_classification.yaml -o app/v3_contract_classification/v3_contract_classification --ext json",

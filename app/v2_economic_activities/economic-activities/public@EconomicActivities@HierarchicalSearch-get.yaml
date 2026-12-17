@@ -1,0 +1,52 @@
+tags:
+  - EconomicActivities
+summary: "/EconomicActivities/HierarchicalSearch"
+description: >
+  **Retrieve an economic activity with its descendants**<br/>
+  Retorna o nó informado com os descendentes aninhados em `Children`. É obrigatório informar `Code`, `NumericCode` ou `Id`
+  para identificar o nó raiz; quando mais de um for informado, a prioridade é `Code`, depois `NumericCode`, depois `Id`.
+  `Depth` limita quantos níveis abaixo do nó são retornados; sem `Depth`, todos os descendentes.
+operationId: EconomicActivities-HierarchicalSearch-get
+parameters:
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
+  - name: Code
+    in: query
+    description: "Código do nó raiz (igualdade). Tem prioridade sobre `NumericCode` e `Id`."
+    schema:
+      type: string
+  - name: NumericCode
+    in: query
+    description: "Código numérico do nó raiz (igualdade). Tem prioridade sobre `Id`."
+    schema:
+      type: string
+  - name: Id
+    in: query
+    description: "Id do nó raiz"
+    schema:
+      type: string
+      format: uuid
+  - name: Depth
+    in: query
+    description: "Níveis abaixo do nó raiz a retornar: 0 somente o nó, 1 o nó e seus filhos, e assim por diante. Inteiro maior ou igual a 0. Sem valor, retorna todos os descendentes."
+    schema:
+      type: integer
+      minimum: 0
+responses:
+  "200":
+    description: "OK"
+    content:
+      application/json:
+        schema:
+          $ref: ../../schemas/v2_economic_activities/EconomicActivityEntityHierarchicalSearch.yaml
+  "400":
+    description: "Bad Request. Nenhum entre `Code`, `NumericCode` e `Id` informado, ou `Id` / `Depth` inválido."
+  "401":
+    description: "Unauthorized"
+  "404":
+    description: "Not Found. Nenhuma atividade encontrada para o identificador informado."
+  "500":
+    description: "Internal Server Error"
+    content:
+      application/json:
+        schema:
+          $ref: ../../scim/SCIMError.yaml

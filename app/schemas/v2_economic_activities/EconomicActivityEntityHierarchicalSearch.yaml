@@ -1,0 +1,31 @@
+title: EconomicActivityEntityHierarchicalSearch
+description: >
+  Nó da CNAE com seus descendentes aninhados em `Children`, até a profundidade solicitada.
+allOf:
+  - $ref: ../../scim/ResourceQuery.yaml
+  - type: object
+    properties:
+      Code:
+        type: string
+        description: Código da atividade (CNAE formatado).
+      NumericCode:
+        type: string
+        description: Código da atividade somente com números.
+      Name:
+        type: string
+        description: Nome da atividade.
+      Level:
+        type: integer
+        description: "Nível do nó na hierarquia: 1 Seção, 2 Divisão, 3 Grupo, 4 Classe, 5 Subclasse."
+        example: 1
+      ParentId:
+        type: [string, "null"]
+        format: uuid
+        description: Id do nó pai. Nulo para Seções (nível 1).
+      CustomFields:
+        type: object
+      Children:
+        type: array
+        description: Descendentes diretos do nó, cada um com os seus próprios `Children`. Omitido nos nós folha e quando `Depth=0`.
+        items:
+          $ref: EconomicActivityEntityHierarchicalSearch.yaml

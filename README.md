@@ -18,6 +18,7 @@ Essas são as documentações das APIs da Looplex
 - Case Management
 - Court Venue
 - Deadline Calculator
+- Economic Activities
 - Locales
 - Looplex Content
 - Occupations
