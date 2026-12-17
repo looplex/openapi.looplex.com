@@ -64,6 +64,7 @@
           {
             "name": "Code",
             "in": "query",
+            "description": "Código da ocupação (comparação exata)",
             "schema": {
               "type": "string"
             }
@@ -71,6 +72,7 @@
           {
             "name": "Name",
             "in": "query",
+            "description": "Nome da ocupação (comparação exata)",
             "schema": {
               "type": "string"
             }
@@ -78,8 +80,9 @@
           {
             "name": "Status",
             "in": "query",
+            "description": "Status da ocupação",
             "schema": {
-              "type": "string"
+              "$ref": "#/components/schemas/OccupationStatus"
             }
           }
         ],
@@ -137,7 +140,7 @@
           "Occupations"
         ],
         "summary": "Occupations/:Id",
-        "description": "**Retrieve a Pasta padrão de endpoints by id**",
+        "description": "**Retrieve an Occupation by id**",
         "operationId": "Occupations-Id-get",
         "parameters": [
           {
@@ -153,22 +156,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/ListResponse"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "Resources": {
-                          "type": "array",
-                          "items": {
-                            "$ref": "#/components/schemas/OccupationEntityRetrieve"
-                          }
-                        }
-                      }
-                    }
-                  ]
+                  "$ref": "#/components/schemas/OccupationEntityRetrieve"
                 }
               }
             }
@@ -250,6 +238,14 @@
       }
     },
     "schemas": {
+      "OccupationStatus": {
+        "title": "OccupationStatus",
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      },
       "ListResponse": {
         "title": "Scim",
         "type": "object",
@@ -338,8 +334,28 @@
           }
         }
       },
+      "OccupationSynonymEntityQuery": {
+        "title": "OccupationSynonymEntityQuery",
+        "type": "object",
+        "description": "Sinônimo de uma ocupação. Apenas estes campos são populados.",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "Code": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Status": {
+            "$ref": "#/components/schemas/OccupationStatus"
+          }
+        }
+      },
       "OccupationEntityQuery": {
-        "title": "OccupationEntity",
+        "title": "OccupationEntityQuery",
         "type": "object",
         "allOf": [
           {
@@ -355,7 +371,7 @@
                 "type": "string"
               },
               "Status": {
-                "type": "string"
+                "$ref": "#/components/schemas/OccupationStatus"
               },
               "CustomFields": {
                 "type": "object"
@@ -364,7 +380,7 @@
                 "type": "array",
                 "example": [],
                 "items": {
-                  "$ref": "#/components/schemas/OccupationEntityQuery"
+                  "$ref": "#/components/schemas/OccupationSynonymEntityQuery"
                 },
                 "nullable": true
               }
@@ -467,8 +483,28 @@
           }
         }
       },
+      "OccupationSynonymEntityRetrieve": {
+        "title": "OccupationSynonymEntityRetrieve",
+        "type": "object",
+        "description": "Sinônimo de uma ocupação. Apenas estes campos são populados.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OccupationStatus"
+          }
+        }
+      },
       "OccupationEntityRetrieve": {
-        "title": "OccupationEntity",
+        "title": "OccupationEntityRetrieve",
         "type": "object",
         "allOf": [
           {
@@ -484,7 +520,7 @@
                 "type": "string"
               },
               "status": {
-                "type": "string"
+                "$ref": "#/components/schemas/OccupationStatus"
               },
               "customFields": {
                 "type": "object"
@@ -493,7 +529,7 @@
                 "type": "array",
                 "example": [],
                 "items": {
-                  "$ref": "#/components/schemas/OccupationEntityRetrieve"
+                  "$ref": "#/components/schemas/OccupationSynonymEntityRetrieve"
                 },
                 "nullable": true
               }

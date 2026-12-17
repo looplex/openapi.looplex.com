@@ -1,0 +1,13 @@
+title: OccupationSynonymEntityRetrieve
+type: object
+description: Sinônimo de uma ocupação. Apenas estes campos são populados.
+properties:
+  id:
+    type: string
+    format: uuid
+  code:
+    type: string
+  name:
+    type: string
+  status:
+    $ref: ../../enums/v2_occupations/OccupationStatus.yaml

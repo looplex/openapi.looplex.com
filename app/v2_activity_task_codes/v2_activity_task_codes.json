@@ -143,22 +143,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/ListResponse"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "Resources": {
-                          "type": "array",
-                          "items": {
-                            "$ref": "#/components/schemas/ActivityCodeEntityRetrieve"
-                          }
-                        }
-                      }
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ActivityCodeEntityRetrieve"
                 }
               }
             }
@@ -287,22 +272,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/ListResponse"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "Resources": {
-                          "type": "array",
-                          "items": {
-                            "$ref": "#/components/schemas/TaskCodeEntityRetrieve"
-                          }
-                        }
-                      }
-                    }
-                  ]
+                  "$ref": "#/components/schemas/TaskCodeEntityRetrieve"
                 }
               }
             }
@@ -482,17 +452,13 @@
               "Code": {
                 "type": "string"
               },
-              "EnUsName": {
-                "type": "string"
-              },
-              "PtBrName": {
-                "type": "string"
-              },
-              "EsArName": {
-                "type": "string"
+              "Name": {
+                "type": "string",
+                "description": "Nome em pt-BR."
               },
               "CustomFields": {
-                "type": "object"
+                "type": "object",
+                "description": "Campos customizados. Quando não houver `l10n` gravado, a API inclui `l10n` com o `displayName` em en-US e es-AR."
               }
             }
           }
@@ -606,17 +572,13 @@
               "code": {
                 "type": "string"
               },
-              "enUsName": {
-                "type": "string"
-              },
-              "ptBrName": {
-                "type": "string"
-              },
-              "esArName": {
-                "type": "string"
+              "name": {
+                "type": "string",
+                "description": "Nome em pt-BR."
               },
               "customFields": {
-                "type": "object"
+                "type": "object",
+                "description": "Campos customizados. Quando não houver `l10n` gravado, a API inclui `l10n` com o `displayName` em en-US e es-AR."
               }
             }
           }
@@ -632,26 +594,17 @@
           {
             "type": "object",
             "properties": {
-              "EnUsName": {
-                "type": "string"
+              "Name": {
+                "type": "string",
+                "description": "Nome em pt-BR."
               },
-              "PtBrName": {
-                "type": "string"
-              },
-              "EsArName": {
-                "type": "string"
-              },
-              "EnUsDescription": {
-                "type": "string"
-              },
-              "PtBrDescription": {
-                "type": "string"
-              },
-              "EsArDescription": {
-                "type": "string"
+              "Description": {
+                "type": "string",
+                "description": "Descrição em pt-BR."
               },
               "CustomFields": {
-                "type": "object"
+                "type": "object",
+                "description": "Campos customizados. Quando não houver `l10n` gravado, a API inclui `l10n` com `displayName` e `description` em en-US e es-AR."
               },
               "Code": {
                 "type": "string"
@@ -678,26 +631,17 @@
           {
             "type": "object",
             "properties": {
-              "enUsName": {
-                "type": "string"
+              "name": {
+                "type": "string",
+                "description": "Nome em pt-BR."
               },
-              "ptBrName": {
-                "type": "string"
-              },
-              "esArName": {
-                "type": "string"
-              },
-              "enUsDescription": {
-                "type": "string"
-              },
-              "ptBrDescription": {
-                "type": "string"
-              },
-              "esArDescription": {
-                "type": "string"
+              "description": {
+                "type": "string",
+                "description": "Descrição em pt-BR."
               },
               "customFields": {
-                "type": "object"
+                "type": "object",
+                "description": "Campos customizados. Quando não houver `l10n` gravado, a API inclui `l10n` com `displayName` e `description` em en-US e es-AR."
               },
               "code": {
                 "type": "string"

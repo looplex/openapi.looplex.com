@@ -2,16 +2,13 @@ title: ActivityCodeEntityQuery
 allOf:
   - $ref: ../../scim/ResourceQuery.yaml
   - type: object
-    description: 
-    properties:  
+    description:
+    properties:
       Code:
         type: string
-      EnUsName:
+      Name:
         type: string
-      PtBrName:
-        type: string
-      EsArName:
-        type: string
+        description: Nome em pt-BR.
       CustomFields:
         type: object
-          
+        description: Campos customizados. Quando não houver `l10n` gravado, a API inclui `l10n` com o `displayName` em en-US e es-AR.

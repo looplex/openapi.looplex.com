@@ -3,11 +3,11 @@ tags:
 
 summary: "Occupations/:Id"
 
-description: "**Retrieve a Pasta padrão de endpoints by id**"
+description: "**Retrieve an Occupation by id**"
 
 operationId: Occupations-Id-get
 parameters:
-  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml  
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
   - $ref: ../../parameters/common/Id.yaml
 
 responses:
@@ -16,14 +16,7 @@ responses:
     content:
       application/json:
         schema:
-          allOf:
-            - $ref: '../../schemas/common/ListResponse.yaml'
-            - type: object
-              properties:
-                Resources:
-                  type: array
-                  items:
-                    $ref: ../../schemas/v2_occupations/OccupationEntityRetrieve.yaml
+          $ref: ../../schemas/v2_occupations/OccupationEntityRetrieve.yaml
   "400":
     description: "Bad Request"
   "401":

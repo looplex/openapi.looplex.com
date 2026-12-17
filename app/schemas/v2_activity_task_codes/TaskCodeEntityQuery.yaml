@@ -1,23 +1,18 @@
 title: TaskCodeEntityQuery
-description: 
+description:
 allOf:
-  - $ref: ..\..\scim\ResourceQuery.yaml
+  - $ref: ../../scim/ResourceQuery.yaml
   - type: object
-    properties:        
-      EnUsName:
+    properties:
+      Name:
         type: string
-      PtBrName:
+        description: Nome em pt-BR.
+      Description:
         type: string
-      EsArName:
-        type: string
-      EnUsDescription:
-        type: string
-      PtBrDescription:
-        type: string
-      EsArDescription:
-        type: string  
+        description: Descrição em pt-BR.
       CustomFields:
         type: object
+        description: Campos customizados. Quando não houver `l10n` gravado, a API inclui `l10n` com `displayName` e `description` em en-US e es-AR.
       Code:
         type: string
       Children:
@@ -26,4 +21,3 @@ allOf:
         items:
           $ref: TaskCodeEntityQuery.yaml
         nullable: true
-          

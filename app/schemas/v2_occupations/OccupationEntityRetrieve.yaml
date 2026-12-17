@@ -1,20 +1,20 @@
-title: OccupationEntity
+title: OccupationEntityRetrieve
 type: object
 allOf:
   - $ref: ..\..\scim\ResourceRetrieve.yaml
   - type: object
     properties:
       code:
-        type: string    
+        type: string
       name:
-        type: string    
+        type: string
       status:
-        type: string    
+        $ref: ../../enums/v2_occupations/OccupationStatus.yaml
       customFields:
-        type: object    
+        type: object
       synonyms:
         type: array
         example: []
-        items: 
-          $ref: "OccupationEntityRetrieve.yaml"
+        items:
+          $ref: OccupationSynonymEntityRetrieve.yaml
         nullable: true

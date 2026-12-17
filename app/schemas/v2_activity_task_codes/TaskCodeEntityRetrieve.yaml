@@ -1,23 +1,18 @@
 title: TaskCodeEntityRetrieve
-description: 
+description:
 allOf:
-  - $ref: ..\..\scim\ResourceRetrieve.yaml
+  - $ref: ../../scim/ResourceRetrieve.yaml
   - type: object
-    properties:        
-      enUsName:
+    properties:
+      name:
         type: string
-      ptBrName:
+        description: Nome em pt-BR.
+      description:
         type: string
-      esArName:
-        type: string
-      enUsDescription:
-        type: string
-      ptBrDescription:
-        type: string
-      esArDescription:
-        type: string  
+        description: Descrição em pt-BR.
       customFields:
         type: object
+        description: Campos customizados. Quando não houver `l10n` gravado, a API inclui `l10n` com `displayName` e `description` em en-US e es-AR.
       code:
         type: string
       children:
@@ -26,4 +21,3 @@ allOf:
         items:
           $ref: TaskCodeEntityRetrieve.yaml
         nullable: true
-          

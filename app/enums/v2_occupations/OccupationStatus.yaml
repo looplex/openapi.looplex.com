@@ -1,0 +1,5 @@
+title: OccupationStatus
+type: string
+enum:
+  - ACTIVE
+  - INACTIVE

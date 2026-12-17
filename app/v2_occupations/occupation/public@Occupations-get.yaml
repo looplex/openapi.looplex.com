@@ -4,7 +4,7 @@ summary: "Occupations"
 description: "**Fetch items paginated**"
 operationId: Ocupations-get
 parameters:
-  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml  
+  - $ref: ../../parameters/common/OcpApimSubscriptionKey.yaml
   - $ref: ../../parameters/scim/StartIndex.yaml
   - $ref: ../../parameters/scim/Count.yaml
   - $ref: ../../parameters/scim/Filter.yaml
@@ -16,16 +16,19 @@ parameters:
       format: uuid
   - name: Code
     in: query
+    description: "Código da ocupação (comparação exata)"
     schema:
       type: string
   - name: Name
-    in: query    
+    in: query
+    description: "Nome da ocupação (comparação exata)"
     schema:
       type: string
   - name: Status
-    in: query    
+    in: query
+    description: "Status da ocupação"
     schema:
-      type: string
+      $ref: ../../enums/v2_occupations/OccupationStatus.yaml
 responses:
   "200":
     description: "OK"
@@ -40,7 +43,7 @@ responses:
                   type: array
                   items:
                     $ref: ../../schemas/v2_occupations/OccupationEntityQuery.yaml
- 
+
   "400":
     description: "Bad Request"
   "401":
